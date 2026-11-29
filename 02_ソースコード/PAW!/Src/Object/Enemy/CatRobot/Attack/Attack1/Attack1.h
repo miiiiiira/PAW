@@ -33,6 +33,9 @@ public:
 	// 攻撃を開始
 	void StartAttack(VECTOR pos);
 
+	// モデルパスを設定
+	void SetModelPath(std::string path) { info_.modelPath_ = path; }
+
 private:
 	// 状態別更新処理
 	void UpdateState(void);
@@ -62,6 +65,7 @@ private:
 private:
 	// コンポーネント
 	Transform* transform_ = nullptr;
+	Render3D* render3D_ = nullptr;
 	SphereCollider* sphereCollder_ = nullptr;
 
 private:

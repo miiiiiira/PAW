@@ -34,7 +34,11 @@ namespace
 	// UŒ‚1‚ÌiHŞUŒ‚j
 	constexpr float ATTACK1_POS_Y = 1000.0f;	// YÀ•W
 	constexpr int ATTACK1_NUM = 3;				// UŒ‚‚ğs‚¤‰ñ”
-	constexpr int ATTACK1_FALL_NUM = 10;		// ~‚Á‚Ä‚­‚éŒÂ”
+	constexpr int ATTACK1_APPLE_NUM = 2;		// ƒŠƒ“ƒS‚ª~‚Á‚Ä‚­‚éŒÂ”
+	constexpr int ATTACK1_PEAR_NUM = 2;			// —mƒiƒV‚ª~‚Á‚Ä‚­‚éŒÂ”
+	constexpr int ATTACK1_ONION_NUM = 2;		// ‹Ê‚Ë‚¬‚ª~‚Á‚Ä‚­‚éŒÂ”
+	constexpr int ATTACK1_TOMATO_NUM = 2;		// ƒgƒ}ƒg‚ª~‚Á‚Ä‚­‚éŒÂ”
+	constexpr int ATTACK1_PEPPER_NUM = 2;		// ƒs[ƒ}ƒ“‚ª~‚Á‚Ä‚­‚éŒÂ”
 	constexpr int ATTACK1_RANGE = 2000;			// UŒ‚”ÍˆÍ
 	constexpr int ATTACK1_TRY_MAX = 10;			// Å‘å’§í‰ñ”
 	// UŒ‚2,3‚Ìi‚¨MUŒ‚j
@@ -357,6 +361,9 @@ void CatRobot::UpdateAttackSelect(CatRobot& catRobot)
 	int rand = GetRand(ATTACK_RAND_NUM);
 	// 0`2‚É‚·‚é
 	rand %= 5;
+
+	catRobot.ChangeAttackState(CAT_ROBOT_ATTACK_1);
+	return;
 
 	switch (rand)
 	{
@@ -699,9 +706,34 @@ void CatRobot::AddComponets(void)
 	cutleryAttack_.clear();
 
 	// UŒ‚1(HŞUŒ‚)ŒÂ”•ª‰ñ‚·
-	for (int i = 0; i < ATTACK1_FALL_NUM; i++)
+	for (int i = 0; i < ATTACK1_APPLE_NUM; i++)
 	{
 		Attack1* attack = attack1_.emplace_back(owner_->AddComponent<Attack1>());
+		attack->SetModelPath("Data/Model/Enemy/NekoBot/Attack/Fruit-Apple A.mv1");
+	}
+	for (int i = 0; i < ATTACK1_PEAR_NUM; i++)
+	{
+		Attack1* attack = attack1_.emplace_back(owner_->AddComponent<Attack1>());
+		attack->SetModelPath("Data/Model/Enemy/NekoBot/Attack/Fruit-Pear.mv1");
+	}
+	for (int i = 0; i < ATTACK1_ONION_NUM; i++)
+	{
+		Attack1* attack = attack1_.emplace_back(owner_->AddComponent<Attack1>());
+		attack->SetModelPath("Data/Model/Enemy/NekoBot/Attack/Vege-Onion.mv1");
+	}
+	for (int i = 0; i < ATTACK1_TOMATO_NUM; i++)
+	{
+		Attack1* attack = attack1_.emplace_back(owner_->AddComponent<Attack1>());
+		attack->SetModelPath("Data/Model/Enemy/NekoBot/Attack/Vege-Tomato.mv1");
+	}
+	for (int i = 0; i < ATTACK1_PEPPER_NUM; i++)
+	{
+		Attack1* attack = attack1_.emplace_back(owner_->AddComponent<Attack1>());
+		attack->SetModelPath("Data/Model/Enemy/NekoBot/Attack/Vege-Pepper-1 A.mv1");
+	}
+
+	for (const auto& attack : attack1_)
+	{
 		attack->Init();
 	}
 
@@ -1010,9 +1042,6 @@ bool CatRobot::UpdateAngle(VECTOR targetAngle)
 		EASING_MAX_TIME,
 		transform_->angle_.z,
 		targetAngle.z);
-
-	// ƒ‚ƒfƒ‹‚ÉŠp“x‚ğİ’è
-	MV1SetRotationXYZ(render3D_->GetHandle(), transform_->angle_);
 
 	// ƒJƒƒ‰‚Ì‰ñ“]s—ñ‚ğì¬
 	MATRIX mat = MGetIdent();

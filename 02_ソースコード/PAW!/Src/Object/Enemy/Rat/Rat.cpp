@@ -1,5 +1,6 @@
 #include "../../Object.h"
 #include "../../Component/Graphics/Render3D.h"
+#include "../../Component/Graphics/RenderShadow.h"
 #include "../../Component/Animation/Animation.h"
 #include "../../Camera/CameraUtility.h"
 #include "../../../Collision/3DCollider/CapsuleCollider.h"
@@ -245,6 +246,9 @@ void Rat::InitDead(Rat& rat)
 
 	// 死亡アニメーション再生
 	rat.animation_->Play(static_cast<int>(RAT_ANIMATION::DEAD), false);
+
+	// 影を消す
+	rat.render3DShadow_->SetIsDraw(false);
 }
 
 void Rat::InitEnd(Rat& rat)
@@ -439,9 +443,6 @@ void Rat::ResetRat(VECTOR pos, RAT_ANIMATION anim, int eventIdleTime, bool isLoo
 	transform_->angle_.y = atan2f(info_.moveDir_.x, info_.moveDir_.z);
 	transform_->angle_.y += DX_PI_F;
 
-	// モデルに向きを設定
-	MV1SetRotationXYZ(render3D_->GetHandle(), transform_->angle_);
-
 	// 移動スピード設定
 	info_.moveSpeed_ = MOVE_SPEED;
 
@@ -455,6 +456,7 @@ void Rat::ResetRat(VECTOR pos, RAT_ANIMATION anim, int eventIdleTime, bool isLoo
 
 	// 描画フラグをtrueにする
 	render3D_->SetIsDraw(true);
+	render3DShadow_->SetIsDraw(true);
 
 	// タグの設定
 	capsuleCollder_->SetCollisionTag(CollisionTag::ENEMY);
@@ -796,6 +798,11 @@ void Rat::AddComponets(void)
 	render3D_->Init();
 	render3D_->SetModel("Data/Model/Enemy/Enemy.mv1");
 	render3D_->SetIsDraw(false);
+	// 3Dモデルシャドウ設定
+	render3DShadow_ = owner_->AddComponent<RenderShadow>();
+	render3DShadow_->Init();
+	render3DShadow_->SetModel("Data/Model/Object/Shadow/Shadow.mv1", { 0.25f,1.0f,0.25f });
+	render3DShadow_->SetIsDraw(false);
 
 	// アニメーション設定
 	animation_ = owner_->AddComponent<Animation>();
@@ -1019,9 +1026,6 @@ void Rat::GetAngleToPlayer(void)
 		ANGLE_COEFFICIENT);
 
 	transform_->angle_.x = transform_->angle_.z = 0.0f;
-
-	// モデルに向きを設定
-	MV1SetRotationXYZ(render3D_->GetHandle(), transform_->angle_);
 }
 
 float Rat::GetDistanceToPlayer(void)

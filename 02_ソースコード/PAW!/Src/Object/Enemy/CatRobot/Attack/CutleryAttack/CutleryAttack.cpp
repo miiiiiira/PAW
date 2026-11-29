@@ -181,13 +181,13 @@ void CutleryAttack::AddComponets(void)
 	// À•W‚ÌÝ’è
 	transform_ = owner_->AddComponent<Transform>();
 	transform_->pos_ = {};
-	transform_->angle_ = {};
-	transform_->scale_ = { 1.0f,1.0f,1.0f };
+	transform_->angle_ = { 0.0f,90.0f * DX_PI_F / 180.0f,0.0f };
+	transform_->scale_ = { 1.0f,1.0f,1.4f };
 
 	// 3Dƒ‚ƒfƒ‹Ý’è
 	render3D_ = owner_->AddComponent<Render3D>();
 	render3D_->SetTransform(transform_);
-	render3D_->SetModel("Data/Model/Enemy/NekoBot/Plate/Plate.mv1");
+	render3D_->SetModel("Data/Model/Enemy/NekoBot/Attack/Knife.mv1");
 
 	// “–‚½‚è”»’è‚ÌÝ’è(‰~’Œ)
 	capsuleCollider_ = owner_->AddComponent<CapsuleCollider>();

@@ -1,5 +1,6 @@
 #include "../../../../Object.h"
 #include "../../../../../Collision/3DCollider/SphereCollider.h"
+#include "../../../../Component/Graphics/Render3D.h"
 #include "../../../../../Audio/AudioManager.h"
 
 #include "Attack1.h"
@@ -52,15 +53,6 @@ void Attack1::Draw3D(void)
 {
 	if (stateCtrl_.state_ == ATTACK1_STATE_END)return;
 
-	DrawSphere3D(
-		transform_->pos_,
-		sphereCollder_->GetRadius(),
-		16,
-		0xff0000,
-		0xff0000,
-		true
-	);
-
 	DrawCone3D(
 		{ transform_->pos_.x,-1.0f,transform_->pos_.z },
 		{ transform_->pos_.x,1.0f,transform_->pos_.z },
@@ -96,6 +88,8 @@ void Attack1::UpdateState(void)
 
 void Attack1::InitIdle(Attack1& attack1)
 {
+	// •`‰æ‚µ‚È‚¢
+	attack1.render3D_->SetIsDraw(true);
 	attack1.info_.idleCount_ = IDLE_COUNT;
 }
 
@@ -112,6 +106,9 @@ void Attack1::InitEnd(Attack1& attack1)
 
 	// À•W‰Šú‰»
 	attack1.transform_->pos_ = {};
+
+	// •`‰æ‚µ‚È‚¢
+	attack1.render3D_->SetIsDraw(false);
 }
 
 void Attack1::UpdateIdle(Attack1& attack1)
@@ -169,6 +166,11 @@ void Attack1::AddComponets(void)
 	transform_->pos_ = {};
 	transform_->angle_ = {};
 	transform_->scale_ = { 4.0f,4.0f,4.0f };
+
+	// 3Dƒ‚ƒfƒ‹Ý’è
+	render3D_ = owner_->AddComponent<Render3D>();
+	render3D_->SetTransform(transform_);
+	render3D_->SetModel(info_.modelPath_);
 
 	// “–‚½‚è”»’è‚ÌÝ’è(‹…)
 	sphereCollder_ = owner_->AddComponent<SphereCollider>();

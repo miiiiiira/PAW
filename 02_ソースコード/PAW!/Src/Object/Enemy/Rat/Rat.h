@@ -7,6 +7,7 @@
 // 前方宣言
 class Transform;
 class Render3D;
+class RenderShadow;
 class Animation;
 class CapsuleCollider;
 
@@ -166,6 +167,7 @@ private:
 	// コンポーネント
 	Transform* transform_ = nullptr;
 	Render3D* render3D_ = nullptr;
+	RenderShadow* render3DShadow_ = nullptr;
 	Animation* animation_ = nullptr;
 	CapsuleCollider* capsuleCollder_ = nullptr;
 

@@ -19,6 +19,8 @@ void Render3D::Update(void)
 	// ロードされていたら
 	if (handle_ != -1)
 	{
+		// モデルの向きを更新
+		MV1SetRotationXYZ(handle_, transform_->angle_);
 		// モデルの座標を更新
 		MV1SetPosition(handle_, transform_->pos_);
 	}
@@ -27,6 +29,8 @@ void Render3D::Update(void)
 	{
 		for (const auto& handle : handles_)
 		{
+			// モデルの向きを更新
+			MV1SetRotationXYZ(handle_, transform_->angle_);
 			// モデルの座標を更新
 			MV1SetPosition(handle, transform_->pos_);
 		}

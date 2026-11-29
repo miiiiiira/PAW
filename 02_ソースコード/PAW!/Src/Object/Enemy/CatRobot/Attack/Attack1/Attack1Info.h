@@ -33,4 +33,6 @@ struct attack1Info
 	float moveSpeed_ = 0;	// 移動速度
 
 	int idleCount_ = 0;		// 待機時カウント（待機時に攻撃範囲見せる用）
+
+	std::string modelPath_ = "Default"; // モデルパス
 };

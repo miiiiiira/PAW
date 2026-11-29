@@ -5,6 +5,7 @@
 #include "../../Audio/AudioManager.h"
 #include "../Camera/CameraUtility.h"
 #include "../Component/Graphics/Render3D.h"
+#include "../Component/Graphics/RenderShadow.h"
 #include "../Component/Animation/Animation.h"
 #include "../../Collision/3DCollider/CapsuleCollider.h"
 #include "../../Collision/3DCollider/SphereCollider.h"
@@ -205,7 +206,7 @@ void Player::Load(void)
 		LoadGraph("Data/Image/Game/Button/xbox_button_color_x.png"),
 		ATTACK_BUTTON_GUIDE_UI_POS_X - BUTTON_GUIDE_UI_SIZE_X / 2,
 		ATTACK_BUTTON_GUIDE_UI_POS_Y ,
-		GUIDE_TYPE::X});
+		GUIDE_TYPE::X });
 	// A画像
 	uiInfo_.guidePad_.push_back({
 		LoadGraph("Data/Image/Game/Button/xbox_button_color_a_outline.png"),
@@ -334,10 +335,10 @@ void Player::ResetPlayer(void)
 	// 座標を初期化
 	transform_->pos_ = {};
 	MV1SetPosition(render3D_->GetHandle(), transform_->pos_);
+	MV1SetPosition(render3DShadow_->GetHandle(), { transform_->pos_.x,0.0f,transform_->pos_.z });
 
 	// 角度を初期化
 	transform_->angle_ = DEFAULT_ANGLE;
-	MV1SetRotationXYZ(render3D_->GetHandle(), transform_->angle_);
 
 	// 球の当たり判定を行わないようタグをNONEへ
 	sphereCollder_->SetCollisionTag(CollisionTag::NONE);
@@ -928,9 +929,10 @@ void Player::AddComponets(void)
 	render3D_ = owner_->AddComponent<Render3D>();
 	render3D_->Init();
 	render3D_->SetModel("Data/Model/Player/Player.mv1");
-
-	// モデルに回転をセット
-	MV1SetRotationXYZ(render3D_->GetHandle(), transform_->angle_);
+	// 3Dモデルシャドウ設定
+	render3DShadow_ = owner_->AddComponent<RenderShadow>();
+	render3DShadow_->Init();
+	render3DShadow_->SetModel("Data/Model/Object/Shadow/Shadow.mv1", { 0.5f,1.0f,0.5f });
 
 	// アニメーション設定
 	animation_ = owner_->AddComponent<Animation>();
@@ -1128,9 +1130,6 @@ void Player::RotAngle(void)
 		ANGLE_COEFFICIENT);
 
 	transform_->angle_.x = transform_->angle_.z = 0.0f;
-
-	// モデルに向きを設定
-	MV1SetRotationXYZ(render3D_->GetHandle(), transform_->angle_);
 }
 
 void Player::SetDamage(int damage)
@@ -1369,9 +1368,6 @@ void Player::FaceTarget(void)
 		ANGLE_COEFFICIENT);
 
 	transform_->angle_.x = transform_->angle_.z = 0.0f;
-
-	// モデルに向きを設定
-	MV1SetRotationXYZ(render3D_->GetHandle(), transform_->angle_);
 }
 
 void Player::ApplyAttackAssist(void)
