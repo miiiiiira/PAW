@@ -19,17 +19,39 @@ public:
 
 private:
 
-	// 画像のYサイズ
-	static constexpr int IMAGE_SIZE_Y = 3840;
+	enum class STATE
+	{
+		WAIT_ACROLL,
+		SCROLL,
+		WAIT_END,
+	};
 
-	// エンドロールのY軸リミット値
-	static constexpr int LIMIT_Y = Application::SCREEN_SIZE_Y - IMAGE_SIZE_Y;
+private:
+	// 現在のステート
+	STATE state_ = STATE::WAIT_ACROLL;
 
-	// スキップ画像のサイズ
-	static constexpr int SKIP_IMAGE_SIZE = 120;
+	// 画像ハンドル
+	int handle_ = -1;
 
-	// スキップ時間の最大値
-	static constexpr float MAX_SKIP_TIME = 120.0f;
+	// スキップ画像
+	int skipHandle_ = -1;
 
-	int handle_;	// 画像ハンドル
+	// スキップゲージ
+	int skipGauge_ = -1;
+
+	// 待ち時間のカウンター
+	int waitTimer_ = 0;
+
+	// スキップ用のカウンター
+	float skipTimer_ = 0.0f;
+
+	// Y座標のスクロール値
+	int scrollY_ = 0;
+
+	// アルファ値
+	int alpha_ = 0;
+
+private:
+	// スキップ処理
+	void UpdateSkip(void);
 };

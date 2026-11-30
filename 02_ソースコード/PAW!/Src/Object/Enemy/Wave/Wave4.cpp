@@ -16,10 +16,9 @@ namespace
 	constexpr VECTOR RAT4_SPAWN_POS = { 160.0f, 0.0f, 1560.0f };
 
 	// イベントシーン時のアニメーション変更時間
-	constexpr int EVENT_CHANGE_ANIM_TIME = 40;
-	constexpr int EVENT_CHANGE_ANIM_TIME_2 = 40;
+	constexpr int EVENT_CHANGE_ANIM_TIME = 60;
+	constexpr int EVENT_CHANGE_ANIM_TIME_2 = 30;
 	constexpr int EVENT_CHANGE_ANIM_TIME_3 = 60;
-	constexpr int EVENT_CHANGE_ANIM_TIME_4 = 60;
 
 	// アルファ値設定
 	constexpr int ALPHA_STEP = 10;	// アルファ値の増減量
@@ -46,8 +45,8 @@ void Wave4::Draw(void)
 		// みんなでかかれー！画像
 		DrawBillboard3D(
 			{ rats_[1]->GetTransform()->pos_.x - 50.0f ,
-			rats_[1]->GetTransform()->pos_.y + 170.0f ,
-			rats_[1]->GetTransform()->pos_.z - 10.0f },
+			rats_[1]->GetTransform()->pos_.y + 185.0f ,
+			rats_[1]->GetTransform()->pos_.z - 15.0f },
 			0.7f, 0.7f,
 			140.0f,
 			0.0f,
@@ -57,9 +56,9 @@ void Wave4::Draw(void)
 		SetDrawBlendMode(DX_BLENDMODE_ALPHA, alpha2_);
 		// いくぞー！画像
 		DrawBillboard3D(
-			{ rats_[0]->GetTransform()->pos_.x - 50.0f ,
-			rats_[0]->GetTransform()->pos_.y + 140.0f ,
-			rats_[0]->GetTransform()->pos_.z - 10.0f },
+			{ rats_[0]->GetTransform()->pos_.x - 30.0f ,
+			rats_[0]->GetTransform()->pos_.y + 145.0f ,
+			rats_[0]->GetTransform()->pos_.z - 30.0f },
 			0.7f, 0.7f,
 			100.0f,
 			0.0f,
@@ -69,10 +68,10 @@ void Wave4::Draw(void)
 		// かこめかこめー！画像
 		DrawBillboard3D(
 			{ rats_[3]->GetTransform()->pos_.x + 50.0f ,
-			rats_[3]->GetTransform()->pos_.y + 140.0f ,
-			rats_[3]->GetTransform()->pos_.z - 10.0f },
+			rats_[3]->GetTransform()->pos_.y + 130.0f ,
+			rats_[3]->GetTransform()->pos_.z - 40.0f },
 			0.7f, 0.7f,
-			100.0f,
+			85.0f,
 			0.0f,
 			circleRoundImage_,
 			true);
@@ -80,7 +79,7 @@ void Wave4::Draw(void)
 		SetDrawBlendMode(DX_BLENDMODE_ALPHA, alpha3_);
 		// おなかすいたー画像
 		DrawBillboard3D(
-			{ rats_[2]->GetTransform()->pos_.x + 10.0f,
+			{ rats_[2]->GetTransform()->pos_.x + 30.0f,
 			rats_[2]->GetTransform()->pos_.y + 170.0f ,
 			rats_[2]->GetTransform()->pos_.z - 10.0f },
 			0.7f, 0.7f,
@@ -102,7 +101,7 @@ void Wave4::OnStart(void)
 	rats_[0]->ResetRat(RAT_SPAWN_POS, RAT_ANIMATION::SUPPORT2, EVENT_CHANGE_ANIM_TIME);
 	rats_[1]->ResetRat(RAT2_SPAWN_POS, RAT_ANIMATION::ORDER, EVENT_CHANGE_ANIM_TIME_2, false);
 	rats_[2]->ResetRat(RAT3_SPAWN_POS);
-	rats_[3]->ResetRat(RAT4_SPAWN_POS, RAT_ANIMATION::SUPPORT, EVENT_CHANGE_ANIM_TIME_4);
+	rats_[3]->ResetRat(RAT4_SPAWN_POS, RAT_ANIMATION::SUPPORT, EVENT_CHANGE_ANIM_TIME_3);
 }
 
 void Wave4::OnCatRobot(void)
