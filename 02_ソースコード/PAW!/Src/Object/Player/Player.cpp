@@ -92,15 +92,21 @@ namespace
 	// 攻撃ボタン
 	constexpr int ATTACK_BUTTON_GUIDE_UI_POS_X = Application::SCREEN_SIZE_X - BUTTON_GUIDE_UI_SIZE_X / 2;
 	constexpr int ATTACK_BUTTON_GUIDE_UI_POS_Y = Application::SCREEN_SIZE_Y - (BUTTON_GUIDE_UI_SIZE_Y + 90);
-	// 回避ボタン
-	constexpr int AVOID_BUTTON_GUIDE_UI_POS_X = Application::SCREEN_SIZE_X - BUTTON_GUIDE_UI_SIZE_X / 2;
-	constexpr int AVOID_BUTTON_GUIDE_UI_POS_Y = Application::SCREEN_SIZE_Y - (BUTTON_GUIDE_UI_SIZE_Y / 2 + 60);
 	// ジャンプボタン
 	constexpr int JUMP_BUTTON_GUIDE_UI_POS_X = Application::SCREEN_SIZE_X - BUTTON_GUIDE_UI_SIZE_X / 2;
-	constexpr int JUMP_BUTTON_GUIDE_UI_POS_Y = Application::SCREEN_SIZE_Y - 30;
+	constexpr int JUMP_BUTTON_GUIDE_UI_POS_Y = Application::SCREEN_SIZE_Y - (BUTTON_GUIDE_UI_SIZE_Y / 2 + 60);
+	// 回避ボタン
+	constexpr int AVOID_BUTTON_GUIDE_UI_POS_X = Application::SCREEN_SIZE_X - BUTTON_GUIDE_UI_SIZE_X / 2;
+	constexpr int AVOID_BUTTON_GUIDE_UI_POS_Y = Application::SCREEN_SIZE_Y - 30;
 
 	// 範囲外判定用座標処理
 	constexpr float CLAMP_POS_RADIUS = 100.0f;
+
+	// 回避クールタイム
+	constexpr int AVOID_COOL_TIME = 120;
+
+	// フォントサイズ
+	constexpr int FONT_SIZE = 20;
 }
 
 Player::Player(void)
@@ -162,7 +168,15 @@ Player::Player(void)
 
 Player::~Player(void)
 {
+	// フォントの削除
+	DeleteFontToHandle(uiInfo_.font_);
+
 	// 画像解放
+	DeleteGraph(uiInfo_.attackImage_);
+	DeleteGraph(uiInfo_.jumpImage_);
+	DeleteGraph(uiInfo_.avoidImage_);
+	DeleteGraph(uiInfo_.coolTimeImage_);
+
 	for (int i = 0; i < HP_UI_DIV; i++)
 	{
 		DeleteGraph(uiInfo_.hpImage_[i]);
@@ -185,6 +199,13 @@ Player::~Player(void)
 
 void Player::Load(void)
 {
+	// フォントの読み込み
+	uiInfo_.font_ = CreateFontToHandle(
+			"Data/Font/07にくまるフォント.ttf",
+			FONT_SIZE, 
+			9,
+			DX_FONTTYPE_ANTIALIASING);
+
 	// HP画像読み込み
 	LoadDivGraph(
 		"Data/Image/Game/HP.png",
@@ -197,8 +218,9 @@ void Player::Load(void)
 
 	// ボタンガイド画像読み込み
 	uiInfo_.attackImage_ = LoadGraph("Data/Image/Game/Attack.png");
-	uiInfo_.avoidImage_ = LoadGraph("Data/Image/Game/Avoid.png");
 	uiInfo_.jumpImage_ = LoadGraph("Data/Image/Game/Jump.png");
+	uiInfo_.avoidImage_ = LoadGraph("Data/Image/Game/Avoid.png");
+	uiInfo_.coolTimeImage_ = LoadGraph("Data/Image/Game/coolTime.png");
 
 	// X画像
 	uiInfo_.guidePad_.push_back({
@@ -271,7 +293,6 @@ void Player::Init(void)
 // 更新
 void Player::Update(void)
 {
-
 	// 終了していたら処理を行わない
 	if (stateCtrl_.state_ == PLAYER_STATE_END)
 	{
@@ -290,6 +311,9 @@ void Player::Update(void)
 
 	// 無敵時間を更新
 	UpdateInvincible();
+
+	// 回避クールタイムを更新
+	UpdateAvoidCoolTime();
 
 	// 死亡座標へ到達しているか
 	IsReachedDeadPos();
@@ -417,6 +441,9 @@ void Player::InitAvoid(Player& player)
 
 	// 回避フラグを立てる
 	player.info_.isAvoid_ = true;
+
+	// 回避クールタイムを設定
+	player.info_.avoidCoolTime_ = AVOID_COOL_TIME;
 
 	// 回避音
 	AudioManager::GetInstance()->PlaySE(SoundID::SE_AVOID);
@@ -1012,7 +1039,6 @@ void Player::ApplyGravity(void)
 
 		// 地面についたためジャンプフラグを折る
 		info_.isJump_ = false;
-		info_.isAvoid_ = false;
 	}
 }
 
@@ -1038,6 +1064,18 @@ void Player::UpdateInvincible(void)
 	{
 		// プレイヤータグをセット
 		capsuleCollder_->SetCollisionTag(CollisionTag::PLAYER);
+	}
+}
+
+void Player::UpdateAvoidCoolTime(void)
+{
+	if (info_.avoidCoolTime_ > 0)
+	{
+		info_.avoidCoolTime_--;
+		if (info_.avoidCoolTime_ <= 0)
+		{
+			info_.isAvoid_ = false;
+		}
 	}
 }
 
@@ -1593,6 +1631,15 @@ void Player::DrawButtonGuide(void)
 		uiInfo_.attackImage_,
 		true);
 
+	// ジャンプガイド描画
+	DrawRotaGraph(
+		JUMP_BUTTON_GUIDE_UI_POS_X,
+		JUMP_BUTTON_GUIDE_UI_POS_Y,
+		0.4,
+		0.0,
+		uiInfo_.jumpImage_,
+		true);
+
 	// 回避ガイド描画
 	DrawRotaGraph(
 		AVOID_BUTTON_GUIDE_UI_POS_X,
@@ -1602,14 +1649,28 @@ void Player::DrawButtonGuide(void)
 		uiInfo_.avoidImage_,
 		true);
 
-	// ジャンプガイド描画
-	DrawRotaGraph(
-		JUMP_BUTTON_GUIDE_UI_POS_X,
-		JUMP_BUTTON_GUIDE_UI_POS_Y,
-		0.4,
-		0.0,
-		uiInfo_.jumpImage_,
-		true);
+	// 回避クールタイムがあれば
+	if (info_.avoidCoolTime_ > 0)
+	{
+		// 回避ガイドの上にクールタイム描画
+		DrawRotaGraph(
+			AVOID_BUTTON_GUIDE_UI_POS_X,
+			AVOID_BUTTON_GUIDE_UI_POS_Y,
+			0.4,
+			0.0,
+			uiInfo_.coolTimeImage_,
+			true);
+
+		// 残り秒数を表示
+		int i = info_.avoidCoolTime_ / 60 + 1;
+		DrawFormatStringToHandle(
+			AVOID_BUTTON_GUIDE_UI_POS_X - 5,
+			AVOID_BUTTON_GUIDE_UI_POS_Y - 8,
+			0xffffff,
+			uiInfo_.font_,
+			"%d",
+			i);
+	}
 
 
 	if (InputManager::GetInstance()->GetActiveDevice() == InputManager::ActiveDevice::KEY_MOUSE)

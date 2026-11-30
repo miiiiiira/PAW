@@ -104,6 +104,8 @@ struct playerInfo
 	bool isJump_ = false;	// ジャンプをしている最中かどうか
 	bool isAvoid_ = false;	// 回避をしている最中かどうか
 
+	int avoidCoolTime_ = 0;	// 回避クールタイム
+
 	VECTOR avoidPos_ = {};	// 回避先の座標
 
 	int invincibleTime_ = 0;	// 無敵時間
@@ -141,10 +143,12 @@ struct guideButtonInfo
 struct playerUiInfo
 {
 	// 画像ハンドル
+	int font_ = -1;
 	int hpImage_[HP_UI_DIV];					// HP
 	int attackImage_ = -1;						// 攻撃
 	int avoidImage_ = -1;						// 回避
 	int jumpImage_ = -1;						// ジャンプ
+	int coolTimeImage_ = 01;					// クールタイム
 	std::vector<guideButtonInfo> guideMouse_;	// マウスガイドボタン
 	std::vector<guideButtonInfo> guidePad_;		// ゲームパッドガイドボタン
 };
