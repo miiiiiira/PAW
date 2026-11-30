@@ -141,6 +141,7 @@
     </Link>
   </ItemDefinitionGroup>
   <ItemGroup>
+    <ClCompile Include="Src\Graphics\EffectResManager.cpp" />
     <ClCompile Include="Src\Object\Component\Graphics\RenderShadow.cpp" />
     <ClCompile Include="Src\Object\UI\DangerIndicator\DangerIndicator.cpp" />
     <ClCompile Include="Src\Object\Enemy\CatRobot\Attack\CutleryAttack\CutleryAttack.cpp" />
@@ -195,6 +196,7 @@
     <ClCompile Include="Src\Object\Enemy\Wave\Wave4.cpp" />
   </ItemGroup>
   <ItemGroup>
+    <ClInclude Include="Src\Graphics\EffectResManager.h" />
     <ClInclude Include="Src\Object\Component\Graphics\RenderShadow.h" />
     <ClInclude Include="Src\Object\UI\DangerIndicator\DangerIndicator.h" />
     <ClInclude Include="Src\Object\Enemy\CatRobot\Attack\CutleryAttack\CutleryAttack.h" />

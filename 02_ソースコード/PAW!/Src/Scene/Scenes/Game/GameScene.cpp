@@ -28,6 +28,7 @@
 #include "../../../Object/Enemy/Wave/Wave3.h"
 #include "../../../Object/Enemy/Wave/Wave4.h"
 #include "../../../Object/UI/DangerIndicator/DangerIndicator.h"
+#include "../../../Graphics/EffectResManager.h"
 
 #include "GameScene.h"
 
@@ -111,11 +112,17 @@ void GameScene::Load(void)
 
 	// サウンド読みこみ
 	AudioManager::GetInstance()->LoadSceneSound(LoadScene::GAME);
+
+	// エフェクト管理初期化
+	EffectResManager::CreateInstance();
 }
 
 void GameScene::LoadEnd(void)
 {
 	Init();
+
+	// エフェクシアが非同期ロードに対応していないためここでロード
+	EffectResManager::GetInstance()->Load();
 
 	// 参照がほしいクラスにポインタを渡す
 	SetUp();
@@ -225,6 +232,9 @@ void GameScene::Release(void)
 	// オブジェクトマネージャー削除
 	delete objectManager_;
 	objectManager_ = nullptr;
+
+	// エフェクト管理解放
+	EffectResManager::GetInstance()->Destroy();
 
 	// 音の解放
 	AudioManager::GetInstance()->DeleteSceneSound(LoadScene::GAME);

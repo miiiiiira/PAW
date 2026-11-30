@@ -7,20 +7,17 @@ class FpsControl;
 class Application
 {
 public:
-
 	// スクリーンサイズ
 	static constexpr int SCREEN_SIZE_X = 1280;
 	static constexpr int SCREEN_SIZE_Y = 720;
 
 public:
-
 	// シングルトン（生成・取得・削除）
 	static void CreateInstance(void) { if (instance_ == nullptr) { instance_ = new Application(); } }
 	static Application* GetInstance(void) { return instance_; }
 	static void DeleteInstance(void) { if (instance_ != nullptr) delete instance_; instance_ = nullptr; }
 
 private:
-
 	// 静的インスタンス
 	static Application* instance_;
 
@@ -38,7 +35,6 @@ private:
 	Application& operator=(Application&&) = delete;
 
 public:
-
 	void Init(void);		// 初期化
 	void Run(void);			// ゲームループの開始
 	void Delete(void);		// リソースの破棄
@@ -50,7 +46,6 @@ public:
 	void SetEnd(bool isEnd);
 
 private:
-
 	// 初期化失敗
 	bool isInitFail_;
 
@@ -63,4 +58,6 @@ private:
 	// 終了フラグ
 	bool isEnd_;
 
+private:
+	int InitEffekseer(void);
 };

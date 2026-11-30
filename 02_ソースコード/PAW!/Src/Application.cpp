@@ -1,6 +1,7 @@
 ﻿#include "Application.h"
 
 #include <DxLib.h>
+#include <EffekseerForDXLib.h>
 
 #include "System/FpsControl/FpsControl.h"
 #include "Input/InputManager.h"
@@ -22,7 +23,6 @@ Application::~Application(void)
 
 void Application::Init(void)
 {
-
 	// アプリケーションの初期設定
 	SetWindowText("PAW！");
 
@@ -45,6 +45,13 @@ void Application::Init(void)
 
 	isInitFail_ = false;
 	if (DxLib_Init() == -1)
+	{
+		isInitFail_ = true;
+		return;
+	}
+
+	// Effekseerの初期化
+	if (InitEffekseer() == -1)
 	{
 		isInitFail_ = true;
 		return;
@@ -98,6 +105,9 @@ void Application::Run(void)
 
 void Application::Delete(void)
 {
+	// Effekseerを終了する
+	Effkseer_End();
+
 	// 入力制御削除
 	InputManager::DeleteInstance();
 
@@ -133,5 +143,19 @@ bool Application::IsReleaseFail(void) const
 void Application::SetEnd(bool isEnd)
 {
 	isEnd_ = isEnd;
+}
+
+int Application::InitEffekseer(void)
+{
+	if (Effekseer_Init(8000) == -1)
+	{
+		DxLib_End();
+
+		return -1;
+	}
+
+	SetChangeScreenModeGraphicsSystemResetFlag(FALSE);
+	Effekseer_SetGraphicsDeviceLostCallbackFunctions();
+	return 1;
 }
 

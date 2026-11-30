@@ -53,6 +53,7 @@
     <ClCompile Include="Src\Object\Enemy\Wave\Wave4.cpp" />
     <ClCompile Include="Src\Object\UI\DangerIndicator\DangerIndicator.cpp" />
     <ClCompile Include="Src\Object\Component\Graphics\RenderShadow.cpp" />
+    <ClCompile Include="Src\Graphics\EffectResManager.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Src\Application.h" />
@@ -122,5 +123,6 @@
     <ClInclude Include="Src\Object\Enemy\Wave\Wave4.h" />
     <ClInclude Include="Src\Object\UI\DangerIndicator\DangerIndicator.h" />
     <ClInclude Include="Src\Object\Component\Graphics\RenderShadow.h" />
+    <ClInclude Include="Src\Graphics\EffectResManager.h" />
   </ItemGroup>
 </Project>
