@@ -54,6 +54,15 @@ void CutleryAttack::StartAttack(VECTOR pos, VECTOR moveDir, float moveDistance, 
 	// Œü‚«‚ğİ’è
 	info_.moveDir_ = moveDir;
 
+	if (info_.moveDir_.z != 0.0f)
+	{
+		transform_->angle_ = { 0.0f,90.0f * DX_PI_F / 180.0f,0.0f };
+	}
+	else if (info_.moveDir_.x != 0.0f)
+	{
+		transform_->angle_ = {};
+	}
+
 	// “–‚½‚è”»’è‚ÌŒ`ó‚ğİ’è
 	if (std::abs(info_.moveDir_.x) > 0)
 	{
@@ -181,7 +190,7 @@ void CutleryAttack::AddComponets(void)
 	// À•W‚Ìİ’è
 	transform_ = owner_->AddComponent<Transform>();
 	transform_->pos_ = {};
-	transform_->angle_ = { 0.0f,90.0f * DX_PI_F / 180.0f,0.0f };
+	transform_->angle_ = {};
 	transform_->scale_ = { 1.0f,1.0f,1.4f };
 
 	// 3Dƒ‚ƒfƒ‹İ’è

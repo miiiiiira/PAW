@@ -140,8 +140,20 @@ void DangerIndicator::CheckPlateAttack(void)
 		return;
 	}
 
-	// カメラ内に入っているか確認
-	CheckCameraView();
+	bool isAllIdle = true;
+	for (int i = 1; i < catRobot_.GetPlateAttack().size(); i++)
+	{
+		if (catRobot_.GetPlateAttack()[i]->GetState() != PLATE_ATTACK_STATE_IDLE)
+		{
+			isAllIdle = false;
+		}
+	}
+
+	if (isAllIdle)
+	{
+		// カメラ内に入っているか確認
+		CheckCameraView();
+	}
 }
 
 void DangerIndicator::CheckCutleryAttack(void)
@@ -169,14 +181,27 @@ void DangerIndicator::CheckCutleryAttack(void)
 
 		return;
 	}
-	
-	// カメラ内に入っているか確認
-	CheckCameraView();
+
+	bool isAllIdle = true;
+	for (int i = 1; i < catRobot_.GetCutleryAttack().size(); i++)
+	{
+		if (catRobot_.GetCutleryAttack()[i]->GetState() != CUTLERY_ATTACK_STATE_IDLE)
+		{
+			isAllIdle = false;
+		}
+	}
+
+	if (isAllIdle)
+	{
+		// カメラ内に入っているか確認
+		CheckCameraView();
+	}
 }
 
 void DangerIndicator::CheckCameraView(void)
 {
 	VECTOR attackPos = catRobot_.GetPlateCutleryAttackPos();
+
 	// カメラの視界に入っていれば処理を行わない
 	if (!CheckCameraViewClip(attackPos)) return;
 
