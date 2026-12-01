@@ -135,10 +135,20 @@ void GameClear::Update(void)
 		break;
 
 	case GameClear::STATE::SCROLL:
-		scrollY_ -= SCROLL_SPEED;
+		// 早送りボタンを押されていたらスクロール速度を上げる
+		if(InputManager::GetInstance()->FastForwardButton())
+					{
+			scrollY_ -= SCROLL_SPEED * 3;
+		}
+		else
+		{
+			scrollY_ -= SCROLL_SPEED;
+		}
 
+		// 画像の最大値まで来たら
 		if (scrollY_ <= LIMIT_Y)
 		{
+			// 終了へ
 			scrollY_ = LIMIT_Y;
 			state_ = STATE::WAIT_END;
 		}

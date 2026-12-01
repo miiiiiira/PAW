@@ -184,6 +184,9 @@ public:
 	// スキップ
 	bool SkipButton(void);
 
+	// 早送り
+	bool FastForwardButton(void);
+
 	// パッドの選択キー
 	// 上
 	bool SelectUpPad(void);

@@ -244,7 +244,13 @@ bool InputManager::PauseEndButton(void)
 bool InputManager::SkipButton(void)
 {
 	return  FindMouse(MOUSE_INPUT_LEFT).keyNew
-		|| IsPadBtnNew(JOYPAD_NO::PAD1, JOYPAD_BTN::A)
+		|| IsPadBtnNew(JOYPAD_NO::PAD1, JOYPAD_BTN::A);
+}
+
+bool InputManager::FastForwardButton(void)
+{
+	return FindMouse(MOUSE_INPUT_RIGHT).keyNew
+		|| IsPadBtnNew(JOYPAD_NO::PAD1, JOYPAD_BTN::RB)
 		|| IsNew(KEY_INPUT_SPACE);
 }
 
