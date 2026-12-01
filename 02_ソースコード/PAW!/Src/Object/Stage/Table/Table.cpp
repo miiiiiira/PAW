@@ -20,8 +20,7 @@ void Table::Init(void)
 	// 3Dモデル設定
 	render3D_ = owner_->AddComponent<Render3D>();
 	render3D_->Init();
-	render3D_->SetModel("Data/Model/Object/Table/Table.mv1");
-
+	render3D_->SetModel(modelPath_);
 }
 
 void Table::Update(void)
@@ -35,3 +34,12 @@ void Table::Draw3D(void)
 	DrawSphere3D(transform_->pos_, TABLE_RADIUS, 12, 0xff0000, 0xff0000,false);
 }
 #endif // _DEBUG
+
+void Table::SetParam(VECTOR pos, VECTOR scale)
+{
+	// 指定の値をセット
+	transform_->pos_ = pos;
+
+	transform_->scale_ = scale;
+	MV1SetScale(render3D_->GetModel(), scale);
+}

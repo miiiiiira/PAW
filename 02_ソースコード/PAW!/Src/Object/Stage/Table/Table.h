@@ -1,5 +1,7 @@
 #pragma once
 
+#include<string>
+
 #include "../../Component/Component.h"
 #include "../../Component/Transform/Transform.h"
 
@@ -25,6 +27,10 @@ public:
 #endif // _DEBUG
 
 public:
+	void SetModelPath(const std::string modelPath) { modelPath_ = modelPath; }
+	void SetParam(VECTOR pos, VECTOR scale);
+
+public:
 	// Transformを返す
 	Transform* GetTransform(void) { return transform_; }
 
@@ -32,4 +38,6 @@ private:
 	// コンポーネント
 	Transform* transform_ = nullptr;
 	Render3D* render3D_ = nullptr;
+
+	std::string modelPath_ = "Data/Model/Object/Table/Table.mv1";
 };

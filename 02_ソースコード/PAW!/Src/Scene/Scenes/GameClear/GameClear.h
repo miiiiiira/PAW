@@ -31,22 +31,6 @@ private:
 	static constexpr int SWEAT_NUM = 10;
 
 private:
-	// カメラの作成
-	void CameraCreate(void);
-	// ゲームクリアネズミの作成
-	void ClearRatCreate(void);
-	// ゲームクリアプレイヤーの作成
-	void ClearPlayerCreate(void);
-	// 参照系
-	void SetUp(void);
-
-	// 画像の読み込み
-	void LoadImages(void);
-
-	// スキップ処理
-	void UpdateSkip(void);
-
-private:
 	// オブジェクトマネージャー
 	ObjectManager* objectManager_ = nullptr;
 
@@ -75,4 +59,21 @@ private:
 	// 現在の汗画像
 	int nowSweatImage_ = 0;
 	int sweatCounter_ = 0;
+
+private:
+	// カメラの作成
+	void CameraCreate(void);
+	// ゲームクリアネズミの作成
+	void ClearRatCreate(void);
+	// ゲームクリアプレイヤーの作成
+	void ClearPlayerCreate(void);
+	// 参照系
+	void SetUp(void);
+
+	// 画像の読み込み
+	void LoadImages(void);
+
+	// スキップ処理
+	void UpdateSkip(void);
+
 };

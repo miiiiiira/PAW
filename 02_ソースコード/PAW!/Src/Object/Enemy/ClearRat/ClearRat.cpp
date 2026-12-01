@@ -16,8 +16,8 @@ namespace
 	constexpr float ANIM_SPEED_ATTACK = 0.8f;
 	constexpr float ANIM_SPEED_ATTACK_END = 0.6f;
 	constexpr float ANIM_SPEED_ORDER = 0.5f;
-	constexpr float ANIM_SPEED_SUPPORT = 0.6f;
-	constexpr float ANIM_SPEED_SUPPORT2 = 0.8f;
+	constexpr float ANIM_SPEED_SUPPORT = 0.5f;
+	constexpr float ANIM_SPEED_SUPPORT2 = 0.4f;
 }
 
 ClearRat::ClearRat(void)

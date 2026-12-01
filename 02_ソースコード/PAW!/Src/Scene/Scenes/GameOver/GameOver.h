@@ -7,23 +7,6 @@
 class GameOver : public SceneBase
 {
 public:
-
-	// 選択ボタンの種類
-	enum TYPE
-	{
-		RETRY,			// リトライ
-		RETURN_TITLE,	// タイトルへ戻る
-		NONE,
-	};
-
-	struct ButtonInfo
-	{
-		TYPE type;
-		int graphHandle;
-		int x, y;
-		int sizeX, sizeY;
-	};
-
 	GameOver(void);					// コンストラクタ
 	~GameOver(void) override;		// デストラクタ
 
@@ -35,42 +18,60 @@ public:
 	void Release(void)	override;	// 解放
 
 private:
+	// 選択ボタンの種類
+	enum class BUTTON_TYPE
+	{
+		NONE,		// 選択されていない
+		CONTINUE,	// 続ける
+		TITLE,		// タイトルへ戻る
+		MAX,
+	};
 
-	void SelectUpdate(void);	// 選択処理
+	struct ButtonInfo
+	{
+		BUTTON_TYPE type;	// 選択している種類
+		int graphHandleOff;	// 選択されていない場合の画像ハンドル
+		int graphHandleOn;	// 選択されている場合の画像ハンドル
+		float x, y;			// 座標
+		int sizeX, sizeY;	// 画像サイズ
+	};
+
+private:
+	// オブジェクトマネージャー
+	ObjectManager* objectManager_ = nullptr;
+
+private:
+	// 画像ハンドル
+	int handle_ = -1;	// 背景
+	int gameOverhandle_ = -1;	// ゲームオーバー画像	
+
+	// ボタンの情報を格納する配列
+	std::vector<ButtonInfo> buttons_;		
 	
-	void MouseSelect(void);		// マウス選択
+	// 現在選択している種類
+	BUTTON_TYPE currentType_;	
 
+private:
+	// カメラの作成
+	void CameraCreate(void);
+	// ゲームクリアネズミの作成
+	void ClearRatCreate(void);
+	// テーブル作成
+	void ClearTableCreate(void);
+	// 参照系
+	void SetUp(void);
+
+	// 画像の読み込み
+	void LoadImages(void);
+
+	// 選択処理
+	void SelectUpdate(void);
+	void MouseSelect(void);		// マウス選択
 	void PadSelect(void);		// パッド選択
 
-private:
-
-	// RETRY画像サイズ
-	static constexpr int RETRY_SIZE_X = 152;
-	static constexpr int RETRY_SIZE_Y = 32;
-
-	// RETRY
-	static constexpr int RETRY_POS_X = Application::SCREEN_SIZE_X / 2 - RETRY_SIZE_X / 2;
-	static constexpr int RETRY_POS_Y = 485;
-
-	// RETURN_TITLE画像サイズ
-	static constexpr int RETURN_TITLE_SIZE_X = 152;
-	static constexpr int RETURN_TITLE_SIZE_Y = 32;
-
-	// RETURN_TITLE
-	static constexpr int RETURN_TITLE_POS_X = Application::SCREEN_SIZE_X / 2 - RETURN_TITLE_SIZE_X / 2;
-	static constexpr int RETURN_TITLE_POS_Y = 550;
-
-	static constexpr int FRAME_OFFSET = 10;	// フレームのオフセット
-
-
-private:
-
-	// 画像ハンドル
-	int handle_ = -1;		// ゲームオーバー画像
-
-	std::vector<ButtonInfo> buttons_;		// ボタンの情報を格納する配列
-	
-	TYPE currentType_;	// 現在選択しているメニュー
-
+	// 続けるボタンの処理
+	void UpdateContinue(void);	
+	// タイトルへ戻るボタンの処理
+	void UpdateTitle(void);
 };
 
