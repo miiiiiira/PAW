@@ -6,10 +6,10 @@
 #include "../../../Collision/3DCollider/CapsuleCollider.h"
 #include "../../Stage/Table/Table.h"
 #include "../../../Math/Math.h"
-
-#include "Rat.h"
 #include "../../../Audio/AudioManager.h"
 #include "../Wave/WaveManager.h"
+
+#include "Rat.h"
 
 namespace
 {

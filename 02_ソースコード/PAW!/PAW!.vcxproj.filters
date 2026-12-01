@@ -54,6 +54,8 @@
     <ClCompile Include="Src\Object\UI\DangerIndicator\DangerIndicator.cpp" />
     <ClCompile Include="Src\Object\Component\Graphics\RenderShadow.cpp" />
     <ClCompile Include="Src\Graphics\EffectResManager.cpp" />
+    <ClCompile Include="Src\Object\Enemy\ClearRat\ClearRat.cpp" />
+    <ClCompile Include="Src\Object\Player\ClearPlayer\ClearPlayer.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Src\Application.h" />
@@ -124,5 +126,7 @@
     <ClInclude Include="Src\Object\UI\DangerIndicator\DangerIndicator.h" />
     <ClInclude Include="Src\Object\Component\Graphics\RenderShadow.h" />
     <ClInclude Include="Src\Graphics\EffectResManager.h" />
+    <ClInclude Include="Src\Object\Enemy\ClearRat\ClearRat.h" />
+    <ClInclude Include="Src\Object\Player\ClearPlayer\ClearPlayer.h" />
   </ItemGroup>
 </Project>

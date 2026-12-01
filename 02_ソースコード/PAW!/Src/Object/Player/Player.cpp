@@ -1672,7 +1672,6 @@ void Player::DrawButtonGuide(void)
 			i);
 	}
 
-
 	if (InputManager::GetInstance()->GetActiveDevice() == InputManager::ActiveDevice::KEY_MOUSE)
 	{
 		// ボタンガイド描画マウス
