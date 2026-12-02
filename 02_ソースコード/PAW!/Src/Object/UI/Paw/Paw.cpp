@@ -7,11 +7,11 @@ Paw* Paw::instance_ = nullptr;
 namespace
 {
 	// 肉球画像のサイズ変化用の値
-	constexpr float PAW_SIZE_CHANGE_VALUE = 0.015f;
+	constexpr float PAW_SIZE_CHANGE_VALUE = 0.004f;
 
 	// 肉球画像のサイズ変化の最小値と最大値
-	constexpr float PAW_SIZE_CHANGE_MIN = 0.6f;
-	constexpr float PAW_SIZE_CHANGE_MAX = 1.0f;
+	constexpr float PAW_SIZE_CHANGE_MIN = 0.15f;
+	constexpr float PAW_SIZE_CHANGE_MAX = 0.25f;
 }
 
 Paw::Paw(void)
@@ -62,4 +62,10 @@ void Paw::DrawF(float x, float y)
 void Paw::Release(void)
 {
 	DeleteGraph(pawImage_);
+}
+
+void Paw::ResetValue(void)
+{
+	value_ = PAW_SIZE_CHANGE_MAX;
+	isBig_ = false;
 }

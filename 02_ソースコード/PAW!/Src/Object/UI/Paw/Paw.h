@@ -29,13 +29,13 @@ public:
 	
 public:
 	// サイズ変化用の値をリセット
-	void ResetValue(void) { value_ = 1.0f; }
+	void ResetValue(void);
 
 private:
 	// 肉球画像
 	int pawImage_ = -1;
 	
 	// サイズ変化用の値
-	float value_ = 1.0f;	
+	float value_ = 0.0f;
 	bool isBig_ = true;
 };
