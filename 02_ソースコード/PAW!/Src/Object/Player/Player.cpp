@@ -73,10 +73,11 @@ namespace
 	constexpr int STATUS_DRAW_POS_OFFSET = 10;	// オフセット
 
 	// HP画像
+	constexpr double HP_UI_DEAW_RATE = 0.45;
 	constexpr int HP_UI_SIZE_X = 1024;
 	constexpr int HP_UI_SIZE_Y = 256;
-	constexpr int HP_UI_DEAW_SIZE_X = HP_UI_SIZE_X / 2;
-	constexpr int HP_UI_DEAW_SIZE_Y = HP_UI_SIZE_Y / 2;
+	constexpr int HP_UI_DEAW_SIZE_X = static_cast<int>(HP_UI_SIZE_X * HP_UI_DEAW_RATE) + 10;
+	constexpr int HP_UI_DEAW_SIZE_Y = static_cast<int>(HP_UI_SIZE_Y * HP_UI_DEAW_RATE);
 
 	// ダメージ時のリアクション設定
 	constexpr COLOR_F COLOR_DIF_DEFAULT = { 1.0f, 1.0f, 1.0f, 1.0f };	// 標準の拡散光色
@@ -201,10 +202,10 @@ void Player::Load(void)
 {
 	// フォントの読み込み
 	uiInfo_.font_ = CreateFontToHandle(
-			"Data/Font/07にくまるフォント.ttf",
-			FONT_SIZE, 
-			9,
-			DX_FONTTYPE_ANTIALIASING);
+		"Data/Font/07にくまるフォント.ttf",
+		FONT_SIZE,
+		9,
+		DX_FONTTYPE_ANTIALIASING);
 
 	// HP画像読み込み
 	LoadDivGraph(
@@ -1613,8 +1614,8 @@ void Player::DrawHP(void)
 	// HP描画
 	DrawRotaGraph(
 		HP_UI_DEAW_SIZE_X / 2,
-		HP_UI_DEAW_SIZE_Y / 2,
-		0.5,
+		Application::SCREEN_SIZE_Y - HP_UI_DEAW_SIZE_Y / 2,
+		HP_UI_DEAW_RATE,
 		0.0,
 		uiInfo_.hpImage_[info_.hp_],
 		true);
