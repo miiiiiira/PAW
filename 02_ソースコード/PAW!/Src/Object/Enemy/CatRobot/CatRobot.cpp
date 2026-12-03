@@ -30,6 +30,10 @@ namespace
 	// リミット設定
 	constexpr int INVINCIBLE_TIME = 20;	// 無敵時間
 
+	// アニメーション設定
+	constexpr float ANIM_SPEED_IDLE = 0.6f;
+	constexpr float ANIM_SPEED_CONFUSION = 0.7f;
+
 	// 攻撃設定
 	// 攻撃1の（食材攻撃）
 	constexpr float ATTACK1_POS_Y = 1000.0f;	// Y座標
@@ -199,6 +203,8 @@ void CatRobot::UpdateState(void)
 
 void CatRobot::InitIdle(CatRobot& catRobot)
 {
+	// 待機アニメーション再生
+	catRobot.animation_->Play(static_cast<int>(CAT_ROBOT_ANIMATION::IDLE));
 }
 
 void CatRobot::InitMove(CatRobot& catRobot)
@@ -588,6 +594,9 @@ void CatRobot::InitChanceStart(CatRobot& catRobot)
 
 	// シェイプ変更
 	MV1SetShapeRate(catRobot.render3D_->GetHandle(), 4, 1.0f);
+
+	// 待機アニメーション再生
+	catRobot.animation_->Play(static_cast<int>(CAT_ROBOT_ANIMATION::CONFUSION));
 }
 
 void CatRobot::InitChanceStun(CatRobot& catRobot)
@@ -605,6 +614,9 @@ void CatRobot::InitChanceEnd(CatRobot& catRobot)
 
 	// シェイプ変更
 	MV1SetShapeRate(catRobot.render3D_->GetHandle(), 4, 0.0f);
+	
+	// 待機アニメーション再生
+	catRobot.animation_->Play(static_cast<int>(CAT_ROBOT_ANIMATION::IDLE));
 }
 
 void CatRobot::UpdateChanceStart(CatRobot& catRobot)
@@ -694,9 +706,13 @@ void CatRobot::AddComponets(void)
 	animation_->Init();
 	// アニメーション登録
 	animation_->AddInFbx(
-		static_cast<int>(CAT_ROBOT_ANIMATION::STANDING_IDLE),
-		10,
-		static_cast<int>(CAT_ROBOT_ANIMATION::STANDING_IDLE));
+		static_cast<int>(CAT_ROBOT_ANIMATION::IDLE),
+		ANIM_SPEED_IDLE,
+		static_cast<int>(CAT_ROBOT_ANIMATION::IDLE));
+	animation_->AddInFbx(
+		static_cast<int>(CAT_ROBOT_ANIMATION::CONFUSION),
+		ANIM_SPEED_CONFUSION,
+		static_cast<int>(CAT_ROBOT_ANIMATION::CONFUSION));
 
 	attack1_.clear();
 	plateAttack_.clear();
