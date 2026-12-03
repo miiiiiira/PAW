@@ -30,13 +30,10 @@ public:
 	// エフェクトの種類
 	enum class TYPE
 	{
-		ITEM_BREAK_AMPHORA,	// 大きいツボ
-		ITEM_BREAK_BOTTLE,	// 茶色瓶
-		ITEM_BREAK_GOBLET,	// 杯
-		ITEM_BREAK_JAR,		// 食用瓶
-		ITEM_BREAK_MUG,		// 木のマグカップ
-		ITEM_BREAK_POTION,	// ポーション
-		ITEM_BREAK_SKULL,	// 頭蓋骨
+		ATTACK_HIT,		// ネズミ攻撃
+		ATTACK_ROBO,	// ロボ攻撃
+		BREAK_SMOKE,	// 故障煙
+		JUMP,			// ジャンプ
 	};
 
 public:

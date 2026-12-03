@@ -44,7 +44,7 @@ public:
 	bool IsAttackEnd(void) { return stateCtrl_.state_ == RAT_STATE_ATTACK && stateCtrl_.attackState_ == RAT_ATTACK_AFTER; }
 
 	// 敵のパラメータをリセットする
-	void ResetRat(VECTOR pos, RAT_ANIMATION anim = RAT_ANIMATION::MAX,int eventIdleTime = 0, bool isLoop = true);
+	void ResetRat(VECTOR pos, RAT_ANIMATION anim = RAT_ANIMATION::MAX, int eventIdleTime = 0, bool isLoop = true);
 	void SetEventEndPos(VECTOR pos);	// 座標のみ
 
 private:
@@ -155,7 +155,7 @@ private:
 	void SetDamage(void);
 
 	// 吹っ飛びリアクションをさせる
-	void SetHitReact(VECTOR moveDir);
+	void SetHitReact(VECTOR moveDir, float moveSpeed, float velocityY);
 
 	// 衝突判定の検知
 	void OnCollision(Collider* other) override;

@@ -15,11 +15,13 @@
 #include "../../Application.h"
 
 #include "Player.h"
+#include "../../Graphics/EffectResManager.h"
 
 namespace
 {
 	// 初期化系
 	constexpr VECTOR DEFAULT_ANGLE = { 0.0f,DX_PI_F,0.0f };
+	constexpr float PLAYER_RADIUS = 40.0f;
 
 	// リミット設定
 	constexpr float DAMAGE_POS_Y = -2000.0f;	// プレイヤーがダメージを受ける座標
@@ -50,6 +52,9 @@ namespace
 	constexpr int SHAKE_TIME = 20;		// 揺らす時間
 
 	// 攻撃設定
+	constexpr float ATTACK_RADIUS = 50.0f;								// 攻撃の当たり判定の半径
+	constexpr VECTOR ATTACK_CENTER_OFFSET = { 0.0f, 50.0f, -(ATTACK_RADIUS + PLAYER_RADIUS) };	// 攻撃の当たり判定をずらす数値
+	
 	constexpr float HIT_ATTACK_FRAME = 3.0f;	// 攻撃が当たるアニメーションフレーム
 	constexpr float ASSIST_RANGE = 300.0f;		// プレイヤー周辺の円半径
 	constexpr float ASSIST_ANGLE = 120.0f;		// 補正可能角度
@@ -812,6 +817,13 @@ void Player::InitJumpStart(Player& player)
 
 void Player::InitJumping(Player& player)
 {
+	// ジャンプエフェクトを再生
+	EffectResManager::GetInstance()->PlayEffect(
+		0.5f,
+		{},
+		player.transform_->pos_,
+		EffectResManager::TYPE::JUMP);
+
 	player.animation_->Play(static_cast<int>(PLAYER_ANIMATION::JUMP));
 }
 
@@ -938,7 +950,7 @@ void Player::AddComponets(void)
 	capsuleCollder_->AddCapsule(
 		VGet(0.0f, 75.0f, 0.0f),
 		VGet(0.0f, 30.0f, 0.0f),
-		40.0f);
+		PLAYER_RADIUS);
 	// タグの設定
 	capsuleCollder_->SetCollisionTag(CollisionTag::PLAYER);
 	capsuleCollder_->SetInverseMass(1.0f);
@@ -947,8 +959,8 @@ void Player::AddComponets(void)
 	sphereCollder_ = owner_->AddComponent<SphereCollider>();
 	sphereCollder_->Init();
 	// 球の設定
-	sphereCollder_->SetCenterOffset(VGet(0.0f, 70.0f, -120.0f));
-	sphereCollder_->SetRadius(70.0f);
+	sphereCollder_->SetCenterOffset(ATTACK_CENTER_OFFSET);
+	sphereCollder_->SetRadius(ATTACK_RADIUS);
 	// タグの設定
 	sphereCollder_->SetCollisionTag(CollisionTag::NONE);
 	sphereCollder_->SetInverseMass(-1.0f);
@@ -1278,8 +1290,17 @@ void Player::UpdateAttackState(float StartAttackFrame)
 		// カプセルコライダーのタグがNONEではなかったら処理を行わない
 		if (sphereCollder_->GetCollisionTag() != CollisionTag::NONE)return;
 
-		// カプセルコライダーのタグをプレイヤー攻撃へ
-		sphereCollder_->SetCollisionTag(CollisionTag::PLAYER_ATTACK);
+		// 攻撃の種類が３段目だったら強攻撃へ
+		if (stateCtrl_.attackState_ == PLAYER_ATTACK_3)
+		{
+			// カプセルコライダーのタグをプレイヤー強攻撃へ
+			sphereCollder_->SetCollisionTag(CollisionTag::PLAYER_STRONG_ATTACK);
+		}
+		else
+		{
+			// カプセルコライダーのタグをプレイヤー攻撃へ
+			sphereCollder_->SetCollisionTag(CollisionTag::PLAYER_ATTACK);
+		}
 	}
 }
 
@@ -1480,6 +1501,7 @@ void Player::AttackOnCollision(void)
 	switch (sphereCollder_->GetCollisionTag())
 	{
 	case CollisionTag::PLAYER_ATTACK:
+	case CollisionTag::PLAYER_STRONG_ATTACK:
 		// 敵本体と接触した
 		// 攻撃が当たったフラグを立てる
 		info_.isAttackHit_ = true;

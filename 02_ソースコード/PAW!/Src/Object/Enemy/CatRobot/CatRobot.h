@@ -19,7 +19,10 @@ class CatRobot : public Component
 {
 public:
 	// 体力設定
-	static constexpr int DEFAULT_HP = 20;	// 初期HP
+	static constexpr int DEFAULT_HP = 52;	// 初期HP
+	static constexpr int WAVE_1_HP = DEFAULT_HP - 7;	// 初期HP
+	static constexpr int WAVE_2_HP = WAVE_1_HP - 15;	// 初期HP
+	static constexpr int WAVE_3_HP = WAVE_2_HP - 15;	// 初期HP
 
 public:
 	CatRobot(void);				// コンストラクタ

@@ -105,7 +105,7 @@ bool Wave1::CheckEventClear(void)
 
 bool Wave1::CheckCatRobotClear(void)
 {
-	if (catRobot_->GetNowHP() <= CatRobot::DEFAULT_HP - 5)
+	if (catRobot_->GetNowHP() <= CatRobot::WAVE_1_HP)
 	{
 		return true;
 	}

@@ -74,6 +74,8 @@ struct SoundData
 	std::string path;		// サウンドのパス
 	SoundType type;
 	int volume;				// 音量 (0～255)
+	float pith;				// ピッチの倍率
+	float stretchRate;		// 音の長さの倍率
 	std::string introPath;	// イントロ用のパス(空なら通常再生)
 };
 

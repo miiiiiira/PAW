@@ -10,9 +10,16 @@
 #include "../Wave/WaveManager.h"
 
 #include "Rat.h"
+#include "../../../Graphics/EffectResManager.h"
 
 namespace
 {
+	// リミット設定
+	constexpr int INVINCIBLE_TIME = 10;		// 無敵時間
+	constexpr int WAIT_TIME = 120;			// 待機時間
+	constexpr int SWAY_NUM_MAX = 4;			// 揺れの最大回数
+	constexpr int RANDOM_RIMIT = 1000;		// ランダム用の最大係数
+
 	// 移動設定
 	constexpr float MOVE_SPEED = 5.0f;			// 移動速度
 	constexpr float MIN_MOVE_SPEED = 3.0f;		// 最低移動速度
@@ -29,7 +36,7 @@ namespace
 	constexpr float ANGLE_COEFFICIENT = 0.2f;	// 補間の係数
 
 	// 体力設定
-	constexpr int DEFAULT_HP = 3;	// 初期HP
+	constexpr int DEFAULT_HP = 5;	// 初期HP
 
 	// 重力設定
 	constexpr float JUMP_POW = 17.0f;	// ジャンプ力
@@ -40,6 +47,12 @@ namespace
 	constexpr float HIT_REACT_FRICTION = 0.5f;							// ダメージ時のリアクション時の摩擦
 	constexpr COLOR_F COLOR_DIF_DEFAULT = { 1.0f, 1.0f, 1.0f, 1.0f };	// 標準の拡散光色
 	constexpr COLOR_F COLOR_DIF_BLINK = { 1.0f, 0.2f, 0.2f, 1.0f };		// ダメージ時の拡散光色
+
+	// ヒットリアクション時
+	static constexpr float HIT_REACT_MOVE_SPEED = 7.0f;			// 移動速度
+	static constexpr float HIT_REACT_VELOCITY_Y = 5.0f;			// ジャンプ力
+	static constexpr float HIT_REACT_MOVE_SPEED_LONG = 15.0f;	// 移動速度
+	static constexpr float HIT_REACT_VELOCITY_Y_LONG = 20.0f;	// ジャンプ力
 
 	// アニメーション設定
 	constexpr float ANIM_SPEED_IDLE = 0.6f;
@@ -52,12 +65,6 @@ namespace
 	constexpr float ANIM_SPEED_ORDER = 0.5f;
 	constexpr float ANIM_SPEED_SUPPORT = 0.6f;
 	constexpr float ANIM_SPEED_SUPPORT2 = 0.8f;
-
-	// リミット設定
-	constexpr int INVINCIBLE_TIME = 10;		// 無敵時間
-	constexpr int WAIT_TIME = 120;			// 待機時間
-	constexpr int SWAY_NUM_MAX = 4;			// 揺れの最大回数
-	constexpr int RANDOM_RIMIT = 1000;		// ランダム用の最大係数
 
 	// イベントシーン設定
 	constexpr float EVENT_MOVE_DISTANCE = 430.0f;	// イベントシーン時の移動距離
@@ -1093,7 +1100,7 @@ void Rat::SetDamage(void)
 	}
 }
 
-void Rat::SetHitReact(VECTOR moveDir)
+void Rat::SetHitReact(VECTOR moveDir, float moveSpeed, float velocityY)
 {
 	// 死亡していたら吹き飛び処理を行わない
 	if (stateCtrl_.state_ == RAT_STATE_DEAD)return;
@@ -1102,10 +1109,10 @@ void Rat::SetHitReact(VECTOR moveDir)
 	info_.moveDir_ = moveDir;
 
 	// 指定された移動速度を設定
-	info_.moveSpeed_ = 7.0f;
+	info_.moveSpeed_ = moveSpeed;
 
 	// 指定されたジャンプ力を設定
-	info_.velocityY_ = 10.0f;
+	info_.velocityY_ = velocityY;
 
 	// ダメージを受けたステートへ
 	ChangeState(RAT_STATE_HIT);
@@ -1138,7 +1145,30 @@ void Rat::OnCollision(Collider* other)
 		SetDamage();
 
 		// 吹っ飛びリアクションをさせる
-		SetHitReact(other->GetCollisionInfo().normal);
+		SetHitReact(
+			other->GetCollisionInfo().normal,
+			HIT_REACT_MOVE_SPEED,
+			HIT_REACT_VELOCITY_Y);
+		break;
+	case CollisionTag::PLAYER_STRONG_ATTACK:
+		// プレイヤーの攻撃を受けた
+		// 死亡処理に入っていたら処理を行わない
+		if (stateCtrl_.state_ == RAT_STATE_DEAD ||
+			stateCtrl_.state_ == RAT_STATE_END)return;
+
+		// 無敵時間があればダメージを与えない
+		if (info_.invincibleTime_ > 0)return;
+
+		// ダメージ処理
+		SetDamage();
+
+		VECTOR vec = VSub(transform_->pos_,playerTransform_->pos_);
+
+		// 吹っ飛びリアクションをさせる
+		SetHitReact(
+			VNorm(vec),
+			HIT_REACT_MOVE_SPEED_LONG,
+			HIT_REACT_VELOCITY_Y_LONG);
 		break;
 
 	default:

@@ -134,6 +134,19 @@ void AudioManager::LoadSceneSound(LoadScene scene)
 		if (data.type == SoundType::SE_3D)
 			SetCreate3DSoundFlag(true);
 
+		// ピッチの変更
+		if (data.pith != 0.0f)
+		{
+			SetCreateSoundPitchRate(data.pith);
+		}
+
+		// 曲の長さの変更
+		if (data.stretchRate != 0.0f)
+		{
+			// ピッチの変更
+			SetCreateSoundTimeStretchRate(data.stretchRate);
+		}
+
 		// イントロ付きBGMか？
 		if (data.type == SoundType::BGM && !data.introPath.empty())
 		{
@@ -150,7 +163,9 @@ void AudioManager::LoadSceneSound(LoadScene scene)
 			res.handle = LoadSoundMem(data.path.c_str());
 		}
 
-		// 3Dサウンドフラグは切っておく
+		// サウンド変更に使用したものは戻しておく
+		SetCreateSoundPitchRate(1.0f);
+		SetCreateSoundTimeStretchRate(1.0f);
 		SetCreate3DSoundFlag(false);
 
 		res.volume = data.volume;

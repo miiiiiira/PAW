@@ -12,6 +12,7 @@
 #include "../Wave/WaveManager.h"
 
 #include "CatRobot.h"
+#include "../../../Graphics/EffectResManager.h"
 
 namespace
 {
@@ -54,10 +55,11 @@ namespace
 	constexpr int PLATE_IDLE_COUNT = 60;			// 待機時間の基準値
 	// 攻撃全体の回数
 	constexpr int ATTACK_NUM_ALL = 1;
-	// 攻撃2,3の（お皿攻撃）
+	// 攻撃4,5の（カトラリー攻撃）
 	constexpr float CUTLERY_POS_Y = 30.0f;				// Y座標
 	constexpr int CUTLERY_FLYING_NUM = 4;				// 個数
 	constexpr float CUTLERY_MOVE_DISTANCE = 2000.0f;	// 攻撃距離
+	constexpr int CUTLERY_IDLE = 75;
 	constexpr int CUTLERY_IDLE_COUNT = 50;
 
 	// ダメージ時のリアクション設定
@@ -614,7 +616,7 @@ void CatRobot::InitChanceEnd(CatRobot& catRobot)
 
 	// シェイプ変更
 	MV1SetShapeRate(catRobot.render3D_->GetHandle(), 4, 0.0f);
-	
+
 	// 待機アニメーション再生
 	catRobot.animation_->Play(static_cast<int>(CAT_ROBOT_ANIMATION::IDLE));
 }
@@ -643,7 +645,7 @@ void CatRobot::UpdateChanceStun(CatRobot& catRobot)
 {
 	catRobot.info_.stunTime_--;
 
-	if (catRobot.info_.stunTime_ <= 0 || 
+	if (catRobot.info_.stunTime_ <= 0 ||
 		WaveManager::GetInstance().GetCurrentWave()->GetState() != WaveBase::WAVE_STATE::CAT_ROBOT)
 	{
 		// スタン終了状態へ
@@ -773,12 +775,12 @@ void CatRobot::UpdateInvincible(void)
 		--info_.invincibleTime_;
 		if (info_.invincibleTime_ % INVINCIBLE_TIME > (INVINCIBLE_TIME / 2 - 1))
 		{
-			MV1SetMaterialDifColor(render3D_->GetHandle(), 0, COLOR_DIF_BLINK);
+			MV1SetMaterialDifColor(render3D_->GetHandle(), 2, COLOR_DIF_BLINK);
 
 		}
 		else
 		{
-			MV1SetMaterialDifColor(render3D_->GetHandle(), 0, COLOR_DIF_DEFAULT);
+			MV1SetMaterialDifColor(render3D_->GetHandle(), 2, COLOR_DIF_DEFAULT);
 		}
 	}
 }
@@ -990,8 +992,17 @@ void CatRobot::ResetCutleryAttackPos(bool leftRight)
 			pos.z = PLATE_MOVE_DISTANCE * -dir.z;
 		}
 
-		// 座標を設定
-		cutleryAttack_[i]->StartAttack(pos, dir, CUTLERY_MOVE_DISTANCE, CUTLERY_IDLE_COUNT * i);
+		if (i == 0)
+		{
+			// 座標を設定
+			cutleryAttack_[i]->StartAttack(pos, dir, CUTLERY_MOVE_DISTANCE, CUTLERY_IDLE);
+		}
+		else
+		{
+			// 座標を設定
+			cutleryAttack_[i]->StartAttack(pos, dir, CUTLERY_MOVE_DISTANCE, CUTLERY_IDLE_COUNT * i + CUTLERY_IDLE);
+		}
+
 	}
 
 	// 攻撃開始される座標を保存しておく(攻撃の中心)
@@ -1087,6 +1098,7 @@ void CatRobot::OnCollision(Collider* other)
 		break;
 
 	case CollisionTag::PLAYER_ATTACK:
+	case CollisionTag::PLAYER_STRONG_ATTACK:
 		// スタン状態だったらダメージを与える
 		if (stateCtrl_.state_ == CAT_ROBOT_STATE_CHANCE &&
 			stateCtrl_.chanceState_ == CAT_ROBOT_CHANCE_STUN)
