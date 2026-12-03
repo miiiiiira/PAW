@@ -60,12 +60,21 @@ enum class SoundType
 	SE_3D,
 };
 
+// フェード状態
+enum class BgmFadeState
+{
+	NONE,
+	FADE_IN,
+	FADE_OUT,
+};
+
 // サウンド属性
 struct SoundData
 {
-	std::string path;	// サウンドのパス
+	std::string path;		// サウンドのパス
 	SoundType type;
-	int volume;			// 音量 (0～255)
+	int volume;				// 音量 (0～255)
+	std::string introPath;	// イントロ用のパス(空なら通常再生)
 };
 
 // サウンドの情報

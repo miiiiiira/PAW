@@ -90,6 +90,9 @@ void GameClear::Init(void)
 {
 	// オブジェクトマネージャー初期化
 	objectManager_->Init();
+
+	// BGM再生
+	AudioManager::GetInstance()->PlayBGM(SoundID::BGM_GAMECLEAR, true, 120);
 }
 
 void GameClear::Load(void)
@@ -110,7 +113,7 @@ void GameClear::Load(void)
 	// 画像の読み込み
 	LoadImages();
 
-	//AudioManager::GetInstance()->LoadSceneSound(LoadScene::GAME_CLEAR);
+	AudioManager::GetInstance()->LoadSceneSound(LoadScene::GAME_CLEAR);
 }
 
 void GameClear::LoadEnd(void)
@@ -237,7 +240,7 @@ void GameClear::Release(void)
 	delete objectManager_;
 	objectManager_ = nullptr;
 
-	//AudioManager::GetInstance()->DeleteSceneSound(LoadScene::GAME_CLEAR);
+	AudioManager::GetInstance()->DeleteSceneSound(LoadScene::GAME_CLEAR);
 }
 
 void GameClear::CameraCreate(void)

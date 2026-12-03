@@ -121,7 +121,7 @@ bool Wave2::CheckEventClear(void)
 		allClear)
 	{
 		// BGMを鳴らす
-		AudioManager::GetInstance()->PlayBGM(SoundID::BGM_GAME);
+		AudioManager::GetInstance()->PlayBGM(SoundID::BGM_GAME, true);
 		return true;
 	}
 
@@ -144,7 +144,7 @@ void Wave2::ChangeInit(void)
 	{
 	case WaveBase::WAVE_STATE::EVENT:
 		// BGM再生
-		AudioManager::GetInstance()->PlayBGM(SoundID::BGM_RAT_EVENT);
+		AudioManager::GetInstance()->PlayBGM(SoundID::BGM_RAT_EVENT, true);
 
 		// カメラのモード変更
 		camera_->ChangeMode(Camera::MODE::FIXED, EVENT_CAMERA_POS, EVENT_CAMERA_ANGLE);
@@ -163,6 +163,7 @@ void Wave2::ChangeInit(void)
 
 	case WaveBase::WAVE_STATE::CLEARED:
 		Fader::GetInstance()->SetFade(Fader::STATE::FADE_OUT, Fader::TYPE::CROSS, true);
+		AudioManager::GetInstance()->StopBGM(true, 150);
 		break;
 
 	default:

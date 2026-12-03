@@ -176,6 +176,9 @@ void MainMenu::UpdateGameStart(void)
 		// ボタン押下のSEを流す
 		AudioManager::GetInstance()->PlaySE(SoundID::SE_CAT_VOICE_1);
 
+		// BGMをフェードアウト
+		AudioManager::GetInstance()->StopBGM(true, 100);
+
 		// ゲームシーンへ飛ばす
 		SceneManager::GetInstance()->NextChangeScene(std::make_shared<GameScene>(), SCENE_TAG::GAME, true);
 	}

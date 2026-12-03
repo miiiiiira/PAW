@@ -93,6 +93,7 @@ void Application::Run(void)
 		ClearDrawScreen();
 
 		InputManager::GetInstance()->Update();	// 入力制御更新
+		AudioManager::GetInstance()->Update();	// サウンド更新
 		SceneManager::GetInstance()->Update();	// シーン管理更新
 		SceneManager::GetInstance()->Draw();	// シーン管理描画
 

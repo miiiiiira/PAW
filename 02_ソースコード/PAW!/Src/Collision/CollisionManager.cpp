@@ -1,5 +1,6 @@
 #include "CollisionManager.h"
 #include "../Object/Object.h"
+#include "../Math/Math.h"
 
 #include <algorithm>
 
@@ -51,12 +52,35 @@ void CollisionManager::CheckAll()
 			if (!ShouldCheckCollision(a->GetCollisionTag(), b->GetCollisionTag()))
 				continue;
 
-			// 当たり判定をチェック
-			if (!a->CheckCollision(b))
+			// 衝突情報
+			CollisionInfo info{};
+
+			// 移動経路上の衝突判定
+			bool hit = SweepCollision(a, b, info);
+
+			// SweepCollisionで衝突したか
+			bool swept = hit;
+
+			// 通常の衝突判定
+			if (!hit)
+			{
+				hit = a->CheckCollision(b);
+
+				if (hit)
+				{
+					info = a->GetCollisionInfo();
+				}
+			}
+
+			// 衝突していなければ次の組み合わせへ
+			if (!hit)
 				continue;
 
-			// 衝突情報を元に、重なったオブジェクトの位置を補正する
-			ResolveCollision(a, b, a->GetCollisionInfo());
+			// 移動経路上の衝突でなければ、通常の位置補正を行う
+			if (!swept)
+			{
+				ResolveCollision(a, b, info);
+			}
 
 			// 衝突したことを双方のオブジェクトに通知する
 			a->GetOwner()->SendCollision(b);
@@ -145,6 +169,114 @@ void CollisionManager::ResolveCollision(Collider* a, Collider* b, const Collisio
 
 	// Bを衝突法線と反対方向へ移動させる
 	transformB->pos_ = VAdd(transformB->pos_, VScale(offset, invB));
+}
+
+bool CollisionManager::SweepCollision(Collider* a, Collider* b, CollisionInfo& info)
+{
+	if (!a || !b || !a->GetOwner() || !b->GetOwner())
+		return false;
+
+	auto transformA =
+		a->GetOwner()->GetComponent<Transform>();
+
+	if (!transformA)
+		return false;
+
+	// 移動開始位置と終了位置
+	VECTOR startPos = a->GetMoveStartPosition();
+	VECTOR endPos = transformA->pos_;
+
+	// 移動量
+	VECTOR move = VSub(endPos, startPos);
+
+	if (Math::LengthSq(move) <= 0.000001f)
+		return false;
+
+	// 移動経路の走査回数
+	const int sampleCount = 64;
+
+	// 最初に衝突する区間を探す
+	float low = 0.0f;
+	float high = 1.0f;
+
+	bool found = false;
+	CollisionInfo hitInfo{};
+
+	for (int i = 1; i <= sampleCount; ++i)
+	{
+		float t = static_cast<float>(i) / sampleCount;
+
+		VECTOR testPos = VAdd(startPos, VScale(move, t));
+
+		// 仮想的に移動
+		transformA->pos_ = testPos;
+
+		// 衝突判定
+		if (a->CheckCollision(b))
+		{
+			high = t;
+			low = static_cast<float>(i - 1) / sampleCount;
+
+			hitInfo = a->GetCollisionInfo();
+
+			found = true;
+			break;
+		}
+	}
+
+	// 衝突しなければ元の移動終了位置に戻す
+	if (!found)
+	{
+		transformA->pos_ = endPos;
+		return false;
+	}
+
+	// 最初に衝突した区間を二分探索する
+	const int iteration = 10;
+
+	for (int i = 0; i < iteration; ++i)
+	{
+		float t = (low + high) * 0.5f;
+
+		VECTOR testPos = VAdd(startPos, VScale(move, t));
+
+		transformA->pos_ = testPos;
+
+		if (a->CheckCollision(b))
+		{
+			high = t;
+
+			// 衝突情報を更新
+			hitInfo = a->GetCollisionInfo();
+		}
+		else
+		{
+			low = t;
+		}
+	}
+
+	// 衝突手前で停止するための距離
+	const float stopMargin = 0.1f;
+
+	// 移動距離
+	float moveLength = sqrtf(Math::LengthSq(move));
+
+	// 停止位置の割合
+	float stopT = low;
+
+	if (moveLength > 0.0001f)
+	{
+		stopT -= stopMargin / moveLength;
+		stopT = fmaxf(stopT, 0.0f);
+	}
+
+	// 衝突手前の位置に移動
+	transformA->pos_ = VAdd(startPos, VScale(move, stopT));
+
+	// 衝突情報を返す
+	info = hitInfo;
+
+	return true;
 }
 
 #ifdef _DEBUG

@@ -36,11 +36,21 @@ public:
 	void SetInverseMass(float value) { inverseMass_ = value; }
 
 	float GetInverseMass() const { return inverseMass_; }
+
+	// 移動開始位置を記録する
+	void BeginMove();
+
+	// 移動開始位置を取得する
+	const VECTOR& GetMoveStartPosition() const { return moveStartPos_; }
 	
 #ifdef _DEBUG
 	// 当たり判定の形状をデバッグ表示する
 	virtual void DebugDraw() const {}
 #endif // _DEBUG
+
+private:
+	// 移動開始位置
+	VECTOR moveStartPos_ = VGet(0.0f, 0.0f, 0.0f);
 
 protected:
 	

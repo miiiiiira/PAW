@@ -46,6 +46,8 @@ private:
 	// 衝突判定の対象となるコライダーを保持する
 	std::vector<Collider*> colliders_;
 
+	// 移動経路上の衝突判定を行う
+	bool SweepCollision(Collider* a, Collider* b, CollisionInfo& info);
 
 #ifdef _DEBUG
 public:

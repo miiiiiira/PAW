@@ -52,7 +52,7 @@ void TitleScene::LoadEnd(void)
 	Init();
 
 	// BGM‚ðÄ¶
-	AudioManager::GetInstance()->PlayBGM(SoundID::BGM_TITLE);
+	AudioManager::GetInstance()->PlayBGM(SoundID::BGM_TITLE, true, 30);
 }
 
 void TitleScene::Update(void)

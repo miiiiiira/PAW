@@ -24,9 +24,30 @@ private:
 	AudioManager(AudioManager&&) = delete;
 	AudioManager& operator=(AudioManager&&) = delete;
 
+	// 現在のフェード状態
+	BgmFadeState bgmFadeState_;
+
+	// フェード経過フレーム
+	int bgmFadeElapsed_;
+
+	// フェード時間
+	int bgmFadeDuration_;
+
+	// フェード開始時の音量係数
+	float bgmFadeStartVolume_;
+
+	// フェード終了時の音量係数
+	float bgmFadeTargetVolume_;
+
+	// 現在のフェード音量係数
+	float bgmFadeVolume_;
+
 public:
 	// 初期化
 	void Init(void);
+
+	// 更新
+	void Update(void);
 
 	// サウンド制御
 	// 指定したシーンのサウンドテーブルを読み込む
@@ -35,8 +56,8 @@ public:
 	// 指定したシーンのサウンドテーブルを削除する
 	void DeleteSceneSound(LoadScene scene);
 
-	void PlayBGM(SoundID id);		// BGMを再生
-	void StopBGM(void);				// BGMを止める
+	void PlayBGM(SoundID id, bool fade = false, int fadeFrame = 30);		// BGMを再生
+	void StopBGM(bool fade = false, int fadeFrame = 30);					// BGMを止める
 	void PlaySE(SoundID id, const VECTOR* pos = nullptr,float dis = 1024.0f);		// SEを再生
 	void DeleteAll(void);			// 全てのサウンド削除
 
@@ -48,6 +69,16 @@ public:
 	int GetBgmVolume(int volume) const { return bgmVolume_; }
 	int GetSeVolume(int volume) const { return seVolume_; }
 	int GetMasterVolume(int volume) const { return masterVolume_; }
+
+private:
+	void StartBgmFade(
+		BgmFadeState state,
+		float startVolume,
+		float targetVolume,
+		int durationFrames
+	);
+
+	void UpdateBgmVolume(void);
 
 private:
 	std::unordered_map<SoundID, SoundResource> handles_;	// ハンドル管理用

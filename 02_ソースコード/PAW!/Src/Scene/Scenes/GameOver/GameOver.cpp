@@ -83,6 +83,9 @@ void GameOver::Init(void)
 
 	// オブジェクトマネージャー初期化
 	objectManager_->Init();
+
+	// BGMを再生する
+	AudioManager::GetInstance()->PlayBGM(SoundID::BGM_GAMEOVER, true);
 }
 
 void GameOver::Load(void)
@@ -109,7 +112,7 @@ void GameOver::Load(void)
 	LoadImages();
 
 	// サウンドを読み込み
-	//AudioManager::GetInstance()->LoadSceneSound(LoadScene::GAME_OVER);
+	AudioManager::GetInstance()->LoadSceneSound(LoadScene::GAME_OVER);
 }
 
 void GameOver::LoadEnd(void)
@@ -134,9 +137,6 @@ void GameOver::Update(void)
 
 	// 種類が選択されていない場合、処理を行わない
 	if (currentType_ == BUTTON_TYPE::NONE) return;
-
-	// ボタン押下のSEを流す
-	//AudioManager::GetInstance()->PlaySE(SoundID::SYS_BUTTON_1);
 
 	switch (currentType_)
 	{
@@ -211,7 +211,7 @@ void GameOver::Release(void)
 	objectManager_ = nullptr;
 
 	// サウンドの解放
-	//AudioManager::GetInstance()->DeleteSceneSound(LoadScene::GAME_OVER);
+	AudioManager::GetInstance()->DeleteSceneSound(LoadScene::GAME_OVER);
 }
 
 void GameOver::CameraCreate(void)
@@ -312,7 +312,7 @@ void GameOver::SelectUpdate(void)
 		&& currentType_ != prevType)
 	{
 		// ボタンに乗ったサウンドを出す
-		//AudioManager::GetInstance()->PlaySE(SoundID::SYS_SELECT_ON);
+		AudioManager::GetInstance()->PlaySE(SoundID::SYS_SELECT_ON);
 
 		// 肉球のサイズ変化用の値をリセット
 		Paw::GetInstance()->ResetValue();
@@ -385,6 +385,9 @@ void GameOver::UpdateContinue(void)
 	// 決定ボタンを押されたら
 	if (InputManager::GetInstance()->DecideButton())
 	{
+		// ボタン押下のSEを流す
+		AudioManager::GetInstance()->PlaySE(SoundID::SYS_BUTTON);
+
 		// ゲームシーンへ
 		SceneManager::GetInstance()->NextChangeScene(std::make_shared<GameScene>(), GAME);
 	}
@@ -395,6 +398,9 @@ void GameOver::UpdateTitle(void)
 	// 決定ボタンを押されたら
 	if (InputManager::GetInstance()->DecideButton())
 	{
+		// ボタン押下のSEを流す
+		AudioManager::GetInstance()->PlaySE(SoundID::SYS_BUTTON);
+
 		// タイトルシーンへ
 		SceneManager::GetInstance()->NextChangeScene(std::make_shared<TitleScene>(), TITLE);
 	}
