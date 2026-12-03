@@ -11,6 +11,7 @@
 #include "../../Collision/3DCollider/SphereCollider.h"
 #include "../Enemy/Wave/WaveManager.h"
 #include "../Enemy/Rat/Rat.h"
+#include "../Enemy/CatRobot/CatRobot.h"
 #include "../Stage/Table/Table.h"
 #include "../../Application.h"
 
@@ -52,6 +53,7 @@ namespace
 	// 攻撃設定
 	constexpr float HIT_ATTACK_FRAME = 3.0f;	// 攻撃が当たるアニメーションフレーム
 	constexpr float ASSIST_RANGE = 300.0f;		// プレイヤー周辺の円半径
+	constexpr float ASSIST_RANGE_BIG = 1000.0f;	// プレイヤー周辺の円半径
 	constexpr float ASSIST_ANGLE = 120.0f;		// 補正可能角度
 
 	// アニメーション設定
@@ -202,7 +204,7 @@ void Player::Load(void)
 {
 	// フォントの読み込み
 	uiInfo_.font_ = CreateFontToHandle(
-		"Data/Font/07にくまるフォント.ttf",
+		"Data/Font/koneko.ttf",
 		FONT_SIZE,
 		9,
 		DX_FONTTYPE_ANTIALIASING);
@@ -703,7 +705,8 @@ void Player::ChangeState(PLAYER_STATE state)
 void Player::InitAttack1(Player& player)
 {
 	// 攻撃角度補正
-	player.ApplyAttackAssist();
+	player.ApplyAttackAssistRat();
+	player.ApplyAttackAssistCatRobot();
 
 	// 攻撃開始処理
 	player.StartAttack(PLAYER_ANIMATION::PUNCH);
@@ -712,7 +715,8 @@ void Player::InitAttack1(Player& player)
 void Player::InitAttack2(Player& player)
 {
 	// 攻撃角度補正
-	player.ApplyAttackAssist();
+	player.ApplyAttackAssistRat();
+	player.ApplyAttackAssistCatRobot();
 
 	// 攻撃開始処理
 	player.StartAttack(PLAYER_ANIMATION::PUNCH_2);
@@ -721,7 +725,8 @@ void Player::InitAttack2(Player& player)
 void Player::InitAttack3(Player& player)
 {
 	// 攻撃角度補正
-	player.ApplyAttackAssist();
+	player.ApplyAttackAssistRat();
+	player.ApplyAttackAssistCatRobot();
 
 	// 攻撃開始処理
 	player.StartAttack(PLAYER_ANIMATION::PUNCH_3);
@@ -1306,20 +1311,31 @@ void Player::EndAttaking(void)
 	ChangeAttackState(PLAYER_ATTACK_STATE::PLAYER_ATTACK_END);
 }
 
-bool Player::IsInAssistRange(const Transform* ratTransform)
+bool Player::IsInAssistRange(const VECTOR pos, bool isBig)
 {
 	// プレイヤーから敵への距離を求める
-	VECTOR vec = VSub(ratTransform->pos_, transform_->pos_);
+	VECTOR vec = VSub(pos, transform_->pos_);
 	float distanceXZ = vec.x * vec.x + vec.z * vec.z;
-	float rad = ASSIST_RANGE * ASSIST_RANGE;
+
+	float rad = 0.0f;
+	if (isBig)
+	{
+		// 大きい円の半径を使用
+		rad = ASSIST_RANGE_BIG * ASSIST_RANGE_BIG;
+	}
+	else
+	{
+		// 小さい円の半径を使用
+		rad = ASSIST_RANGE * ASSIST_RANGE;
+	}
 
 	// プレイヤー周辺の円内にいればtrueを返す
 	return distanceXZ <= rad;
 }
 
-bool Player::IsWithinAssistAngle(const Transform* ratTransform)
+bool Player::IsWithinAssistAngle(const VECTOR pos)
 {
-	VECTOR vec = VSub(ratTransform->pos_, transform_->pos_);
+	VECTOR vec = VSub(pos, transform_->pos_);
 
 	// XZ上の距離を算出
 	float distance = std::sqrt(vec.x * vec.x + vec.z * vec.z);
@@ -1409,7 +1425,7 @@ void Player::FaceTarget(void)
 	transform_->angle_.x = transform_->angle_.z = 0.0f;
 }
 
-void Player::ApplyAttackAssist(void)
+void Player::ApplyAttackAssistRat(void)
 {
 	// 前回のものを引き継がないよう初期化
 	info_.velocityRot_ = 0.0f;					// 角速度
@@ -1423,10 +1439,10 @@ void Player::ApplyAttackAssist(void)
 			rat->GetState() == RAT_STATE_END)continue;
 
 		// プレイヤー周辺の円内にいなければ次の処理へ
-		if (!IsInAssistRange(rat->GetTransform()))continue;
+		if (!IsInAssistRange(rat->GetTransform()->pos_))continue;
 
 		// 角度判定内に入ってなければ次の処理へ
-		if (!IsWithinAssistAngle(rat->GetTransform()))continue;
+		if (!IsWithinAssistAngle(rat->GetTransform()->pos_))continue;
 
 		// 補正対象に追加
 		info_.attackAssistCandidates_.emplace_back(rat->GetTransform());
@@ -1437,6 +1453,27 @@ void Player::ApplyAttackAssist(void)
 
 	// 距離が近い対象を選ぶ
 	SelectNearestTarget();
+}
+
+void Player::ApplyAttackAssistCatRobot(void)
+{
+	// 中身がなければ処理終了
+	if (catRobot_ == nullptr)return;
+
+	// スタン中でなければ処理終了
+	if (catRobot_->GetState() != CAT_ROBOT_STATE_CHANCE)return;
+
+	// 前回のものを引き継がないよう初期化
+	info_.finalCandidateTransform_ = nullptr;
+
+	// プレイヤー周辺の円内にいなければ処理終了
+	if (!IsInAssistRange(catRobot_->GetHeadPos(), true))return;
+
+	// 角度判定内に入ってなければ処理終了
+	if (!IsWithinAssistAngle(catRobot_->GetHeadPos()))return;
+
+	// 補正対象に追加
+	info_.finalCandidateTransform_ = catRobot_->GetTransform();
 }
 
 void Player::OnCollision(Collider* other)
@@ -1739,6 +1776,14 @@ void Player::DebugDraw3D(void)
 	DrawSphere3D(
 		transform_->pos_,
 		ASSIST_RANGE,
+		16,
+		0x0000ff,
+		0x0000ff,
+		false
+	);
+	DrawSphere3D(
+		transform_->pos_,
+		ASSIST_RANGE_BIG,
 		16,
 		0x0000ff,
 		0x0000ff,

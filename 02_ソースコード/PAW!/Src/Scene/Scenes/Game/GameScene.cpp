@@ -344,6 +344,8 @@ void GameScene::SetUp(void)
 	catRobot->SetPlayerTransform(player->GetTransform());
 
 	// プレイヤーにテーブルTransformを渡す
+	player->SetCatRobotPoint(catRobot);
+	// プレイヤーにテーブルTransformを渡す
 	player->SetTablePoint(table->GetTransform());
 }
 

@@ -14,6 +14,7 @@ class Animation;
 class CapsuleCollider;
 class SphereCollider;
 class Rat;
+class CatRobot;
 
 // プレイヤー制御コンポーネント
 class Player : public Component
@@ -37,6 +38,8 @@ public:
 
 	// 敵ネズミのポインタをもらう
 	void SetRatPoint(Rat* rat) { rats_.emplace_back(rat); }
+	// 猫ロボットのポインタをもらう
+	void SetCatRobotPoint(CatRobot* catRobot) { catRobot_ = catRobot; }
 	// テーブルのポインタをもらう
 	void SetTablePoint(const Transform* tableTransform) { tableTransform_ = tableTransform; }
 
@@ -135,11 +138,12 @@ private:
 	void EndAttaking(void);								// 攻撃状態を終了させる
 	
 	// 攻撃補正系
-	bool IsInAssistRange(const Transform* ratTransform);		// プレイヤー周辺の円内にいるか
-	bool IsWithinAssistAngle(const Transform* ratTransform);	// 角度判定内か
-	void SelectNearestTarget(void);								// 距離が近い対象を選ぶ
-	void FaceTarget(void);										// 選んだ敵の方へ向く
-	void ApplyAttackAssist(void);								// 攻撃補正処理
+	bool IsInAssistRange(const VECTOR pos, bool isBig = false);	// プレイヤー周辺の円内にいるか
+	bool IsWithinAssistAngle(const VECTOR pos);					// 角度判定内か
+	void SelectNearestTarget(void);											// 距離が近い対象を選ぶ
+	void FaceTarget(void);													// 選んだ敵の方へ向く
+	void ApplyAttackAssistRat(void);										// 攻撃補正処理
+	void ApplyAttackAssistCatRobot(void);									// 攻撃補正処理
 
 	// 衝突判定系
 	void OnCollision(Collider* other) override;	// 衝突判定の検知
@@ -176,6 +180,8 @@ private:
 
 	// ネズミのTransformポインタ
 	std::vector<Rat*>rats_;
+	// 猫ロボットTransformポインタ
+	CatRobot* catRobot_;
 	// テーブルのTransformポインタ
 	const Transform* tableTransform_ = nullptr;
 

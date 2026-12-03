@@ -2,7 +2,6 @@
 #include "../../Component/Graphics/Render3D.h"
 #include "../../Component/Animation/Animation.h"
 #include "../../Camera/CameraUtility.h"
-#include "../../../Collision/3DCollider/CapsuleCollider.h"
 #include "../../../Math/Easing.h"
 #include "Attack/Attack1/Attack1.h"
 #include "Attack/PlateAttack/PlateAttack.h"
