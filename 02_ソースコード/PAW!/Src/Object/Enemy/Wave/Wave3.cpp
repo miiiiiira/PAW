@@ -74,7 +74,7 @@ void Wave3::Draw(void)
 
 void Wave3::OnStart(void)
 {
-	player_->ResetPlayer();
+	player_->ResetPlayerEvent();
 	rats_[0]->ResetRat(RAT_SPAWN_POS, RAT_ANIMATION::SUPPORT2, EVENT_CHANGE_ANIM_TIME);
 	rats_[1]->ResetRat(RAT2_SPAWN_POS, RAT_ANIMATION::SUPPORT, EVENT_CHANGE_ANIM_TIME_2);
 	rats_[2]->ResetRat(RAT3_SPAWN_POS, RAT_ANIMATION::ORDER, EVENT_CHANGE_ANIM_TIME_3, false);
@@ -182,6 +182,8 @@ void Wave3::ChangeInit(void)
 		break;
 
 	case WaveBase::WAVE_STATE::RAT:
+		player_->StartPlayer();
+
 		rats_[0]->SetEventEndPos(RAT_SPAWN_POS);
 		rats_[1]->SetEventEndPos(RAT2_SPAWN_POS);
 		rats_[2]->SetEventEndPos(RAT3_SPAWN_POS);

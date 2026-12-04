@@ -27,6 +27,7 @@
 #include "../../../Object/Enemy/Wave/Wave2.h"
 #include "../../../Object/Enemy/Wave/Wave3.h"
 #include "../../../Object/Enemy/Wave/Wave4.h"
+#include "../../../Object/Enemy/Wave/WaveEvent.h"
 #include "../../../Object/UI/DangerIndicator/DangerIndicator.h"
 #include "../../../Graphics/EffectResManager.h"
 
@@ -68,6 +69,7 @@ void GameScene::Init(void)
 	WaveManager::GetInstance().AddWave(std::make_unique<Wave2>(), player, rats, catRobot, camera);
 	WaveManager::GetInstance().AddWave(std::make_unique<Wave3>(), player, rats, catRobot, camera);
 	WaveManager::GetInstance().AddWave(std::make_unique<Wave4>(), player, rats, catRobot, camera);
+	WaveManager::GetInstance().AddWave(std::make_unique<WaveEvent>(), player, rats, catRobot, camera);
 
 	// ŠëŒ¯•\Ž¦Ší‚Ì‰Šú‰»
 	indicator_->Init();

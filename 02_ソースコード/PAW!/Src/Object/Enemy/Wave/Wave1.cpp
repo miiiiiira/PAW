@@ -1,5 +1,6 @@
 #include "../Rat/Rat.h"
 #include "../CatRobot/CatRobot.h"
+#include "../../Player/Player.h"
 #include "../../../Audio/AudioManager.h"
 #include "../../Component/Transform/Transform.h"
 #include "../../Camera/Camera.h"
@@ -55,6 +56,7 @@ void Wave1::Draw(void)
 
 void Wave1::OnStart(void)
 {
+	player_->ResetPlayerEvent();
 	rats_[0]->ResetRat(RAT_SPAWN_POS, RAT_ANIMATION::ORDER, EVENT_CHANGE_ANIM_TIME, false);
 }
 
@@ -125,6 +127,8 @@ void Wave1::ChangeInit(void)
 		break;
 
 	case WaveBase::WAVE_STATE::RAT:
+		player_->StartPlayer();
+
 		rats_[0]->SetEventEndPos(RAT_SPAWN_POS);
 
 		// カメラのモード変更

@@ -21,11 +21,14 @@ namespace
 	constexpr int RANDOM_RIMIT = 1000;		// ランダム用の最大係数
 
 	// 移動設定
-	constexpr float MOVE_SPEED = 5.0f;			// 移動速度
-	constexpr float MIN_MOVE_SPEED = 3.0f;		// 最低移動速度
-	constexpr float ATTACK_MOVE_SPEED = 12.0f;	// 攻撃時の移動速度
-	constexpr float APPROACH_MOVE_SPEED = 4.0f;	// ちょっと近づく時の移動速度
-	constexpr float FORWARD_OFFSET = -0.3f;		// 前方向のオフセット
+	constexpr float MOVE_SPEED = 5.0f;				// 移動速度
+	constexpr float DEAD_MOVE_SPEED = 15.0f;		// 死亡時の移動速度
+	constexpr float MOVE_SPEED_EVENT = 5.0f;		// イベントシーンの移動速度
+	constexpr float DEAD_MOVE_SPEED_EVENT = 8.0f;	// イベントシーン死亡時の移動速度
+	constexpr float MIN_MOVE_SPEED = 3.0f;			// 最低移動速度
+	constexpr float ATTACK_MOVE_SPEED = 12.0f;		// 攻撃時の移動速度
+	constexpr float APPROACH_MOVE_SPEED = 4.0f;		// ちょっと近づく時の移動速度
+	constexpr float FORWARD_OFFSET = -0.3f;			// 前方向のオフセット
 
 	// プレイヤーとの距離設定
 	constexpr float MIN_DISTANCE = 170.0f;		// プレイヤーとの最小距離
@@ -58,7 +61,7 @@ namespace
 	constexpr float ANIM_SPEED_IDLE = 0.6f;
 	constexpr float ANIM_SPEED_MOVE = 0.7f;
 	constexpr float ANIM_SPEED_MOVECLOSER = 0.6f;
-	constexpr float ANIM_SPEED_DEAD = 0.6f;
+	constexpr float ANIM_SPEED_DEAD = 0.5f;
 	constexpr float ANIM_SPEED_ATTACK_START = 0.1f;
 	constexpr float ANIM_SPEED_ATTACK = 0.8f;
 	constexpr float ANIM_SPEED_ATTACK_END = 0.6f;
@@ -71,6 +74,11 @@ namespace
 
 	// 範囲外判定用座標処理
 	constexpr float CLAMP_POS_RADIUS = 100.0f;
+
+	// イベントシーン時の倒れたまでの時間
+	constexpr int EVENT_DOWN_END_TIME = 140;
+	// 逃げるまでの時間
+	constexpr int RETREAT_TIME = 120;
 }
 
 Rat::Rat(void)
@@ -79,6 +87,9 @@ Rat::Rat(void)
 	// 初期化関数
 	stateCtrl_.initStateTable_[RAT_STATE_EVENT_MOVE] = InitEventMove;
 	stateCtrl_.initStateTable_[RAT_STATE_EVENT_IDLE] = InitEventIdle;
+	stateCtrl_.initStateTable_[RAT_STATE_EVENT_DOWN] = InitEventDown;
+	stateCtrl_.initStateTable_[RAT_STATE_EVENT_UP] = InitEventUp;
+	stateCtrl_.initStateTable_[RAT_STATE_EVENT_RETREAT] = InitEventRetreat;
 	stateCtrl_.initStateTable_[RAT_STATE_IDLE] = InitIdle;
 	stateCtrl_.initStateTable_[RAT_STATE_MOVE] = InitMove;
 	stateCtrl_.initStateTable_[RAT_STATE_RETREAT] = InitRetreat;
@@ -89,6 +100,9 @@ Rat::Rat(void)
 	// 更新関数
 	stateCtrl_.updateStateTable_[RAT_STATE_EVENT_MOVE] = UpdateEventMove;
 	stateCtrl_.updateStateTable_[RAT_STATE_EVENT_IDLE] = UpdateEventIdle;
+	stateCtrl_.updateStateTable_[RAT_STATE_EVENT_DOWN] = UpdateEventDown;
+	stateCtrl_.updateStateTable_[RAT_STATE_EVENT_UP] = UpdateEventUp;
+	stateCtrl_.updateStateTable_[RAT_STATE_EVENT_RETREAT] = UpdateEventRetreat;
 	stateCtrl_.updateStateTable_[RAT_STATE_IDLE] = UpdateIdle;
 	stateCtrl_.updateStateTable_[RAT_STATE_MOVE] = UpdateMove;
 	stateCtrl_.updateStateTable_[RAT_STATE_RETREAT] = UpdateRetreat;
@@ -177,7 +191,7 @@ void Rat::Draw3D(void)
 	if (stateCtrl_.attackState_ == RAT_ATTACK_START)
 	{
 		DrawBillboard3D(
-			{transform_->pos_.x, transform_->pos_.y + 120.0f, transform_->pos_.z},
+			{ transform_->pos_.x, transform_->pos_.y + 130.0f, transform_->pos_.z },
 			0.5f,
 			0.5f,
 			50.0f,
@@ -210,6 +224,32 @@ void Rat::InitEventIdle(Rat& rat)
 {
 	// 待機アニメーション再生
 	rat.animation_->Play(static_cast<int>(RAT_ANIMATION::IDLE));
+}
+
+void Rat::InitEventDown(Rat& rat)
+{
+	// 待機アニメーション再生
+	rat.animation_->Play(static_cast<int>(RAT_ANIMATION::IDLE));
+}
+
+void Rat::InitEventUp(Rat& rat)
+{
+	// 待機時間初期化
+	rat.info_.eventIdleTime_ = 0;
+}
+
+void Rat::InitEventRetreat(Rat& rat)
+{
+	// 待機時間初期化
+	rat.info_.eventIdleTime_ = 0;
+	// 向きを設定
+	rat.info_.moveDir_ = { 0.0f,0.0f,1.0f };
+	rat.transform_->angle_.y = atan2f(rat.info_.moveDir_.x, rat.info_.moveDir_.z);
+	rat.transform_->angle_.y += DX_PI_F;
+	// ネズミの移動速度を設定
+	rat.info_.moveSpeed_ = MOVE_SPEED_EVENT;
+	// 待機アニメーション再生
+	rat.animation_->Play(static_cast<int>(RAT_ANIMATION::MOVE));
 }
 
 void Rat::InitIdle(Rat& rat)
@@ -254,6 +294,9 @@ void Rat::InitDead(Rat& rat)
 	// 死亡アニメーション再生
 	rat.animation_->Play(static_cast<int>(RAT_ANIMATION::DEAD), false);
 
+	// ネズミの移動速度を設定
+	rat.info_.moveSpeed_ = DEAD_MOVE_SPEED;
+
 	// 影を消す
 	rat.render3DShadow_->SetIsDraw(false);
 }
@@ -284,24 +327,94 @@ void Rat::UpdateEventIdle(Rat& rat)
 {
 	rat.info_.eventIdleTime_++;
 
-	if(rat.info_.eventAnimation_ != RAT_ANIMATION::MAX &&
+	if (rat.info_.eventAnimation_ != RAT_ANIMATION::MAX &&
 		rat.info_.eventIdleTime_ > rat.info_.eventAnimationChangeTime_)
 	{
 		// 待機アニメーション再生
 		rat.animation_->Play(static_cast<int>(rat.info_.eventAnimation_), rat.info_.isAnimationLoop_);
 		rat.info_.eventAnimation_ = RAT_ANIMATION::MAX;
 	}
-	else if(rat.animation_->IsEnd())
+	else if (rat.animation_->IsEnd())
 	{
 		// 待機アニメーション再生
 		rat.animation_->Play(static_cast<int>(RAT_ANIMATION::IDLE));
 	}
 
-	if(WaveManager::GetInstance().GetCurrentWave()->GetState() != WaveBase::WAVE_STATE::EVENT)
+	if (WaveManager::GetInstance().GetCurrentWave()->GetState() != WaveBase::WAVE_STATE::EVENT)
 	{
 		// 待機状態へ
 		rat.ChangeState(RAT_STATE_IDLE);
 	}
+}
+
+void Rat::UpdateEventDown(Rat& rat)
+{
+	// ぷれいやー
+	rat.GetAngleToPlayer();
+
+	// アニメーション変更時間になったら
+	if (rat.info_.eventIdleTime_ < rat.info_.eventAnimationChangeTime_)
+	{
+		rat.info_.eventIdleTime_++;
+		if (rat.info_.eventIdleTime_ >= rat.info_.eventAnimationChangeTime_)
+		{
+			// 死亡アニメーション再生
+			rat.animation_->Play(static_cast<int>(RAT_ANIMATION::DEAD), false);
+		}
+		return;
+	}
+
+	// プレイヤーからネズミへの方向を算出
+	VECTOR vec = VSub(rat.transform_->pos_, rat.playerTransform_->pos_);
+	rat.info_.moveDir_ = VNorm(vec);
+
+	if (rat.animation_->GetStep() < 20.0f)
+	{
+		// 移動処理
+		rat.Move();
+	}
+
+	if (rat.animation_->IsEnd())
+	{
+		// 起き上がる状態へ
+		rat.ChangeState(RAT_STATE_EVENT_UP);
+	}
+}
+
+void Rat::UpdateEventUp(Rat& rat)
+{
+	// アニメーション変更時間になったら
+	if (rat.info_.downTime_ < EVENT_DOWN_END_TIME)
+	{
+		rat.info_.downTime_++;
+		if (rat.info_.downTime_ >= EVENT_DOWN_END_TIME)
+		{
+			// 少し跳ねさせる
+			rat.info_.velocityY_ = 13.0f;
+			// 待機アニメーション再生
+			rat.animation_->Play(static_cast<int>(RAT_ANIMATION::IDLE));
+			rat.info_.eventIdleTime_++;
+		}
+	}
+
+	if (rat.info_.eventIdleTime_ > 0)
+	{
+		rat.info_.eventIdleTime_++;
+
+		if (rat.info_.eventIdleTime_ > RETREAT_TIME)
+		{
+			// 逃亡状態へ
+			rat.ChangeState(RAT_STATE_EVENT_RETREAT);
+		}
+	}
+}
+
+void Rat::UpdateEventRetreat(Rat& rat)
+{
+	rat.info_.eventIdleTime_++;
+
+	// 移動
+	rat.Move();
 }
 
 void Rat::UpdateIdle(Rat& rat)
@@ -382,6 +495,11 @@ void Rat::UpdateHit(Rat& rat)
 
 void Rat::UpdateDead(Rat& rat)
 {
+	if (rat.animation_->GetStep() < 20.0f)
+	{
+		rat.Move();
+	}
+
 	// アニメーションが終了していたら
 	if (rat.animation_->IsEnd())
 	{
@@ -428,7 +546,7 @@ bool Rat::IsCanAttack(void)
 	return stateCtrl_.state_ == RAT_STATE_IDLE && isDistance;
 }
 
-void Rat::ResetRat(VECTOR pos, RAT_ANIMATION anim, int eventIdleTime, bool isLoop)
+void Rat::ResetRat(VECTOR pos, RAT_ANIMATION anim, int eventAnimationChangeTime, bool isLoop)
 {
 	// 指定の座標を設定
 	transform_->pos_ = pos;
@@ -437,7 +555,7 @@ void Rat::ResetRat(VECTOR pos, RAT_ANIMATION anim, int eventIdleTime, bool isLoo
 	info_.eventAnimation_ = anim;
 
 	// イベントシーン時の待機時間を設定
-	info_.eventAnimationChangeTime_ = eventIdleTime;
+	info_.eventAnimationChangeTime_ = eventAnimationChangeTime;
 
 	// アニメーションをループさせるかどうかを設定
 	info_.isAnimationLoop_ = isLoop;
@@ -472,12 +590,45 @@ void Rat::ResetRat(VECTOR pos, RAT_ANIMATION anim, int eventIdleTime, bool isLoo
 	ChangeState(RAT_STATE_EVENT_MOVE);
 }
 
+void Rat::ResetRatEvent(VECTOR pos)
+{
+	// 指定の座標を設定
+	transform_->pos_ = pos;
+
+	// イベントシーン時の待機時間を設定
+	info_.eventAnimationChangeTime_ = EVENT_DOWN_TIME;
+
+	// HPを初期化
+	info_.hp_ = 1;
+
+	// ネズミの移動速度を設定
+	info_.moveSpeed_ = DEAD_MOVE_SPEED_EVENT;
+
+	// 向きを設定
+	info_.moveDir_ = { 0.0f,0.0f,-1.0f };
+	transform_->angle_.y = atan2f(info_.moveDir_.x, info_.moveDir_.z);
+	transform_->angle_.y += DX_PI_F;
+
+	// 倒れた後の時間カウント初期化
+	info_.downTime_ = 0;
+
+	// 待機時間初期化
+	info_.eventIdleTime_ = 0;
+
+	// 描画フラグをtrueにする
+	render3D_->SetIsDraw(true);
+	render3DShadow_->SetIsDraw(true);
+
+	// 最終イベントシーン用にする
+	ChangeState(RAT_STATE_EVENT_DOWN);
+}
+
 void Rat::SetEventEndPos(VECTOR pos)
 {
 	// 指定の座標を設定
-	transform_->pos_ = 
+	transform_->pos_ =
 		VAdd(pos,
-		VScale(info_.moveDir_, EVENT_MOVE_DISTANCE));
+			VScale(info_.moveDir_, EVENT_MOVE_DISTANCE));
 
 	// 待機状態へ
 	ChangeState(RAT_STATE_IDLE);
@@ -1162,7 +1313,7 @@ void Rat::OnCollision(Collider* other)
 		// ダメージ処理
 		SetDamage();
 
-		VECTOR vec = VSub(transform_->pos_,playerTransform_->pos_);
+		VECTOR vec = VSub(transform_->pos_, playerTransform_->pos_);
 
 		// 吹っ飛びリアクションをさせる
 		SetHitReact(

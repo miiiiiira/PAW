@@ -40,30 +40,38 @@ public:
 	// テーブルのポインタをもらう
 	void SetTablePoint(const Transform* tableTransform) { tableTransform_ = tableTransform; }
 
+	// プレイヤーを動けるようにする
+	void StartPlayer(void);
 	// プレイヤーのパラメータをリセットする
-	void ResetPlayer(void);	
+	void ResetPlayerEvent(bool beforeAttack = false);	
 private:
 	// 状態別更新処理
 	void UpdateState(void);
 
 	// 状態別初期化
-	static void InitIdle(Player& player);		// 待機
-	static void InitMove(Player& player);		// 移動
-	static void InitAttack(Player& player);		// 攻撃
-	static void InitAvoid(Player& player);		// 回避
-	static void InitJump(Player& player);		// ジャンプ
-	static void InitHit(Player& player);		// ダメージを受けた
-	static void InitDead(Player& player);		// 死亡
-	static void InitEnd(Player& player);		// 終了
+	static void InitEventIdle(Player& player);		// イベントシーン待機
+	static void InitEventBeforeAttack(Player& player);	// イベントシーン攻撃前
+	static void InitEventAttack(Player& player);	// イベントシーン攻撃
+	static void InitIdle(Player& player);			// 待機
+	static void InitMove(Player& player);			// 移動
+	static void InitAttack(Player& player);			// 攻撃
+	static void InitAvoid(Player& player);			// 回避
+	static void InitJump(Player& player);			// ジャンプ
+	static void InitHit(Player& player);			// ダメージを受けた
+	static void InitDead(Player& player);			// 死亡
+	static void InitEnd(Player& player);			// 終了
 	// 状態別更新
-	static void UpdateIdle(Player& player);		// 待機
-	static void UpdateMove(Player& player);		// 移動
-	static void UpdateAttack(Player& player);	// 攻撃
-	static void UpdateAvoid(Player& player);	// 回避
-	static void UpdateJump(Player& player);		// ジャンプ
-	static void UpdateHit(Player& player);		// ダメージを受けた
-	static void UpdateDead(Player& player);		// 死亡
-	static void UpdateEnd(Player& player);		// 終了
+	static void UpdateEventIdle(Player& player);	// イベントシーン待機
+	static void UpdateEventBeforeAttack(Player& player);	// イベントシーン攻撃前
+	static void UpdateEventAttack(Player& player);	// イベントシーン攻撃
+	static void UpdateIdle(Player& player);			// 待機
+	static void UpdateMove(Player& player);			// 移動
+	static void UpdateAttack(Player& player);		// 攻撃
+	static void UpdateAvoid(Player& player);		// 回避
+	static void UpdateJump(Player& player);			// ジャンプ
+	static void UpdateHit(Player& player);			// ダメージを受けた
+	static void UpdateDead(Player& player);			// 死亡
+	static void UpdateEnd(Player& player);			// 終了
 	// 状態を変更させる
 	void ChangeState(PLAYER_STATE state);
 

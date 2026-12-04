@@ -96,7 +96,7 @@ void Wave4::Draw(void)
 
 void Wave4::OnStart(void)
 {
-	player_->ResetPlayer();
+	player_->ResetPlayerEvent();
 
 	rats_[0]->ResetRat(RAT_SPAWN_POS, RAT_ANIMATION::SUPPORT2, EVENT_CHANGE_ANIM_TIME);
 	rats_[1]->ResetRat(RAT2_SPAWN_POS, RAT_ANIMATION::ORDER, EVENT_CHANGE_ANIM_TIME_2, false);
@@ -223,6 +223,8 @@ void Wave4::ChangeInit(void)
 		break;
 
 	case WaveBase::WAVE_STATE::RAT:
+		player_->StartPlayer();
+
 		rats_[0]->SetEventEndPos(RAT_SPAWN_POS);
 		rats_[1]->SetEventEndPos(RAT2_SPAWN_POS);
 		rats_[2]->SetEventEndPos(RAT3_SPAWN_POS);

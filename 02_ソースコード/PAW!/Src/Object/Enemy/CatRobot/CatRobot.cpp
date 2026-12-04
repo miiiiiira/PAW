@@ -232,6 +232,12 @@ void CatRobot::InitChance(CatRobot& catRobot)
 
 void CatRobot::InitDead(CatRobot& catRobot)
 {
+	// シェイプ変更
+	MV1SetShapeRate(catRobot.render3D_->GetHandle(), 1, 1.0f);
+	MV1SetShapeRate(catRobot.render3D_->GetHandle(), 4, 0.0f);
+
+	// 待機アニメーション再生
+	catRobot.animation_->Play(static_cast<int>(CAT_ROBOT_ANIMATION::IDLE));
 }
 
 void CatRobot::InitEnd(CatRobot& catRobot)

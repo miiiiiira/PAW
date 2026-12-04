@@ -54,13 +54,13 @@ namespace
 	// 攻撃設定
 	constexpr float ATTACK_RADIUS = 50.0f;								// 攻撃の当たり判定の半径
 	constexpr VECTOR ATTACK_CENTER_OFFSET = { 0.0f, 50.0f, -(ATTACK_RADIUS + PLAYER_RADIUS) };	// 攻撃の当たり判定をずらす数値
-	
+
 	constexpr float HIT_ATTACK_FRAME = 3.0f;	// 攻撃が当たるアニメーションフレーム
 	constexpr float ASSIST_RANGE = 300.0f;		// プレイヤー周辺の円半径
 	constexpr float ASSIST_ANGLE = 120.0f;		// 補正可能角度
 
 	// アニメーション設定
-	constexpr float ANIM_SPEED_STANDING_IDLE = 0.7f;
+	constexpr float ANIM_SPEED_STANDING_IDLE = 0.5f;
 	constexpr float ANIM_SPEED_SITTING_IDLE = 0.7f;
 	constexpr float ANIM_SPEED_WALK = 0.7f;
 	constexpr float ANIM_SPEED_RUN = 0.7f;
@@ -113,6 +113,9 @@ namespace
 
 	// フォントサイズ
 	constexpr int FONT_SIZE = 20;
+
+	// イベントシーン待機時間
+	constexpr int EVENT_IDLE_TIME = 3;
 }
 
 Player::Player(void)
@@ -121,6 +124,9 @@ Player::Player(void)
 
 	// プレイヤー状態
 	// 初期化関数
+	stateCtrl_.initStateTable_[PLAYER_STATE_EVENT_IDLE] = InitEventIdle;
+	stateCtrl_.initStateTable_[PLAYER_STATE_EVENT_BEFOREATTACK] = InitEventBeforeAttack;
+	stateCtrl_.initStateTable_[PLAYER_STATE_EVENT_ATTACK] = InitEventAttack;
 	stateCtrl_.initStateTable_[PLAYER_STATE_IDLE] = InitIdle;
 	stateCtrl_.initStateTable_[PLAYER_STATE_MOVE] = InitMove;
 	stateCtrl_.initStateTable_[PLAYER_STATE_ATTACK] = InitAttack;
@@ -130,6 +136,9 @@ Player::Player(void)
 	stateCtrl_.initStateTable_[PLAYER_STATE_DEAD] = InitDead;
 	stateCtrl_.initStateTable_[PLAYER_STATE_END] = InitEnd;
 	// 更新関数
+	stateCtrl_.updateStateTable_[PLAYER_STATE_EVENT_IDLE] = UpdateEventIdle;
+	stateCtrl_.updateStateTable_[PLAYER_STATE_EVENT_BEFOREATTACK] = UpdateEventBeforeAttack;
+	stateCtrl_.updateStateTable_[PLAYER_STATE_EVENT_ATTACK] = UpdateEventAttack;
 	stateCtrl_.updateStateTable_[PLAYER_STATE_IDLE] = UpdateIdle;
 	stateCtrl_.updateStateTable_[PLAYER_STATE_MOVE] = UpdateMove;
 	stateCtrl_.updateStateTable_[PLAYER_STATE_ATTACK] = UpdateAttack;
@@ -305,8 +314,7 @@ void Player::Update(void)
 		return;
 	}
 
-	// イベントシーン時、フェード中は更新を行わない
-	if (WaveManager::GetInstance().GetCurrentWave()->GetState() == WaveBase::WAVE_STATE::EVENT)return;
+	// フェード中は更新を行わない
 	if (Fader::GetInstance()->GetState() != Fader::STATE::NONE)return;
 
 	// 状態別更新処理
@@ -339,6 +347,9 @@ void Player::Draw2D(void)
 	{
 		if (currentWave->GetState() == WaveBase::WAVE_STATE::EVENT)return;
 	}
+	else if (rats_[0]->GetState() == RAT_STATE_EVENT_RETREAT ||
+		rats_[0]->GetState() == RAT_STATE_EVENT_DOWN ||
+		rats_[0]->GetState() == RAT_STATE_EVENT_UP)return;
 
 	// HP描画
 	DrawHP();
@@ -360,7 +371,13 @@ void Player::Draw3D(void)
 #endif // _DEBUG
 }
 
-void Player::ResetPlayer(void)
+void Player::StartPlayer(void)
+{
+	// プレイヤーの状態初期化
+	ChangeState(PLAYER_STATE_IDLE);
+}
+
+void Player::ResetPlayerEvent(bool beforeAttack)
 {
 	// 座標を初期化
 	transform_->pos_ = {};
@@ -373,8 +390,15 @@ void Player::ResetPlayer(void)
 	// 球の当たり判定を行わないようタグをNONEへ
 	sphereCollder_->SetCollisionTag(CollisionTag::NONE);
 
-	// プレイヤーの状態初期化
-	ChangeState(PLAYER_STATE_IDLE);
+	if (beforeAttack)
+	{
+		// プレイヤーの状態初期化
+		ChangeState(PLAYER_STATE_EVENT_BEFOREATTACK);
+	}
+	else {
+		// プレイヤーの状態初期化
+		ChangeState(PLAYER_STATE_EVENT_IDLE);
+	}
 }
 
 void Player::UpdateState(void)
@@ -388,6 +412,26 @@ void Player::UpdateState(void)
 		// 状態別更新
 		stateCtrl_.updateStateTable_[stateCtrl_.state_](*this);
 	}
+}
+
+void Player::InitEventIdle(Player& player)
+{
+	// 攻撃アニメーションを設定
+	player.animation_->Play(static_cast<int>(PLAYER_ANIMATION::STANDING_IDLE));
+}
+
+void Player::InitEventBeforeAttack(Player& player)
+{
+	// 待機時間初期化
+	player.info_.idleTime_ = 0;
+	// 攻撃アニメーションを設定
+	player.animation_->Play(static_cast<int>(PLAYER_ANIMATION::STANDING_IDLE));
+}
+
+void Player::InitEventAttack(Player& player)
+{
+	// 攻撃アニメーションを設定
+	player.animation_->Play(static_cast<int>(PLAYER_ANIMATION::PUNCH), false);
 }
 
 void Player::InitIdle(Player& player)
@@ -478,6 +522,30 @@ void Player::InitEnd(Player& player)
 {
 	// ゲームオーバーフラグを立てる
 	SceneManager::GetInstance()->TrueGameOver();
+}
+
+void Player::UpdateEventIdle(Player& player)
+{
+}
+
+void Player::UpdateEventBeforeAttack(Player& player)
+{
+	player.info_.idleTime_++;
+
+	if (player.info_.idleTime_ > EVENT_IDLE_TIME)
+	{
+		// 攻撃へ
+		player.ChangeState(PLAYER_STATE_EVENT_ATTACK);
+	}
+}
+
+void Player::UpdateEventAttack(Player& player)
+{
+	if (player.animation_->IsEnd())
+	{
+		// 待機アニメーションを設定
+		player.animation_->Play(static_cast<int>(PLAYER_ANIMATION::STANDING_IDLE));
+	}
 }
 
 void Player::UpdateIdle(Player& player)

@@ -78,8 +78,6 @@ namespace
 
 GameClear::GameClear(void)
 {
-	// マウスの表示する
-	MouseCursor::GetInstance()->SetMouseDraw(true);
 }
 
 GameClear::~GameClear(void)

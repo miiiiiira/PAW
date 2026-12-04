@@ -13,14 +13,17 @@ static constexpr int HP_UI_DIV = 6;
 // プレイヤーの状態
 enum PLAYER_STATE
 {
-	PLAYER_STATE_IDLE,	// 待機中
-	PLAYER_STATE_MOVE,	// 移動中
-	PLAYER_STATE_ATTACK,// 攻撃中
-	PLAYER_STATE_AVOID,	// 回避中
-	PLAYER_STATE_JUMP,	// ジャンプ中
-	PLAYER_STATE_HIT,	// 被ダメージ
-	PLAYER_STATE_DEAD,	// 死亡
-	PLAYER_STATE_END,	// 終了
+	PLAYER_STATE_EVENT_IDLE,			// イベントシーン待機中
+	PLAYER_STATE_EVENT_BEFOREATTACK,	// イベントシーン攻撃前
+	PLAYER_STATE_EVENT_ATTACK,			// イベントシーン攻撃中
+	PLAYER_STATE_IDLE,					// 待機中
+	PLAYER_STATE_MOVE,					// 移動中
+	PLAYER_STATE_ATTACK,				// 攻撃中
+	PLAYER_STATE_AVOID,					// 回避中
+	PLAYER_STATE_JUMP,					// ジャンプ中
+	PLAYER_STATE_HIT,					// 被ダメージ
+	PLAYER_STATE_DEAD,					// 死亡
+	PLAYER_STATE_END,					// 終了
 
 	PLAYER_STATE_MAX
 };
@@ -118,6 +121,8 @@ struct playerInfo
 	std::vector<const Transform*> attackAssistCandidates_;	// 補正対象の候補
 	const Transform* finalCandidateTransform_;				// 補正対象の最終候補
 
+	// イベントシーン用
+	int idleTime_ = 0;						// 待機時間
 };
 
 enum class GUIDE_TYPE

@@ -10,15 +10,18 @@ typedef void(*ratStateFunction)(Rat&);
 // ネズミの状態
 enum RAT_STATE
 {
-	RAT_STATE_EVENT_MOVE,	// イベントシーン時の移動
-	RAT_STATE_EVENT_IDLE,	// イベントシーン時の移動
-	RAT_STATE_IDLE,			// 待機中
-	RAT_STATE_MOVE,			// 移動中
-	RAT_STATE_RETREAT,		// 後退中
-	RAT_STATE_ATTACK,		// 攻撃中
-	RAT_STATE_HIT,			// 被ダメージ
-	RAT_STATE_DEAD,			// 死亡
-	RAT_STATE_END,			// 終了
+	RAT_STATE_EVENT_MOVE,		// イベントシーン時の移動
+	RAT_STATE_EVENT_IDLE,		// イベントシーン時の移動
+	RAT_STATE_EVENT_DOWN,		// イベントシーン時の倒れる
+	RAT_STATE_EVENT_UP,			// イベントシーン時の倒れる
+	RAT_STATE_EVENT_RETREAT,	// イベントシーン時の逃亡
+	RAT_STATE_IDLE,				// 待機中
+	RAT_STATE_MOVE,				// 移動中
+	RAT_STATE_RETREAT,			// 後退中
+	RAT_STATE_ATTACK,			// 攻撃中
+	RAT_STATE_HIT,				// 被ダメージ
+	RAT_STATE_DEAD,				// 死亡
+	RAT_STATE_END,				// 終了
 	
 	RAT_STATE_MAX
 };
@@ -134,4 +137,6 @@ struct ratInfo
 	RAT_ANIMATION eventAnimation_ = RAT_ANIMATION::MAX;	// イベントシーン時に変更させるアニメーション
 	int eventAnimationChangeTime_ = 0;					// イベントシーン時のアニメーション変更時間
 	bool isAnimationLoop_ = true;						// アニメーションをループさせるかどうか
+	int downTime_ = 0;									// 起き上がるまでの時間
+	int retreatTime_ = 0;								// 逃亡までの時間
 };

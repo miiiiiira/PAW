@@ -196,6 +196,7 @@
     <ClCompile Include="Src\Object\Enemy\Wave\Wave2.cpp" />
     <ClCompile Include="Src\Object\Enemy\Wave\Wave3.cpp" />
     <ClCompile Include="Src\Object\Enemy\Wave\Wave4.cpp" />
+    <ClCompile Include="Src\Object\Enemy\Wave\WaveEvent.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Src\Object\Player\ClearPlayer\ClearPlayer.h" />
@@ -268,6 +269,7 @@
     <ClInclude Include="Src\Object\Enemy\Wave\Wave2.h" />
     <ClInclude Include="Src\Object\Enemy\Wave\Wave3.h" />
     <ClInclude Include="Src\Object\Enemy\Wave\Wave4.h" />
+    <ClInclude Include="Src\Object\Enemy\Wave\WaveEvent.h" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">

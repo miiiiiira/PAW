@@ -37,6 +37,8 @@ public:
 	void ChangeState(RAT_STATE state);
 	// イベントシーン時の移動終了フラグを設定
 	bool IsEndEventMove(void) { return info_.eventIdleTime_ >= EVENT_IDLE_TIME; }
+	bool IsEndEventDown(void) { return info_.eventIdleTime_ >= EVENT_DOWN_TIME; }
+	bool IsEndEventRetreat(void) { return info_.eventIdleTime_ >= EVENT_RETREAT_TIME; }
 
 	// 攻撃できる状態か
 	bool IsCanAttack(void);
@@ -44,12 +46,15 @@ public:
 	bool IsAttackEnd(void) { return stateCtrl_.state_ == RAT_STATE_ATTACK && stateCtrl_.attackState_ == RAT_ATTACK_AFTER; }
 
 	// 敵のパラメータをリセットする
-	void ResetRat(VECTOR pos, RAT_ANIMATION anim = RAT_ANIMATION::MAX, int eventIdleTime = 0, bool isLoop = true);
+	void ResetRat(VECTOR pos, RAT_ANIMATION anim = RAT_ANIMATION::MAX, int eventAnimationChangeTime = 0, bool isLoop = true);
+	void ResetRatEvent(VECTOR pos);
 	void SetEventEndPos(VECTOR pos);	// 座標のみ
 
 private:
 	// イベントシーン時の待機時間
 	static constexpr int EVENT_IDLE_TIME = 180;
+	static constexpr int EVENT_DOWN_TIME = 100;
+	static constexpr int EVENT_RETREAT_TIME = 150;
 
 private:
 	// 状態別更新処理
@@ -59,6 +64,9 @@ private:
 	// 状態別初期化
 	static void InitEventMove(Rat& rat);	// イベントシーン時の移動
 	static void InitEventIdle(Rat& rat);	// イベントシーン時の待機
+	static void InitEventDown(Rat& rat);	// イベントシーン時の倒れる
+	static void InitEventUp(Rat& rat);		// イベントシーン時の起き上がる
+	static void InitEventRetreat(Rat& rat);	// イベントシーン時の逃亡
 	static void InitIdle(Rat& rat);			// 待機
 	static void InitMove(Rat& rat);			// 移動
 	static void InitRetreat(Rat& rat);		// 後退
@@ -69,6 +77,9 @@ private:
 	// 状態別更新
 	static void UpdateEventMove(Rat& rat);	// イベントシーン時の移動
 	static void UpdateEventIdle(Rat& rat);	// イベントシーン時の待機
+	static void UpdateEventDown(Rat& rat);	// イベントシーン時の倒れる
+	static void UpdateEventUp(Rat& rat);	// イベントシーン時の起き上がる
+	static void UpdateEventRetreat(Rat& rat);	// イベントシーン時の逃亡
 	static void UpdateIdle(Rat& rat);		// 待機
 	static void UpdateMove(Rat& rat);		// 移動
 	static void UpdateRetreat(Rat& rat);	// 後退

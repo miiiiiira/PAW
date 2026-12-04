@@ -3,6 +3,7 @@
 #include <vector>
 #include "../../Component/Component.h"
 #include "../../Component/Transform/Transform.h"
+#include "../../../Collision/3DCollider/CapsuleCollider.h"
 #include "CatRobotInfo.h"
 
 // ‘O•ûéŒ¾
@@ -37,6 +38,9 @@ public:
 public:
 	// Transform‚ğ•Ô‚·
 	Transform* GetTransform(void) { return transform_; }
+
+	// “ªÀ•W‚ğ•Ô‚·
+	VECTOR GetHeadPos(void) { return capsuleCollder_->GetStart(); }
 
 	// ó‘Ô‚ğæ“¾
 	CAT_ROBOT_STATE GetState(void)const { return stateCtrl_.state_; }
