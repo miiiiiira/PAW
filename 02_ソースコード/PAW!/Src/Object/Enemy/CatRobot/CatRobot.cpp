@@ -78,8 +78,10 @@ namespace
 	constexpr int ATTACK_RAND_NUM = 5000;
 
 	// çUåÇâÊëúç¿ïW
-	constexpr int ATTACK_CHANCE_POS_X = Application::SCREEN_SIZE_X - 160;
-	constexpr int ATTACK_CHANCE_POS_Y = 65;
+	constexpr int ATTACK_CHANCE_SIZE_X = 512;
+	constexpr int ATTACK_CHANCE_SIZE_Y = 61;
+	constexpr int ATTACK_CHANCE_POS_X = Application::SCREEN_SIZE_X - ATTACK_CHANCE_SIZE_X / 2;
+	constexpr int ATTACK_CHANCE_POS_Y = ATTACK_CHANCE_SIZE_Y;
 }
 
 CatRobot::CatRobot(void)
@@ -175,7 +177,7 @@ void CatRobot::Draw2D(void)
 		DrawRotaGraph(
 			ATTACK_CHANCE_POS_X,
 			ATTACK_CHANCE_POS_Y,
-			0.5,
+			1.0,
 			0.0,
 			info_.attackChanceImage_,
 			true);
