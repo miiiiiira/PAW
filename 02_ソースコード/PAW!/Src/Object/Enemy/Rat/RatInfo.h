@@ -101,6 +101,7 @@ enum class RAT_ANIMATION
 	ORDER,
 	SUPPORT,
 	SUPPORT2,
+	ESCAPE,
 
 	MAX
 };

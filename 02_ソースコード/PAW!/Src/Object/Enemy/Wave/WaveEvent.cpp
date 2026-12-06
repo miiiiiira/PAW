@@ -57,8 +57,9 @@ void WaveEvent::Update(void)
 		// クリア条件を達成したら
 		if (CheckEventClear())
 		{
-			// ネズミ行動へ
+			// クリアへ
 			ChangeState(WAVE_STATE::CLEARED);
+			OnClear();
 		}
 		break;
 
@@ -128,13 +129,15 @@ void WaveEvent::OnStart(void)
 	rats_[2]->ResetRatEvent(RAT3_SPAWN_POS);
 
 	// 猫ロボットに故障エフェクトを再生
-	//EffectResManager::GetInstance()->PlayEffect(
-	//	100.0f,
-	//	{},
-	//	{ catRobot_->GetHeadPos().x - 200.0f,
-	//	catRobot_->GetHeadPos().y + 200.0f,
-	//	catRobot_->GetHeadPos().z },
-	//	EffectResManager::TYPE::ATTACK_ROBO);
+	EffectResManager::GetInstance()->PlayEffect(
+		1.5f,
+		{},
+		{ 
+			catRobot_->GetHeadPos().x - 200.0f,
+			catRobot_->GetHeadPos().y + 100.0f,
+			catRobot_->GetHeadPos().z 
+		},
+		EffectResManager::TYPE::BREAK_SMOKE);
 }
 
 void WaveEvent::OnEvent(void)
@@ -208,6 +211,7 @@ void WaveEvent::OnEvent(void)
 
 void WaveEvent::OnClear(void)
 {
+	StopEffekseer3DEffect(EffectResManager::GetInstance()->GetResourceId(EffectResManager::TYPE::BREAK_SMOKE));
 }
 
 bool WaveEvent::CheckEventClear(void)

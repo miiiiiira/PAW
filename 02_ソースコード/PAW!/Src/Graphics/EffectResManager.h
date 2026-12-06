@@ -1,6 +1,7 @@
 #pragma once
 #include <map>
 #include <DxLib.h>
+#include <EffekseerForDXLib.h>
 
 class EffectResManager
 {

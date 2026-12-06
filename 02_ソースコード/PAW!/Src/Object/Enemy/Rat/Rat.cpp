@@ -68,6 +68,7 @@ namespace
 	constexpr float ANIM_SPEED_ORDER = 0.5f;
 	constexpr float ANIM_SPEED_SUPPORT = 0.6f;
 	constexpr float ANIM_SPEED_SUPPORT2 = 0.8f;
+	constexpr float ANIM_SPEED_ESCAPE = 1.0f;
 
 	// イベントシーン設定
 	constexpr float EVENT_MOVE_DISTANCE = 430.0f;	// イベントシーン時の移動距離
@@ -249,7 +250,7 @@ void Rat::InitEventRetreat(Rat& rat)
 	// ネズミの移動速度を設定
 	rat.info_.moveSpeed_ = MOVE_SPEED_EVENT;
 	// 待機アニメーション再生
-	rat.animation_->Play(static_cast<int>(RAT_ANIMATION::MOVE));
+	rat.animation_->Play(static_cast<int>(RAT_ANIMATION::ESCAPE));
 }
 
 void Rat::InitIdle(Rat& rat)
@@ -1006,6 +1007,10 @@ void Rat::AddComponets(void)
 		static_cast<int>(RAT_ANIMATION::SUPPORT2),
 		ANIM_SPEED_SUPPORT2,
 		static_cast<int>(RAT_ANIMATION::SUPPORT2));
+	animation_->AddInFbx(
+		static_cast<int>(RAT_ANIMATION::ESCAPE),
+		ANIM_SPEED_ESCAPE,
+		static_cast<int>(RAT_ANIMATION::ESCAPE));
 
 }
 

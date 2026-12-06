@@ -1,4 +1,3 @@
-#include <EffekseerForDXLib.h>
 #include "../Application.h"
 
 #include "EffectResManager.h"
