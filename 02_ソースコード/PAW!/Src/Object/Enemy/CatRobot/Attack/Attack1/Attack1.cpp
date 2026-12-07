@@ -12,9 +12,6 @@ namespace
 
 	// 移動方向
 	constexpr VECTOR MOVE_DIR = { 0.0f,-1.0f,0.0f };
-
-	// 待機時カウント
-	constexpr int IDLE_COUNT = 120;
 }
 
 Attack1::Attack1(void)
@@ -64,10 +61,13 @@ void Attack1::Draw3D(void)
 	);
 }
 
-void Attack1::StartAttack(VECTOR pos)
+void Attack1::StartAttack(VECTOR pos, int idleCount)
 {
 	// 指定の座標を設定
 	transform_->pos_ = pos;
+
+	// 待機時間を設定
+	info_.idleCount_ = idleCount;
 
 	// 待機状態へ
 	ChangeState(ATTACK1_STATE_IDLE);
@@ -90,7 +90,6 @@ void Attack1::InitIdle(Attack1& attack1)
 {
 	// 描画しない
 	attack1.render3D_->SetIsDraw(true);
-	attack1.info_.idleCount_ = IDLE_COUNT;
 }
 
 void Attack1::InitMove(Attack1& attack1)

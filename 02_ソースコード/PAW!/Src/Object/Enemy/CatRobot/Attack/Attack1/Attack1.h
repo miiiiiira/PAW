@@ -31,7 +31,7 @@ public:
 	ATTACK1_STATE GetState(void) { return stateCtrl_.state_; }
 
 	// 攻撃を開始
-	void StartAttack(VECTOR pos);
+	void StartAttack(VECTOR pos, int idleCount);
 
 	// モデルパスを設定
 	void SetModelPath(std::string path) { info_.modelPath_ = path; }

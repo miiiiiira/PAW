@@ -45,6 +45,8 @@ namespace
 	constexpr int ATTACK1_TOMATO_NUM = 2;		// トマトが降ってくる個数
 	constexpr int ATTACK1_PEPPER_NUM = 2;		// ピーマンが降ってくる個数
 	constexpr int ATTACK1_RANGE = 2000;			// 攻撃範囲
+	constexpr int ATTACK1_IDLE_TIME_MIN = 120;	// 最小待機時間
+	constexpr int ATTACK1_IDLE_TIME_MAX = 240;	// 最大待機時間
 	constexpr int ATTACK1_TRY_MAX = 10;			// 最大挑戦回数
 	// 攻撃2,3の（お皿攻撃）
 	constexpr float PLATE_POS_Y = 70.0f;			// Y座標
@@ -836,9 +838,16 @@ void CatRobot::GetDirectionToPlayer(bool isRetreat)
 
 void CatRobot::ResetAttack1Pos(void)
 {
+	int rand = GetRand(ATTACK1_IDLE_TIME_MAX);
+	// 最小待機時間より小さければ最小待機時間にする
+	if(rand < ATTACK1_IDLE_TIME_MIN)
+	{
+		rand = ATTACK1_IDLE_TIME_MIN;
+	}
+
 	// 一つだけ、プレイヤーの頭上に設定
 	attack1_.front()->
-		StartAttack({ playerTransform_->pos_.x,ATTACK1_POS_Y,playerTransform_->pos_.z });
+		StartAttack({ playerTransform_->pos_.x,ATTACK1_POS_Y,playerTransform_->pos_.z }, rand);
 
 	// ランダム座標
 	int randX, randZ = 0;
@@ -849,6 +858,14 @@ void CatRobot::ResetAttack1Pos(void)
 	{
 		for (int tryNum = 0; tryNum < ATTACK1_TRY_MAX; tryNum++)
 		{
+			// ランダムで待機時間を決める
+			rand = GetRand(ATTACK1_IDLE_TIME_MAX);
+			// 最小待機時間より小さければ最小待機時間にする
+			if (rand < ATTACK1_IDLE_TIME_MIN)
+			{
+				rand = ATTACK1_IDLE_TIME_MIN;
+			}
+
 			// ランダムで座標を決める
 			randX = GetRand(ATTACK1_RANGE);
 			randZ = GetRand(ATTACK1_RANGE);
@@ -861,7 +878,7 @@ void CatRobot::ResetAttack1Pos(void)
 			if (IsFarEnough(pos, Attack1::ATTACK1_RADIUS, i - 1))
 			{
 				// 座標を設定
-				attack1_[i]->StartAttack(pos);
+				attack1_[i]->StartAttack(pos, rand);
 				break;
 			}
 
@@ -869,7 +886,7 @@ void CatRobot::ResetAttack1Pos(void)
 			if (tryNum >= ATTACK1_TRY_MAX - 1)
 			{
 				// 座標を設定
-				attack1_[i]->StartAttack(pos);
+				attack1_[i]->StartAttack(pos, rand);
 			}
 		}
 	}
