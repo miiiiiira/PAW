@@ -39,6 +39,9 @@ WaveEvent::~WaveEvent(void)
 	DeleteGraph(gahImage_);
 	DeleteGraph(aaarghImage_);
 	DeleteGraph(runAwayImage_);
+
+	// エフェクト解放
+	DeleteEffekseerEffect(effectId_);
 }
 
 void WaveEvent::Update(void)
@@ -129,13 +132,13 @@ void WaveEvent::OnStart(void)
 	rats_[2]->ResetRatEvent(RAT3_SPAWN_POS);
 
 	// 猫ロボットに故障エフェクトを再生
-	EffectResManager::GetInstance()->PlayEffect(
+	effectId_ = EffectResManager::GetInstance()->PlayEffect(
 		1.5f,
 		{},
-		{ 
+		{
 			catRobot_->GetHeadPos().x - 200.0f,
 			catRobot_->GetHeadPos().y + 100.0f,
-			catRobot_->GetHeadPos().z 
+			catRobot_->GetHeadPos().z
 		},
 		EffectResManager::TYPE::BREAK_SMOKE);
 }
@@ -211,7 +214,10 @@ void WaveEvent::OnEvent(void)
 
 void WaveEvent::OnClear(void)
 {
-	StopEffekseer3DEffect(EffectResManager::GetInstance()->GetResourceId(EffectResManager::TYPE::BREAK_SMOKE));
+	if (IsEffekseer3DEffectPlaying(effectId_) != -1)
+	{
+		StopEffekseer3DEffect(effectId_);
+	}
 }
 
 bool WaveEvent::CheckEventClear(void)

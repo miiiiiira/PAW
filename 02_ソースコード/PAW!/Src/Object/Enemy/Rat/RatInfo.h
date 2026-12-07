@@ -140,4 +140,6 @@ struct ratInfo
 	bool isAnimationLoop_ = true;						// アニメーションをループさせるかどうか
 	int downTime_ = 0;									// 起き上がるまでの時間
 	int retreatTime_ = 0;								// 逃亡までの時間
+
+	int effectId_ = -1;	// エフェクトID
 };

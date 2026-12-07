@@ -80,6 +80,8 @@ namespace
 	constexpr int EVENT_DOWN_END_TIME = 140;
 	// 逃げるまでの時間
 	constexpr int RETREAT_TIME = 120;
+
+	constexpr float EFFECT_POS_OFFSET_Y = 40.0f;	// エフェクトのY座標オフセット
 }
 
 Rat::Rat(void)
@@ -179,6 +181,9 @@ void Rat::Update(void)
 
 	// 無敵時間を更新
 	UpdateInvincible();
+
+	// エフェクトの場所を更新
+	UpdateEffectPosition();
 
 	// 座標を範囲内に収める
 	ClampPosition();
@@ -1061,6 +1066,26 @@ void Rat::UpdateInvincible(void)
 	}
 }
 
+void Rat::UpdateEffectPosition(void)
+{
+	if (info_.effectId_ == -1)return;
+
+	// エフェクトが再生中であれば
+	if (IsEffekseer3DEffectPlaying(info_.effectId_) == 0)
+	{
+		// エフェクトの位置を更新
+		SetPosPlayingEffekseer3DEffect(
+			info_.effectId_,
+			transform_->pos_.x,
+			transform_->pos_.y + EFFECT_POS_OFFSET_Y,
+			transform_->pos_.z);
+	}
+	else
+	{
+		info_.effectId_ = -1;
+	}
+}
+
 void Rat::Move(void)
 {
 	// 移動速度が0以下であれば処理を行わない
@@ -1305,6 +1330,17 @@ void Rat::OnCollision(Collider* other)
 			other->GetCollisionInfo().normal,
 			HIT_REACT_MOVE_SPEED,
 			HIT_REACT_VELOCITY_Y);
+
+		info_.effectId_ = EffectResManager::GetInstance()->PlayEffect(
+			0.5f,
+			{},
+			{
+				transform_->pos_.x,
+				transform_->pos_.y + EFFECT_POS_OFFSET_Y,
+				transform_->pos_.z
+			},
+			EffectResManager::TYPE::ATTACK_ROBO);
+
 		break;
 	case CollisionTag::PLAYER_STRONG_ATTACK:
 		// プレイヤーの攻撃を受けた
@@ -1325,6 +1361,16 @@ void Rat::OnCollision(Collider* other)
 			VNorm(vec),
 			HIT_REACT_MOVE_SPEED_LONG,
 			HIT_REACT_VELOCITY_Y_LONG);
+
+		info_.effectId_ = EffectResManager::GetInstance()->PlayEffect(
+			0.5f,
+			{},
+			{
+				transform_->pos_.x,
+				transform_->pos_.y + EFFECT_POS_OFFSET_Y,
+				transform_->pos_.z
+			},
+			EffectResManager::TYPE::ATTACK_ROBO);
 		break;
 
 	default:

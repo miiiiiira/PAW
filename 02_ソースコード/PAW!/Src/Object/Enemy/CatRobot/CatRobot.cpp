@@ -1115,6 +1115,13 @@ void CatRobot::OnCollision(Collider* other)
 			SetDamage();
 		}
 
+		// 衝突した座標にエフェクトを再生
+		EffectResManager::GetInstance()->PlayEffect(
+			1.0f,
+			{},
+			other->GetCollisionInfo().point,
+			EffectResManager::TYPE::ATTACK_ROBO);
+
 		break;
 
 	default:

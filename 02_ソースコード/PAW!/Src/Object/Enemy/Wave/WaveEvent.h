@@ -32,6 +32,9 @@ private:
 	int aaarghImage_ = -1;
 	int runAwayImage_ = -1;
 
+	// エフェクトハンドル
+	int effectId_ = -1;
+
 	// アルファ値
 	int alpha_ = 0;
 	int alpha2_ = 0;

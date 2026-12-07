@@ -136,6 +136,9 @@ private:
 	// 無敵時間を更新
 	void UpdateInvincible(void);
 
+	// エフェクトの座標を更新
+	void UpdateEffectPosition(void);
+	
 	// 移動処理
 	void Move(void);
 
