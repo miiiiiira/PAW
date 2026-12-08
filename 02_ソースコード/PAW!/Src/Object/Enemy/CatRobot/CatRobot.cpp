@@ -54,15 +54,16 @@ namespace
 	constexpr int ATTACK3_NUM = 2;					// 攻撃を行う回数
 	constexpr int PLATE_FLYING_NUM = 4;				// 個数
 	constexpr float PLATE_MOVE_DISTANCE = 2000.0f;	// 攻撃距離
-	constexpr int PLATE_IDLE_COUNT = 60;			// 待機時間の基準値
+	constexpr int PLATE_IDLE = 75;					// お皿1本目の待機時間
+	constexpr int PLATE_IDLE_COUNT = 50;			// 1本目以降の待機時間の基準値
 	// 攻撃全体の回数
 	constexpr int ATTACK_NUM_ALL = 1;
 	// 攻撃4,5の（カトラリー攻撃）
 	constexpr float CUTLERY_POS_Y = 30.0f;				// Y座標
 	constexpr int CUTLERY_FLYING_NUM = 4;				// 個数
 	constexpr float CUTLERY_MOVE_DISTANCE = 2000.0f;	// 攻撃距離
-	constexpr int CUTLERY_IDLE = 75;
-	constexpr int CUTLERY_IDLE_COUNT = 50;
+	constexpr int CUTLERY_IDLE = 75;					// カトラリー1本目の待機時間
+	constexpr int CUTLERY_IDLE_COUNT = 50;				// 1本目以降の待機時間の基準値
 
 	// ダメージ時のリアクション設定
 	constexpr COLOR_F COLOR_DIF_DEFAULT = { 1.0f, 1.0f, 1.0f, 1.0f };	// 標準の拡散光色
@@ -840,7 +841,7 @@ void CatRobot::ResetAttack1Pos(void)
 {
 	int rand = GetRand(ATTACK1_IDLE_TIME_MAX);
 	// 最小待機時間より小さければ最小待機時間にする
-	if(rand < ATTACK1_IDLE_TIME_MIN)
+	if (rand < ATTACK1_IDLE_TIME_MIN)
 	{
 		rand = ATTACK1_IDLE_TIME_MIN;
 	}
@@ -941,7 +942,7 @@ void CatRobot::ResetPlateAttackPos(bool leftRight)
 		}
 
 		// 座標を設定
-		plateAttack_[i]->StartAttack(pos, dir, PLATE_MOVE_DISTANCE, PLATE_IDLE_COUNT * i);
+		plateAttack_[i]->StartAttack(pos, dir, PLATE_MOVE_DISTANCE, PLATE_IDLE_COUNT * i + PLATE_IDLE);
 	}
 
 	// 攻撃開始される座標を保存しておく(攻撃の中心)
@@ -1017,17 +1018,8 @@ void CatRobot::ResetCutleryAttackPos(bool leftRight)
 			pos.z = PLATE_MOVE_DISTANCE * -dir.z;
 		}
 
-		if (i == 0)
-		{
-			// 座標を設定
-			cutleryAttack_[i]->StartAttack(pos, dir, CUTLERY_MOVE_DISTANCE, CUTLERY_IDLE);
-		}
-		else
-		{
-			// 座標を設定
-			cutleryAttack_[i]->StartAttack(pos, dir, CUTLERY_MOVE_DISTANCE, CUTLERY_IDLE_COUNT * i + CUTLERY_IDLE);
-		}
-
+		// 座標を設定
+		cutleryAttack_[i]->StartAttack(pos, dir, CUTLERY_MOVE_DISTANCE, CUTLERY_IDLE_COUNT * i + CUTLERY_IDLE);
 	}
 
 	// 攻撃開始される座標を保存しておく(攻撃の中心)
