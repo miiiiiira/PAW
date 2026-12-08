@@ -379,31 +379,32 @@ void CatRobot::UpdateAttackSelect(CatRobot& catRobot)
 
 	int rand = GetRand(ATTACK_RAND_NUM);
 	// 0`2‚É‚·‚é
-	rand %= 5;
+	rand %= 6;
 
 	switch (rand)
 	{
 	case 0:
+	case 1:
 		// UŒ‚1‚Ö
 		catRobot.ChangeAttackState(CAT_ROBOT_ATTACK_1);
 		break;
 
-	case 1:
+	case 2:
 		// UŒ‚2‚Ö
 		catRobot.ChangeAttackState(CAT_ROBOT_ATTACK_2);
 		break;
 
-	case 2:
+	case 3:
 		// UŒ‚3‚Ö
 		catRobot.ChangeAttackState(CAT_ROBOT_ATTACK_3);
 		break;
 
-	case 3:
+	case 4:
 		// UŒ‚3‚Ö
 		catRobot.ChangeAttackState(CAT_ROBOT_ATTACK_4);
 		break;
 
-	case 4:
+	case 5:
 		// UŒ‚3‚Ö
 		catRobot.ChangeAttackState(CAT_ROBOT_ATTACK_5);
 		break;
@@ -1122,14 +1123,14 @@ void CatRobot::OnCollision(Collider* other)
 		{
 			// ƒ_ƒ[ƒW‚ð—^‚¦‚é
 			SetDamage();
-		}
 
-		// Õ“Ë‚µ‚½À•W‚ÉƒGƒtƒFƒNƒg‚ðÄ¶
-		EffectResManager::GetInstance()->PlayEffect(
-			1.0f,
-			{},
-			other->GetCollisionInfo().point,
-			EffectResManager::TYPE::ATTACK_ROBO);
+			// Õ“Ë‚µ‚½À•W‚ÉƒGƒtƒFƒNƒg‚ðÄ¶
+			EffectResManager::GetInstance()->PlayEffect(
+				1.0f,
+				{},
+				other->GetCollisionInfo().point,
+				EffectResManager::TYPE::ATTACK_ROBO);
+		}
 
 		break;
 
