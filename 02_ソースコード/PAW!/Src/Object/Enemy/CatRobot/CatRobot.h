@@ -33,7 +33,6 @@ public:
 	void Init(void) override;	// 初期化
 	void Update(void) override;	// 更新
 	void Draw2D(void) override;	// 2D描画
-	void Draw3D(void) override;	// 3D描画
 
 public:
 	// Transformを返す
@@ -166,6 +165,9 @@ private:
 private:
 	// 猫ロボット情報
 	catRobotInfo info_;
+
+	// 猫ロボットUI情報
+	catRobotUiInfo uiInfo_;
 
 	// 猫ロボット状態情報
 	catRobotStateCtrl stateCtrl_;

@@ -82,8 +82,6 @@ struct catRobotInfo
 
 	int stunTime_ = 0;	// スタン時間
 
-	int attackChanceImage_ = -1;	// 攻撃チャンス画像
-
 	float easingTime_ = 0.0f;	// イージング用時間
 
 	int invincibleTime_ = 0;	// 無敵時間
@@ -91,6 +89,15 @@ struct catRobotInfo
 	int toppleTime_ = 0;	// 倒れるまでの時間
 
 	VECTOR plateCutleryAttackPos_ = {};	// 攻撃2,3,4,5の座標を返すための変数
+};
+
+struct catRobotUiInfo
+{
+	// 画像ハンドル
+	int catRobotTextImage_ = -1;	// 猫ロボットテキスト画像
+	int hpBaseImage_ = -1;			// HP背景
+	int hpImage_ = -1;				// HP
+	int attackChanceImage_ = -1;	// 攻撃チャンス画像
 };
 
 enum class CAT_ROBOT_ANIMATION

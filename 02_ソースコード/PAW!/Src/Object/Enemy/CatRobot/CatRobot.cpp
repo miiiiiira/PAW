@@ -85,6 +85,23 @@ namespace
 	constexpr int ATTACK_CHANCE_SIZE_Y = 61;
 	constexpr int ATTACK_CHANCE_POS_X = Application::SCREEN_SIZE_X - ATTACK_CHANCE_SIZE_X / 2;
 	constexpr int ATTACK_CHANCE_POS_Y = ATTACK_CHANCE_SIZE_Y;
+
+	// HP画像設定
+	// 猫ロボットテキスト画像
+	constexpr int CAT_ROBOT_TEXT_SIZE_X = 369;
+	constexpr int CAT_ROBOT_TEXT_SIZE_Y = 34;
+	constexpr int CAT_ROBOT_TEXT_POS_X = Application::SCREEN_SIZE_X / 2;
+	constexpr int CAT_ROBOT_TEXT_POS_Y = CAT_ROBOT_TEXT_SIZE_Y / 2;
+	// ベース画像
+	constexpr int HP_BASE_SIZE_X = 640;
+	constexpr int HP_BASE_SIZE_Y = 28;
+	constexpr int HP_BASE_POS_X = Application::SCREEN_SIZE_X / 2;
+	constexpr int HP_BASE_POS_Y = CAT_ROBOT_TEXT_SIZE_Y + HP_BASE_SIZE_Y / 2;
+	// HP画像
+	constexpr int HP_SIZE_X = 634;
+	constexpr int HP_SIZE_Y = 20;
+	constexpr int HP_POS_X = (Application::SCREEN_SIZE_X - HP_SIZE_X) / 2;
+	constexpr int HP_POS_Y = CAT_ROBOT_TEXT_SIZE_Y + HP_BASE_SIZE_Y / 2;
 }
 
 CatRobot::CatRobot(void)
@@ -137,13 +154,20 @@ CatRobot::CatRobot(void)
 CatRobot::~CatRobot(void)
 {
 	// 画像解放
-	DeleteGraph(info_.attackChanceImage_);
+	DeleteGraph(uiInfo_.attackChanceImage_);
+	DeleteGraph(uiInfo_.hpBaseImage_);
+	DeleteGraph(uiInfo_.hpImage_);
 }
 
 void CatRobot::Load(void)
 {
 	// 攻撃チャンス画像読み込み
-	info_.attackChanceImage_ = LoadGraph("Data/Image/Game/AttackChance.png");
+	uiInfo_.attackChanceImage_ = LoadGraph("Data/Image/Game/AttackChance.png");
+
+	// HP画像読み込み
+	uiInfo_.catRobotTextImage_ = LoadGraph("Data/Image/Game/catRobotText.png");
+	uiInfo_.hpBaseImage_ = LoadGraph("Data/Image/Game/catRobotHpBase.png");
+	uiInfo_.hpImage_ = LoadGraph("Data/Image/Game/catRobotHp.png");
 }
 
 void CatRobot::Init(void)
@@ -182,17 +206,24 @@ void CatRobot::Draw2D(void)
 			ATTACK_CHANCE_POS_Y,
 			1.0,
 			0.0,
-			info_.attackChanceImage_,
+			uiInfo_.attackChanceImage_,
 			true);
 	}
-}
 
-void CatRobot::Draw3D(void)
-{
-	if (info_.toppleTime_ > 0)
-	{
-		// 混乱エフェクト再生
-	}
+	// HP描画
+	//DrawGraph(
+	//	HP_BASE_SIZE_X,
+	//	HP_BASE_SIZE_X,
+	//	uiInfo_.hpBaseImage_,
+	//	true);
+
+	//DrawExtendGraph(
+	//	(DEFAULT_HP - (int)(info_.hp_)) * (Application::SCREEN_SIZE_X / DEFAULT_HP),
+	//	0,
+	//	(int)(info_.hp_ * (Application::SCREEN_SIZE_X / DEFAULT_HP)),
+	//	Application::SCREEN_SIZE_Y,
+	//	uiInfo_.hpImage_,
+	//	true);
 }
 
 void CatRobot::UpdateState(void)
