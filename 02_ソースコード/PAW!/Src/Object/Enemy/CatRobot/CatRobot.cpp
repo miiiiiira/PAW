@@ -98,10 +98,12 @@ namespace
 	constexpr int HP_BASE_POS_X = Application::SCREEN_SIZE_X / 2;
 	constexpr int HP_BASE_POS_Y = CAT_ROBOT_TEXT_SIZE_Y + HP_BASE_SIZE_Y / 2;
 	// HPâÊëú
-	constexpr int HP_SIZE_X = 634;
-	constexpr int HP_SIZE_Y = 20;
-	constexpr int HP_POS_X = (Application::SCREEN_SIZE_X - HP_SIZE_X) / 2;
-	constexpr int HP_POS_Y = CAT_ROBOT_TEXT_SIZE_Y + HP_BASE_SIZE_Y / 2;
+	constexpr float HP_SIZE_X = 634;
+	constexpr float HP_SIZE_Y = 20;
+	constexpr float OFFSET__HP = HP_BASE_SIZE_Y - HP_SIZE_Y;
+	constexpr float HP_POS_X = Application::SCREEN_SIZE_X / 2 - HP_SIZE_X / 2;
+	constexpr float HP_POS_Y = CAT_ROBOT_TEXT_SIZE_Y + OFFSET__HP / 2;
+	constexpr float HP_POS_END_Y = HP_POS_Y + HP_SIZE_Y;
 }
 
 CatRobot::CatRobot(void)
@@ -211,19 +213,32 @@ void CatRobot::Draw2D(void)
 	}
 
 	// HPï`âÊ
-	//DrawGraph(
-	//	HP_BASE_SIZE_X,
-	//	HP_BASE_SIZE_X,
-	//	uiInfo_.hpBaseImage_,
-	//	true);
+	// îLÉçÉ{ÉbÉgÉeÉLÉXÉg
+	DrawRotaGraph(
+		CAT_ROBOT_TEXT_POS_X,
+		CAT_ROBOT_TEXT_POS_Y,
+		1.0,
+		0.0,
+		uiInfo_.catRobotTextImage_,
+		true);
 
-	//DrawExtendGraph(
-	//	(DEFAULT_HP - (int)(info_.hp_)) * (Application::SCREEN_SIZE_X / DEFAULT_HP),
-	//	0,
-	//	(int)(info_.hp_ * (Application::SCREEN_SIZE_X / DEFAULT_HP)),
-	//	Application::SCREEN_SIZE_Y,
-	//	uiInfo_.hpImage_,
-	//	true);
+	// HPîwåi
+	DrawRotaGraph(
+		HP_BASE_POS_X,
+		HP_BASE_POS_Y,
+		1.0,
+		0.0,
+		uiInfo_.hpBaseImage_,
+		true);
+
+	// HP
+	DrawExtendGraphF(
+		HP_POS_X,
+		HP_POS_Y,
+		HP_POS_X + (HP_SIZE_X / DEFAULT_HP) * info_.hp_,
+		HP_POS_END_Y,
+		uiInfo_.hpImage_,
+		true);
 }
 
 void CatRobot::UpdateState(void)
