@@ -9,6 +9,11 @@ namespace
 {
 	// ˆÚ“®‘¬“x
 	constexpr float MOVE_SPEED = 30.0f;
+
+	// U“®Ý’è
+	constexpr int SHAKE_TIME = 20;			// U“®ŽžŠÔ
+	constexpr int SHAKE_LEVEL = 5;			// U“®—Ê
+	constexpr int SHAKE_INTERVAL_FRAME = 3; // U“®‚ÌŒü‚«‚ðØ‚è‘Ö‚¦‚éƒtƒŒ[ƒ€ŠÔŠu
 }
 
 PlateAttack::PlateAttack(void)
@@ -16,10 +21,12 @@ PlateAttack::PlateAttack(void)
 	// UŒ‚ó‘Ô
 	// ‰Šú‰»ŠÖ”
 	stateCtrl_.initStateTable_[PLATE_ATTACK_STATE_IDLE] = InitIdle;
+	stateCtrl_.initStateTable_[PLATE_ATTACK_STATE_PREPARE] = InitPrepare;
 	stateCtrl_.initStateTable_[PLATE_ATTACK_STATE_MOVE] = InitMove;
 	stateCtrl_.initStateTable_[PLATE_ATTACK_STATE_END] = InitEnd;
 	// XVŠÖ”
 	stateCtrl_.updateStateTable_[PLATE_ATTACK_STATE_IDLE] = UpdateIdle;
+	stateCtrl_.updateStateTable_[PLATE_ATTACK_STATE_PREPARE] = UpdatePrepare;
 	stateCtrl_.updateStateTable_[PLATE_ATTACK_STATE_MOVE] = UpdateMove;
 	stateCtrl_.updateStateTable_[PLATE_ATTACK_STATE_END] = UpdateEnd;
 }
@@ -83,8 +90,16 @@ void PlateAttack::InitIdle(PlateAttack& plateAttack)
 	plateAttack.render3D_->SetIsDraw(true);
 }
 
+void PlateAttack::InitPrepare(PlateAttack& plateAttack)
+{
+	plateAttack.info_.hitStopCounter_ = SHAKE_TIME;
+}
+
 void PlateAttack::InitMove(PlateAttack& plateAttack)
 {
+	// YÀ•W‚ð‰Šú‰»‚µ‚Ä‚¨‚­
+	plateAttack.transform_->pos_.y = plateAttack.info_.goalPos_.y;
+
 	// ƒ^ƒO‚ðUŒ‚‚Ö
 	plateAttack.cylinderCollider_->SetCollisionTag(CollisionTag::ENEMY_ATTACK);
 }
@@ -112,8 +127,38 @@ void PlateAttack::UpdateIdle(PlateAttack& plateAttack)
 		plateAttack.info_.idleCount_ = 0;
 
 		// ˆÚ“®ó‘Ô‚Ö
-		plateAttack.ChangeState(PLATE_ATTACK_STATE_MOVE);
+		plateAttack.ChangeState(PLATE_ATTACK_STATE_PREPARE);
+	}
+}
 
+void PlateAttack::UpdatePrepare(PlateAttack& plateAttack)
+{
+	// U“®ˆ—
+	// Œ»Ý‚ÌƒJƒƒ‰À•W‚ðŽæ“¾
+	if (plateAttack.info_.hitStopCounter_ > 0) {
+
+		// U“®æ‚ðƒJƒEƒ“ƒ^[‚©‚çŒvŽZ‚·‚é----------
+		// 0 or 1
+		int shake = (plateAttack.info_.hitStopCounter_ / SHAKE_INTERVAL_FRAME) % 2;
+		// 0 or 2@’†S‚ðì‚é
+		shake *= 2;
+		// -1 or 1@0‚ð’†S‚É‚·‚é
+		shake -= 1;
+		// U‚ê•‚ð•t‚¯‚é
+		shake *= SHAKE_LEVEL;
+		// ----------------------------------------
+
+		plateAttack.transform_->pos_.x -= shake;
+		plateAttack.transform_->pos_.y += shake;
+
+		plateAttack.info_.hitStopCounter_--;
+	}
+	else
+	{
+		// ƒJƒEƒ“ƒg‚ª0‚É‚È‚Á‚½‚ç
+		plateAttack.info_.hitStopCounter_ = 0;
+		// ˆÚ“®ó‘Ô‚Ö
+		plateAttack.ChangeState(PLATE_ATTACK_STATE_MOVE);
 		// UŒ‚2
 		AudioManager::GetInstance()->PlaySE(SoundID::SE_ROBOT_ATTACK2);
 	}

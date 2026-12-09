@@ -40,13 +40,15 @@ private:
 
 	// 行動状態
 	// 状態別初期化
-	static void InitIdle(PlateAttack& plateAttack);	// 待機
+	static void InitIdle(PlateAttack& plateAttack);		// 待機
+	static void InitPrepare(PlateAttack& plateAttack);	// 準備
 	static void InitMove(PlateAttack& plateAttack);		// 移動
 	static void InitEnd(PlateAttack& plateAttack);		// 終了
 	// 状態別更新
-	static void UpdateIdle(PlateAttack& plateAttack);	// 待機
-	static void UpdateMove(PlateAttack& plateAttack);	// 移動
-	static void UpdateEnd(PlateAttack& plateAttack);	// 終了
+	static void UpdateIdle(PlateAttack& plateAttack);		// 待機
+	static void UpdatePrepare(PlateAttack& plateAttack);	// 準備
+	static void UpdateMove(PlateAttack& plateAttack);		// 移動
+	static void UpdateEnd(PlateAttack& plateAttack);		// 終了
 	// 状態を変更させる
 	void ChangeState(PLATE_ATTACK_STATE state);
 

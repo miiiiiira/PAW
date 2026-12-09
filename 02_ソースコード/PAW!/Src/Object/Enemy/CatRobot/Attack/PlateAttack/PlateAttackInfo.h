@@ -10,6 +10,7 @@ typedef void(*plateAttackStateFunction)(PlateAttack&);
 enum PLATE_ATTACK_STATE
 {
 	PLATE_ATTACK_STATE_IDLE,	// 待機中
+	PLATE_ATTACK_STATE_PREPARE,	// 準備中
 	PLATE_ATTACK_STATE_MOVE,	// 移動中
 	PLATE_ATTACK_STATE_END,		// 終了
 	
@@ -37,4 +38,6 @@ struct attack2Info
 	float moveDistance_ = 0.0f;		// 移動距離
 
 	int idleCount_ = 0;		// 待機時カウント（待機時に攻撃範囲見せる用）
+
+	int hitStopCounter_ = 0;	// ヒットストップカウンター
 };
