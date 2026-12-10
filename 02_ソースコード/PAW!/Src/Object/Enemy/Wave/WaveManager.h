@@ -48,6 +48,9 @@ public:
     // 次のウェーブを取得
     WaveBase* GetNextWave(void);
 
+    // 現在のウェーブの種類を返す
+    WAVE_TAG GetNowWaveTag(void);
+
     // ウェーブを全てクリアしているか
     bool AllCleared(void)const;
 

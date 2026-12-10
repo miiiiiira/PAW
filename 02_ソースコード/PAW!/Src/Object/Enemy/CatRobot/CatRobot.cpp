@@ -5,14 +5,19 @@
 #include "../../../Collision/3DCollider/CapsuleCollider.h"
 #include "../../../Math/Easing.h"
 #include "Attack/Attack1/Attack1.h"
+#include "Attack/Attack1/Apple/Attack1Apple.h"
+#include "Attack/Attack1/Pear/Attack1Pear.h"
+#include "Attack/Attack1/Onion/Attack1Onion.h"
+#include "Attack/Attack1/Tomato/Attack1Tomato.h"
+#include "Attack/Attack1/Pepper/Attack1Pepper.h"
 #include "Attack/PlateAttack/PlateAttack.h"
 #include "Attack/CutleryAttack/CutleryAttack.h"
 #include "../../../Application.h"
 #include "../../../Audio/AudioManager.h"
 #include "../Wave/WaveManager.h"
+#include "../../../Graphics/EffectResManager.h"
 
 #include "CatRobot.h"
-#include "../../../Graphics/EffectResManager.h"
 
 namespace
 {
@@ -37,16 +42,7 @@ namespace
 
 	// 攻撃設定
 	// 攻撃1の（食材攻撃）
-	constexpr float ATTACK1_POS_Y = 1000.0f;	// Y座標
-	constexpr int ATTACK1_NUM = 3;				// 攻撃を行う回数
-	constexpr int ATTACK1_APPLE_NUM = 2;		// リンゴが降ってくる個数
-	constexpr int ATTACK1_PEAR_NUM = 2;			// 洋ナシが降ってくる個数
-	constexpr int ATTACK1_ONION_NUM = 2;		// 玉ねぎが降ってくる個数
-	constexpr int ATTACK1_TOMATO_NUM = 2;		// トマトが降ってくる個数
-	constexpr int ATTACK1_PEPPER_NUM = 2;		// ピーマンが降ってくる個数
 	constexpr int ATTACK1_RANGE = 2000;			// 攻撃範囲
-	constexpr int ATTACK1_IDLE_TIME_MIN = 120;	// 最小待機時間
-	constexpr int ATTACK1_IDLE_TIME_MAX = 240;	// 最大待機時間
 	constexpr int ATTACK1_TRY_MAX = 10;			// 最大挑戦回数
 	// 攻撃2,3の（お皿攻撃）
 	constexpr float PLATE_POS_Y = 70.0f;			// Y座標
@@ -159,6 +155,10 @@ CatRobot::~CatRobot(void)
 	DeleteGraph(uiInfo_.attackChanceImage_);
 	DeleteGraph(uiInfo_.hpBaseImage_);
 	DeleteGraph(uiInfo_.hpImage_);
+
+	attack1_.clear();
+	plateAttack_.clear();
+	cutleryAttack_.clear();
 }
 
 void CatRobot::Load(void)
@@ -239,6 +239,43 @@ void CatRobot::Draw2D(void)
 		HP_POS_END_Y,
 		uiInfo_.hpImage_,
 		true);
+}
+
+void CatRobot::SetCatRobotData(void)
+{
+	// 現在のウェーブタグを取得
+	WAVE_TAG nowWaveTag = WaveManager::GetInstance().GetNowWaveTag();
+
+	// 攻撃データを取得
+	auto attackData = CatRobotAttackTable::Table.find(nowWaveTag);
+
+	// データの中身が無ければ処理を行わない
+	if (attackData == CatRobotAttackTable::Table.end())return;
+
+	if(attackData->second.attack1_)
+	{
+		attack1Data_ = Attack1Table::Table.find(nowWaveTag)->second;
+	}
+
+	if (attackData->second.attack2_)
+	{
+		attack2Data_ = Attack2Attack3Table::Table.find(nowWaveTag)->second;
+	}
+
+	if(attackData->second.attack3_)
+	{
+		attack3Data_ = Attack2Attack3Table::Table.find(nowWaveTag)->second;
+	}
+
+	if(attackData->second.attack4_)
+	{
+		attack4Data_ = Attack4Attack5Table::Table.find(nowWaveTag)->second;
+	}
+
+	if(attackData->second.attack5_)
+	{
+		attack5Data_ = Attack4Attack5Table::Table.find(nowWaveTag)->second;
+	}
 }
 
 void CatRobot::UpdateState(void)
@@ -356,7 +393,7 @@ void CatRobot::InitAttack1(CatRobot& catRobot)
 	if (catRobot.info_.attackNum_ <= 0)
 	{
 		// 食材攻撃の回数初期化
-		catRobot.info_.attackNum_ = ATTACK1_NUM;
+		catRobot.info_.attackNum_ = catRobot.attack1Data_.attackNum_;
 	}
 
 	// 攻撃1の座標決め
@@ -426,6 +463,9 @@ void CatRobot::UpdateAttackSelect(CatRobot& catRobot)
 	int rand = GetRand(ATTACK_RAND_NUM);
 	// 0～2にする
 	rand %= 6;
+
+	catRobot.ChangeAttackState(CAT_ROBOT_ATTACK_1);
+	return;
 
 	switch (rand)
 	{
@@ -774,35 +814,30 @@ void CatRobot::AddComponets(void)
 		ANIM_SPEED_CONFUSION,
 		static_cast<int>(CAT_ROBOT_ANIMATION::CONFUSION));
 
-	attack1_.clear();
 	plateAttack_.clear();
 	cutleryAttack_.clear();
 
+	attack1_.clear();
 	// 攻撃1(食材攻撃)個数分回す
-	for (int i = 0; i < ATTACK1_APPLE_NUM; i++)
+	for (int i = 0; i < 2; i++)
 	{
-		Attack1* attack = attack1_.emplace_back(owner_->AddComponent<Attack1>());
-		attack->SetModelPath("Data/Model/Enemy/NekoBot/Attack/Fruit-Apple A.mv1");
+		Attack1* attack = attack1_.emplace_back(owner_->AddComponent<Attack1Apple>());
 	}
-	for (int i = 0; i < ATTACK1_PEAR_NUM; i++)
+	for (int i = 0; i < 2; i++)
 	{
-		Attack1* attack = attack1_.emplace_back(owner_->AddComponent<Attack1>());
-		attack->SetModelPath("Data/Model/Enemy/NekoBot/Attack/Fruit-Pear.mv1");
+		Attack1* attack = attack1_.emplace_back(owner_->AddComponent<Attack1Pear>());
 	}
-	for (int i = 0; i < ATTACK1_ONION_NUM; i++)
+	for (int i = 0; i < 2; i++)
 	{
-		Attack1* attack = attack1_.emplace_back(owner_->AddComponent<Attack1>());
-		attack->SetModelPath("Data/Model/Enemy/NekoBot/Attack/Vege-Onion.mv1");
+		Attack1* attack = attack1_.emplace_back(owner_->AddComponent<Attack1Onion>());
 	}
-	for (int i = 0; i < ATTACK1_TOMATO_NUM; i++)
+	for (int i = 0; i < 2; i++)
 	{
-		Attack1* attack = attack1_.emplace_back(owner_->AddComponent<Attack1>());
-		attack->SetModelPath("Data/Model/Enemy/NekoBot/Attack/Vege-Tomato.mv1");
+		Attack1* attack = attack1_.emplace_back(owner_->AddComponent<Attack1Tomato>());
 	}
-	for (int i = 0; i < ATTACK1_PEPPER_NUM; i++)
+	for (int i = 0; i < 2; i++)
 	{
-		Attack1* attack = attack1_.emplace_back(owner_->AddComponent<Attack1>());
-		attack->SetModelPath("Data/Model/Enemy/NekoBot/Attack/Vege-Pepper-1 A.mv1");
+		Attack1* attack = attack1_.emplace_back(owner_->AddComponent<Attack1Pepper>());
 	}
 
 	for (const auto& attack : attack1_)
@@ -886,16 +921,16 @@ void CatRobot::GetDirectionToPlayer(bool isRetreat)
 
 void CatRobot::ResetAttack1Pos(void)
 {
-	int rand = GetRand(ATTACK1_IDLE_TIME_MAX);
+	int rand = GetRand(attack1Data_.idleTimeMax_);
 	// 最小待機時間より小さければ最小待機時間にする
-	if (rand < ATTACK1_IDLE_TIME_MIN)
+	if (rand < attack1Data_.idleTimeMin_)
 	{
-		rand = ATTACK1_IDLE_TIME_MIN;
+		rand = attack1Data_.idleTimeMin_;
 	}
 
 	// 一つだけ、プレイヤーの頭上に設定
 	attack1_.front()->
-		StartAttack({ playerTransform_->pos_.x,ATTACK1_POS_Y,playerTransform_->pos_.z }, rand);
+		StartAttack({ playerTransform_->pos_.x,0.0f,playerTransform_->pos_.z }, rand, attack1Data_.moveSpeed_);
 
 	// ランダム座標
 	int randX, randZ = 0;
@@ -907,11 +942,11 @@ void CatRobot::ResetAttack1Pos(void)
 		for (int tryNum = 0; tryNum < ATTACK1_TRY_MAX; tryNum++)
 		{
 			// ランダムで待機時間を決める
-			rand = GetRand(ATTACK1_IDLE_TIME_MAX);
+			rand = GetRand(attack1Data_.idleTimeMax_);
 			// 最小待機時間より小さければ最小待機時間にする
-			if (rand < ATTACK1_IDLE_TIME_MIN)
+			if (rand < attack1Data_.idleTimeMin_)
 			{
-				rand = ATTACK1_IDLE_TIME_MIN;
+				rand = attack1Data_.idleTimeMin_;
 			}
 
 			// ランダムで座標を決める
@@ -920,13 +955,13 @@ void CatRobot::ResetAttack1Pos(void)
 			randX -= ATTACK1_RANGE / 2;
 			randZ -= ATTACK1_RANGE / 2;
 
-			pos = { static_cast<float>(randX),ATTACK1_POS_Y,static_cast<float>(randZ) };
+			pos = { static_cast<float>(randX),0.0f,static_cast<float>(randZ) };
 
 			// 判定に自分が含まれないよう-1
 			if (IsFarEnough(pos, Attack1::ATTACK1_RADIUS, i - 1))
 			{
 				// 座標を設定
-				attack1_[i]->StartAttack(pos, rand);
+				attack1_[i]->StartAttack(pos, rand, attack1Data_.moveSpeed_);
 				break;
 			}
 
@@ -934,7 +969,7 @@ void CatRobot::ResetAttack1Pos(void)
 			if (tryNum >= ATTACK1_TRY_MAX - 1)
 			{
 				// 座標を設定
-				attack1_[i]->StartAttack(pos, rand);
+				attack1_[i]->StartAttack(pos, rand, attack1Data_.moveSpeed_);
 			}
 		}
 	}

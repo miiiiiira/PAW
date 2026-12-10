@@ -7,11 +7,11 @@
 
 namespace
 {
-	// 移動速度
-	constexpr float MOVE_SPEED = 20.0f;
-
 	// 移動方向
 	constexpr VECTOR MOVE_DIR = { 0.0f,-1.0f,0.0f };
+
+	// 初期Y座標
+	constexpr float POS_Y = 1000.0f;
 }
 
 Attack1::Attack1(void)
@@ -27,12 +27,14 @@ Attack1::Attack1(void)
 	stateCtrl_.updateStateTable_[ATTACK1_STATE_END] = UpdateEnd;
 }
 
+Attack1::~Attack1(void)
+{
+}
+
 void Attack1::Init(void)
 {
 	AddComponets();
 
-	// 移動速度初期化
-	info_.moveSpeed_ = MOVE_SPEED;
 	// 移動方向初期化
 	info_.moveDir_ = MOVE_DIR;
 
@@ -61,13 +63,17 @@ void Attack1::Draw3D(void)
 	);
 }
 
-void Attack1::StartAttack(VECTOR pos, int idleCount)
+void Attack1::StartAttack(VECTOR pos, int idleCount, float speed)
 {
 	// 指定の座標を設定
 	transform_->pos_ = pos;
+	transform_->pos_.y = POS_Y;
 
 	// 待機時間を設定
 	info_.idleCount_ = idleCount;
+
+	// 移動速度設定
+	info_.moveSpeed_ = speed;
 
 	// 待機状態へ
 	ChangeState(ATTACK1_STATE_IDLE);

@@ -58,7 +58,7 @@ enum RAT_HIT_STATE
 };
 
 // 状態遷移
-struct ratStateCtrl
+struct RatStateCtrl
 {
 	// ネズミの状態
 	// ステート
@@ -106,7 +106,7 @@ enum class RAT_ANIMATION
 	MAX
 };
 
-struct ratInfo
+struct RatInfo
 {
 	float velocityY_ = 0.0f;	// 現在の落下速度
 

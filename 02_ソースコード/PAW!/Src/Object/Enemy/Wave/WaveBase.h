@@ -3,6 +3,8 @@
 #include <DxLib.h>
 #include <vector>
 
+#include"WaveTag.h"
+
 class Player;
 class Rat;
 class CatRobot;
@@ -31,6 +33,9 @@ public:
 public:
 	// ウェーブの状態を渡す
 	WAVE_STATE GetState(void)const { return state_; }
+
+	// ウェーブの種類を渡す
+	WAVE_TAG GetWaveTag(void)const { return waveTag_; }
 
 	// ウェーブ開始させる
 	void StartInWave(void);
@@ -68,6 +73,9 @@ protected:
 protected:
 	// ウェーブ状態
 	WAVE_STATE state_ = WAVE_STATE::EVENT;
+
+	// ウェーブの種類
+	WAVE_TAG waveTag_ = WAVE_TAG::NONE;
 
 	// ネズミから猫ロボット時のカウント
 	int ratToCatRobotCount_ = 0;

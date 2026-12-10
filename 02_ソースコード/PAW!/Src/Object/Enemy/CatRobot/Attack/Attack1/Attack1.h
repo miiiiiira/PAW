@@ -9,6 +9,7 @@
 // 前方宣言
 class Transform;
 class SphereCollider;
+class Render3D;
 
 class Attack1 : public Component
 {
@@ -18,6 +19,7 @@ public:
 
 public:
 	Attack1(void);				// コンストラクタ
+	virtual ~Attack1(void);				// コンストラクタ
 
 	void Init(void) override;	// 初期化
 	void Update(void) override;	// 更新
@@ -31,12 +33,9 @@ public:
 	ATTACK1_STATE GetState(void) { return stateCtrl_.state_; }
 
 	// 攻撃を開始
-	void StartAttack(VECTOR pos, int idleCount);
+	void StartAttack(VECTOR pos, int idleCount, float speed);
 
-	// モデルパスを設定
-	void SetModelPath(std::string path) { info_.modelPath_ = path; }
-
-private:
+protected:
 	// 状態別更新処理
 	void UpdateState(void);
 
@@ -52,7 +51,7 @@ private:
 	// 状態を変更させる
 	void ChangeState(ATTACK1_STATE state);
 
-private:
+protected:
 	// コンポーネント追加
 	void AddComponets(void);
 
@@ -62,17 +61,17 @@ private:
 	// 衝突判定の検知
 	void OnCollision(Collider* other) override;
 
-private:
+protected:
 	// コンポーネント
 	Transform* transform_ = nullptr;
 	Render3D* render3D_ = nullptr;
 	SphereCollider* sphereCollder_ = nullptr;
 
-private:
+protected:
 	// 攻撃情報
-	attack1Info info_;
+	Attack1Info info_;
 
 	// 状態情報
-	attack1StateCtrl stateCtrl_;
+	Attack1StateCtrl stateCtrl_;
 };
 

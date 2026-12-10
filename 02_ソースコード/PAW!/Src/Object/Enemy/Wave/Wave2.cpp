@@ -26,6 +26,9 @@ Wave2::Wave2(void)
 {
 	// 画像読み込み
 	vsImage_ = LoadGraph("Data/Image/Game/2vs1.png");
+
+	// ウェーブタグの初期化
+	waveTag_ = WAVE_TAG::WAVE_2;
 }
 
 Wave2::~Wave2(void)

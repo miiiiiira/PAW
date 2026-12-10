@@ -2,9 +2,10 @@
 #include "../../Camera/Camera.h"
 #include "../../../Application.h"
 #include "../../../Input/InputManager.h"
+#include "../../../Audio/AudioManager.h"
+#include "../CatRobot/CatRobot.h"
 
 #include "WaveBase.h"
-#include "../../../Audio/AudioManager.h"
 
 namespace
 {
@@ -76,6 +77,7 @@ void WaveBase::Update(void)
         {
             // 猫ロボット行動へ
             ChangeState(WAVE_STATE::CAT_ROBOT);
+            catRobot_->SetCatRobotData();
         }
         break;
 

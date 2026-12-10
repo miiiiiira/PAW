@@ -70,8 +70,8 @@ private:
 
 private:
 	// UŒ‚î•ñ
-	attack2Info info_;
+	Attack2Info info_;
 
 	// ó‘Ôî•ñ
-	attack2StateCtrl stateCtrl_;
+	Attack2StateCtrl stateCtrl_;
 };

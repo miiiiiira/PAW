@@ -17,7 +17,7 @@ enum CUTLERY_ATTACK_STATE
 };
 
 // 状態遷移
-struct attack3StateCtrl
+struct Attack3StateCtrl
 {
 	// ステート
 	CUTLERY_ATTACK_STATE state_;
@@ -26,7 +26,7 @@ struct attack3StateCtrl
 	cutleryAttackStateFunction updateStateTable_[CUTLERY_ATTACK_STATE_MAX];
 };
 
-struct attack3Info
+struct Attack3Info
 {
 	VECTOR moveDir_ = {};	// 移動方向
 

@@ -88,6 +88,19 @@ WaveBase* WaveManager::GetNextWave(void)
 	return nullptr;
 }
 
+WAVE_TAG WaveManager::GetNowWaveTag(void)
+{
+	// 全てのウェーブが終わっていないなら
+	if (currentWaveIndex_ < (int)waves_.size())
+	{
+		// 現在のウェーブを取得しウェーブの種類を返す
+		return waves_[currentWaveIndex_]->GetWaveTag();
+	}
+
+	// ウェーブ終了していればMAXを返す
+	return WAVE_TAG::MAX;
+}
+
 bool WaveManager::AllCleared(void) const
 {
 	// 全てのウェーブが終わっていたらtrue

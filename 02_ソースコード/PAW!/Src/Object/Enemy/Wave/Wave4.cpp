@@ -31,6 +31,9 @@ Wave4::Wave4(void)
 	goImage_ = LoadGraph("Data/Image/Game/go.png");
 	circleRoundImage_ = LoadGraph("Data/Image/Game/circleRound.png");
 	hungryRoundImage_ = LoadGraph("Data/Image/Game/hungry.png");
+
+	// ウェーブタグの初期化
+	waveTag_ = WAVE_TAG::WAVE_4;
 }
 
 Wave4::~Wave4(void)

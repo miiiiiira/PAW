@@ -63,8 +63,8 @@ private:
 
 private:
 	// UŒ‚î•ñ
-	attack3Info info_;
+	Attack3Info info_;
 
 	// ó‘Ôî•ñ
-	attack3StateCtrl stateCtrl_;
+	Attack3StateCtrl stateCtrl_;
 };

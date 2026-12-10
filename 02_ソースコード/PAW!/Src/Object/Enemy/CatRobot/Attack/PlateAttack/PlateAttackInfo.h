@@ -18,7 +18,7 @@ enum PLATE_ATTACK_STATE
 };
 
 // 状態遷移
-struct attack2StateCtrl
+struct Attack2StateCtrl
 {
 	// ステート
 	PLATE_ATTACK_STATE state_;
@@ -27,7 +27,7 @@ struct attack2StateCtrl
 	plateAttackStateFunction updateStateTable_[PLATE_ATTACK_STATE_MAX];
 };
 
-struct attack2Info
+struct Attack2Info
 {
 	VECTOR moveDir_ = {};	// 移動方向
 

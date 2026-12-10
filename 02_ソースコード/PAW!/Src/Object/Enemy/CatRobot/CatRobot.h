@@ -5,6 +5,7 @@
 #include "../../Component/Transform/Transform.h"
 #include "../../../Collision/3DCollider/CapsuleCollider.h"
 #include "CatRobotInfo.h"
+#include "CatRobotAttackInfo.h"
 
 // 前方宣言
 class Transform;
@@ -60,6 +61,9 @@ public:
 
 	// 攻撃の座標参照を返す
 	const VECTOR& GetPlateCutleryAttackPos(void) { return info_.plateCutleryAttackPos_; }
+
+	// 猫ロボットのステータスを現在ウェーブに合う設定にしなおす
+	void SetCatRobotData(void);
 
 private:
 	// 状態別更新処理
@@ -164,12 +168,23 @@ private:
 
 private:
 	// 猫ロボット情報
-	catRobotInfo info_;
+	CatRobotInfo info_;
+
+	// 猫ロボット攻撃情報
+	CatRobotAttackData catRobotAttackData_;
+	// 攻撃1（食材攻撃）
+	Attack1Data attack1Data_;
+	// 攻撃2,3（お皿攻撃）
+	Attack2Attack3Data attack2Data_;
+	Attack2Attack3Data attack3Data_;
+	// 攻撃4,5（カトラリー攻撃）
+	Attack4Attack5Data attack4Data_;
+	Attack4Attack5Data attack5Data_;
 
 	// 猫ロボットUI情報
-	catRobotUiInfo uiInfo_;
+	CatRobotUiInfo uiInfo_;
 
 	// 猫ロボット状態情報
-	catRobotStateCtrl stateCtrl_;
+	CatRobotStateCtrl stateCtrl_;
 };
 

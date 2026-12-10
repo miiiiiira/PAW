@@ -29,6 +29,9 @@ Wave3::Wave3(void)
 	// 画像読み込み
 	stopHereImage_ = LoadGraph("Data/Image/Game/stopHere.png");
 	finishYouOffImage_ = LoadGraph("Data/Image/Game/finishYouOff.png");
+
+	// ウェーブタグの初期化
+	waveTag_ = WAVE_TAG::WAVE_3;
 }
 
 Wave3::~Wave3(void)

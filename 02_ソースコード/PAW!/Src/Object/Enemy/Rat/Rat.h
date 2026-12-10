@@ -191,12 +191,12 @@ private:
 	const Transform* tableTransform_ = nullptr;
 private:
 	// ネズミ情報
-	ratInfo info_;
+	RatInfo info_;
 
 	// ！マークの画像ハンドル
 	int exclamationMarkImage_ = -1;
 
 	// ネズミの状態情報
-	ratStateCtrl stateCtrl_;
+	RatStateCtrl stateCtrl_;
 };
 

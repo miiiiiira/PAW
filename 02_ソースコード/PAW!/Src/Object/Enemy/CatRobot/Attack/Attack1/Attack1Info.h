@@ -1,5 +1,6 @@
 #pragma once
 #include <DxLib.h>
+#include <string>
 
 class Attack1; // 前方宣言
 
@@ -17,7 +18,7 @@ enum ATTACK1_STATE
 };
 
 // 状態遷移
-struct attack1StateCtrl
+struct Attack1StateCtrl
 {
 	// ステート
 	ATTACK1_STATE state_;
@@ -26,7 +27,7 @@ struct attack1StateCtrl
 	attack1StateFunction updateStateTable_[ATTACK1_STATE_MAX];
 };
 
-struct attack1Info
+struct Attack1Info
 {
 	VECTOR moveDir_ = {};	// 移動方向
 

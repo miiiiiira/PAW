@@ -24,6 +24,9 @@ Wave1::Wave1(void)
 {
 	// 画像読み込み
 	defeatYouImage_ = LoadGraph("Data/Image/Game/defeatYou.png");
+
+	// ウェーブタグの初期化
+	waveTag_ = WAVE_TAG::WAVE_1;
 }
 
 Wave1::~Wave1(void)

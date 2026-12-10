@@ -141,6 +141,12 @@
     </Link>
   </ItemDefinitionGroup>
   <ItemGroup>
+    <ClCompile Include="Src\Object\Enemy\CatRobot\Attack\Attack1\Pepper\Attack1Pepper.cpp" />
+    <ClCompile Include="Src\Object\Enemy\CatRobot\Attack\Attack1\Tomato\Attack1Tomato.cpp" />
+    <ClCompile Include="Src\Object\Enemy\CatRobot\Attack\Attack1\Onion\Attack1Onion.cpp" />
+    <ClCompile Include="Src\Object\Enemy\CatRobot\Attack\Attack1\Pear\Attack1Pear.cpp" />
+    <ClCompile Include="Src\Object\Enemy\CatRobot\Attack\Attack1\Apple\Attack1Apple.cpp" />
+    <ClCompile Include="Src\Object\Enemy\CatRobot\CatRobotAttackInfo.cpp" />
     <ClCompile Include="Src\Object\Player\ClearPlayer\ClearPlayer.cpp" />
     <ClCompile Include="Src\Object\Enemy\ClearRat\ClearRat.cpp" />
     <ClCompile Include="Src\Graphics\EffectResManager.cpp" />
@@ -199,6 +205,13 @@
     <ClCompile Include="Src\Object\Enemy\Wave\WaveEvent.cpp" />
   </ItemGroup>
   <ItemGroup>
+    <ClInclude Include="Src\Object\Enemy\CatRobot\Attack\Attack1\Pepper\Attack1Pepper.h" />
+    <ClInclude Include="Src\Object\Enemy\CatRobot\Attack\Attack1\Tomato\Attack1Tomato.h" />
+    <ClInclude Include="Src\Object\Enemy\CatRobot\Attack\Attack1\Onion\Attack1Onion.h" />
+    <ClInclude Include="Src\Object\Enemy\CatRobot\Attack\Attack1\Pear\Attack1Pear.h" />
+    <ClInclude Include="Src\Object\Enemy\CatRobot\Attack\Attack1\Apple\Attack1Apple.h" />
+    <ClInclude Include="Src\Object\Enemy\CatRobot\CatRobotAttackInfo.h" />
+    <ClInclude Include="Src\Object\Enemy\Wave\WaveTag.h" />
     <ClInclude Include="Src\Object\Player\ClearPlayer\ClearPlayer.h" />
     <ClInclude Include="Src\Object\Enemy\ClearRat\ClearRat.h" />
     <ClInclude Include="Src\Graphics\EffectResManager.h" />

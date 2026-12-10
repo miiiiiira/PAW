@@ -31,6 +31,9 @@ WaveEvent::WaveEvent(void)
 	gahImage_ = LoadGraph("Data/Image/Game/Gah.png");
 	aaarghImage_ = LoadGraph("Data/Image/Game/Aaargh.png");
 	runAwayImage_ = LoadGraph("Data/Image/Game/runAway.png");
+
+	// ウェーブタグの初期化
+	waveTag_ = WAVE_TAG::WAVE_EVENT;
 }
 
 WaveEvent::~WaveEvent(void)

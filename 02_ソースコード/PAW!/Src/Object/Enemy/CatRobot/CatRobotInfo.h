@@ -44,7 +44,7 @@ enum CAT_ROBOT_CHANCE_STATE
 };
 
 // 状態遷移
-struct catRobotStateCtrl
+struct CatRobotStateCtrl
 {
 	// 猫ロボット状態
 	// ステート
@@ -68,7 +68,7 @@ struct catRobotStateCtrl
 	catRobotStateFunction updateChanceTable_[CAT_ROBOT_CHANCE_MAX];
 };
 
-struct catRobotInfo
+struct CatRobotInfo
 {
 	VECTOR moveDir_ = {};	// 移動方向
 
@@ -91,7 +91,7 @@ struct catRobotInfo
 	VECTOR plateCutleryAttackPos_ = {};	// 攻撃2,3,4,5の座標を返すための変数
 };
 
-struct catRobotUiInfo
+struct CatRobotUiInfo
 {
 	// 画像ハンドル
 	int catRobotTextImage_ = -1;	// 猫ロボットテキスト画像

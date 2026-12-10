@@ -60,7 +60,7 @@ enum PLAYER_HIT_STATE
 };
 
 // 状態遷移
-struct playerStateCtrl
+struct PlayerStateCtrl
 {
 	// プレイヤーの状態
 	// ステート
@@ -91,7 +91,7 @@ struct playerStateCtrl
 	playerStateFunction updateHitTable_[PLAYER_HIT_MAX];
 };
 
-struct playerInfo
+struct PlayerInfo
 {
 	float velocityY_ = 0.0f;	// 現在の落下速度
 
@@ -136,7 +136,7 @@ enum class GUIDE_TYPE
 	RB
 };
 
-struct guideButtonInfo
+struct GuideButtonInfo
 {
 	int graphHandleOff;	// 押されていない場合の画像ハンドル
 	int graphHandleOn;	// 押されている場合の画像ハンドル
@@ -145,7 +145,7 @@ struct guideButtonInfo
 	int onCount = 0;	// 表示するカウント数
 };
 
-struct playerUiInfo
+struct PlayerUiInfo
 {
 	// 画像ハンドル
 	int font_ = -1;
@@ -154,8 +154,8 @@ struct playerUiInfo
 	int avoidImage_ = -1;						// 回避
 	int jumpImage_ = -1;						// ジャンプ
 	int coolTimeImage_ = 01;					// クールタイム
-	std::vector<guideButtonInfo> guideMouse_;	// マウスガイドボタン
-	std::vector<guideButtonInfo> guidePad_;		// ゲームパッドガイドボタン
+	std::vector<GuideButtonInfo> guideMouse_;	// マウスガイドボタン
+	std::vector<GuideButtonInfo> guidePad_;		// ゲームパッドガイドボタン
 };
 
 enum class PLAYER_ANIMATION
