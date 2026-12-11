@@ -7,8 +7,8 @@
 
 namespace
 {
-	// 移動速度
-	constexpr float MOVE_SPEED = 30.0f;
+	// Y座標
+	constexpr float POS_Y = 70.0f;			
 
 	// 振動設定
 	constexpr int SHAKE_TIME = 20;			// 振動時間
@@ -35,8 +35,7 @@ void PlateAttack::Init(void)
 {
 	AddComponets();
 
-	// 移動速度初期化
-	info_.moveSpeed_ = MOVE_SPEED;
+
 
 	// 終了状態へ
 	ChangeState(PLATE_ATTACK_STATE_END);
@@ -48,10 +47,12 @@ void PlateAttack::Update(void)
 	UpdateState();
 }
 
-void PlateAttack::StartAttack(VECTOR pos, VECTOR moveDir, float moveDistance, int idleCount)
+void PlateAttack::StartAttack(VECTOR pos, VECTOR moveDir, float moveDistance, int idleCount, float moveSpeed)
 {
 	// 指定の座標を設定
 	transform_->pos_ = pos;
+	// Y座標は固定
+	transform_->pos_.y = POS_Y;
 
 	// 向きを設定
 	info_.moveDir_ = moveDir;
@@ -66,6 +67,9 @@ void PlateAttack::StartAttack(VECTOR pos, VECTOR moveDir, float moveDistance, in
 
 	// 待機時間を設定
 	info_.idleCount_ = idleCount;
+
+	// 移動速度を設定
+	info_.moveSpeed_ = moveSpeed;
 
 	// 待機状態へ
 	ChangeState(PLATE_ATTACK_STATE_IDLE);

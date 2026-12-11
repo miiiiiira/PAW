@@ -27,7 +27,7 @@ public:
 	CUTLERY_ATTACK_STATE GetState(void) { return stateCtrl_.state_; }
 
 	// 攻撃を開始
-	void StartAttack(VECTOR pos, VECTOR moveDir, float moveDistance, int idleCount);
+	void StartAttack(VECTOR pos, VECTOR moveDir, float moveDistance, int idleCount, float moveSpeed);
 
 private:
 	// 状態別更新処理

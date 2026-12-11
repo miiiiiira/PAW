@@ -89,6 +89,8 @@ struct CatRobotInfo
 	int toppleTime_ = 0;	// 倒れるまでの時間
 
 	VECTOR plateCutleryAttackPos_ = {};	// 攻撃2,3,4,5の座標を返すための変数
+
+	VECTOR startAngle_ = {};	// 角度補間の開始角度
 };
 
 struct CatRobotUiInfo

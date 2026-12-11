@@ -127,6 +127,13 @@ private:
 	// 攻撃1のコンポーネント
 	void Attack1Component(ATTACK1_TAG tag, int useNum);
 
+	// 攻撃4の初期化処理
+	void InitUseAttack4(void);
+	// 攻撃5の初期化処理
+	void InitUseAttack5(void);
+	// 攻撃4,5のコンポーネント
+	void Attack4Attack5Component(int useNum);
+
 	// 無敵時間を更新
 	void UpdateInvincible(void);
 
@@ -151,6 +158,10 @@ private:
 	// ダメージを与える
 	void SetDamage(void);
 
+	// 攻撃1回分の終了処理
+	// 残り回数があれば同じ攻撃をもう一度行い、なければ攻撃終了状態へ遷移する
+	void FinishOneAttack(void);
+
 	// 角度を更新
 	bool UpdateAngle(VECTOR targetAngle);
 
@@ -169,6 +180,7 @@ private:
 	std::vector<Attack1*> useAttack1_;	// 使用する攻撃1
 	std::vector<PlateAttack*> plateAttack_;	// 攻撃2,3
 	std::vector<CutleryAttack*> cutleryAttack_;// 攻撃4,5
+	std::vector<CutleryAttack*> useCutleryAttack_;// 攻撃4,5
 
 	// プレイヤーTransform
 	const Transform* playerTransform_ = nullptr;

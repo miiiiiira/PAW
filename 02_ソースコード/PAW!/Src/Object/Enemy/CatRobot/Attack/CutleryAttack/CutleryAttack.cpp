@@ -7,8 +7,8 @@
 
 namespace
 {
-	// 移動速度
-	constexpr float MOVE_SPEED = 30.0f;
+	// Y座標
+	constexpr float POS_Y = 30.0f;				
 
 	// 当たり判定の半径
 	constexpr float COLLIDER_RADIUS = 30.0f;
@@ -31,10 +31,8 @@ CutleryAttack::CutleryAttack(void)
 
 void CutleryAttack::Init(void)
 {
+	// コンポーネント追加
 	AddComponets();
-
-	// 移動速度初期化
-	info_.moveSpeed_ = MOVE_SPEED;
 
 	// 終了状態へ
 	ChangeState(CUTLERY_ATTACK_STATE_END);
@@ -46,10 +44,12 @@ void CutleryAttack::Update(void)
 	UpdateState();
 }
 
-void CutleryAttack::StartAttack(VECTOR pos, VECTOR moveDir, float moveDistance, int idleCount)
+void CutleryAttack::StartAttack(VECTOR pos, VECTOR moveDir, float moveDistance, int idleCount, float moveSpeed)
 {
 	// 指定の座標を設定
 	transform_->pos_ = pos;
+	// Y座標は固定
+	transform_->pos_.y = POS_Y;
 
 	// 向きを設定
 	info_.moveDir_ = moveDir;
@@ -91,6 +91,9 @@ void CutleryAttack::StartAttack(VECTOR pos, VECTOR moveDir, float moveDistance, 
 
 	// 待機時間を設定
 	info_.idleCount_ = idleCount;
+
+	// 移動速度を設定
+	info_.moveSpeed_ = moveSpeed;
 
 	// 待機状態へ
 	ChangeState(CUTLERY_ATTACK_STATE_IDLE);

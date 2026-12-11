@@ -67,6 +67,7 @@ void Attack1::StartAttack(VECTOR pos, int idleCount, float speed)
 {
 	// 指定の座標を設定
 	transform_->pos_ = pos;
+	// Y座標は固定
 	transform_->pos_.y = POS_Y;
 
 	// 待機時間を設定

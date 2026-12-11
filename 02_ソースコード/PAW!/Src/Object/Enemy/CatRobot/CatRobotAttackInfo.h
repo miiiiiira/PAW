@@ -6,12 +6,15 @@
 // 猫ロボットの攻撃情報（どの攻撃出すかなど）
 struct CatRobotAttackData
 {
-	// 攻撃を使用するかどうか
-	bool attack1_;	// 食材攻撃
-	bool attack2_;	// お皿攻撃上下
-	bool attack3_;	// お皿攻撃左右
-	bool attack4_;	// カトラリー攻撃上下
-	bool attack5_;	// カトラリー攻撃左右
+	// 倒れるまで何回攻撃を行うか
+	int attackNum_;
+
+	// 攻撃出現比率 （5つ全部で1になるように設定）
+	float probabilityAttack1_;	// 食材攻撃
+	float probabilityAttack2_;	// お皿攻撃上下
+	float probabilityAttack3_;	// お皿攻撃左右
+	float probabilityAttack4_;	// カトラリー攻撃上下
+	float probabilityAttack5_;	// カトラリー攻撃左右
 };
 
 // 猫ロボットの攻撃情報
@@ -50,9 +53,6 @@ namespace Attack1Table
 // 攻撃2,3の（お皿攻撃）データ
 struct Attack2Attack3Data
 {
-	// 個数
-	int plateNum_;
-
 	// 待機時間
 	int idleTimeFirst_;	// 1枚目の待機時間
 	int idleTime_;		// 1本目以降の待機時間の基準値
@@ -65,7 +65,13 @@ struct Attack2Attack3Data
 };
 
 // お皿攻撃
-namespace Attack2Attack3Table
+// 左右
+namespace Attack2Table
+{
+	extern const std::unordered_map<WAVE_TAG, Attack2Attack3Data> Table;
+}
+// 上下
+namespace Attack3Table
 {
 	extern const std::unordered_map<WAVE_TAG, Attack2Attack3Data> Table;
 }
@@ -88,7 +94,13 @@ struct Attack4Attack5Data
 };
 
 // カトラリー攻撃
-namespace Attack4Attack5Table
+// 左右
+namespace Attack4Table
+{
+	extern const std::unordered_map<WAVE_TAG, Attack4Attack5Data> Table;
+}
+// 上下
+namespace Attack5Table
 {
 	extern const std::unordered_map<WAVE_TAG, Attack4Attack5Data> Table;
 }
