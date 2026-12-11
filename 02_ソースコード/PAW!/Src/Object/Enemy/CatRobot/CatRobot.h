@@ -6,6 +6,7 @@
 #include "../../../Collision/3DCollider/CapsuleCollider.h"
 #include "CatRobotInfo.h"
 #include "CatRobotAttackInfo.h"
+#include "Attack/Attack1/Attack1Info.h"
 
 // 前方宣言
 class Transform;
@@ -119,7 +120,12 @@ private:
 
 private:
 	// コンポーネント追加
-	void AddComponets(void);
+	void AddComponents(void);
+
+	// 攻撃1の初期化処理
+	void InitUseAttack1(void);
+	// 攻撃1のコンポーネント
+	void Attack1Component(ATTACK1_TAG tag, int useNum);
 
 	// 無敵時間を更新
 	void UpdateInvincible(void);
@@ -159,7 +165,8 @@ private:
 	Animation* animation_ = nullptr;
 
 	// 攻撃コンポーネント
-	std::vector<Attack1*> attack1_;	// 攻撃1
+	std::vector<Attack1*> attack1_;		// 攻撃1
+	std::vector<Attack1*> useAttack1_;	// 使用する攻撃1
 	std::vector<PlateAttack*> plateAttack_;	// 攻撃2,3
 	std::vector<CutleryAttack*> cutleryAttack_;// 攻撃4,5
 

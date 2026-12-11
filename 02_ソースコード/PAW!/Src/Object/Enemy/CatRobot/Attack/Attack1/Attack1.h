@@ -29,8 +29,11 @@ public:
 	// Transformを返す
 	Transform* GetTransform(void) { return transform_; }
 
-	// 状態を取得
+	// 状態を返す
 	ATTACK1_STATE GetState(void) { return stateCtrl_.state_; }
+
+	// 野菜の種類タグを返す
+	ATTACK1_TAG GetTag(void) { return info_.tag_; }
 
 	// 攻撃を開始
 	void StartAttack(VECTOR pos, int idleCount, float speed);

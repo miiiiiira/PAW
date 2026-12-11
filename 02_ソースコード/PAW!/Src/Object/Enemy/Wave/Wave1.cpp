@@ -1,5 +1,4 @@
 #include "../Rat/Rat.h"
-#include "../CatRobot/CatRobot.h"
 #include "../../Player/Player.h"
 #include "../../../Audio/AudioManager.h"
 #include "../../Component/Transform/Transform.h"

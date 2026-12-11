@@ -2,6 +2,7 @@
 
 #include <DxLib.h>
 #include <vector>
+#include "../CatRobot/CatRobot.h"
 
 #include"WaveTag.h"
 

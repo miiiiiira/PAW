@@ -15,12 +15,12 @@ void WaveManager::AddWave(std::unique_ptr<WaveBase> wave, Player* player, std::v
 {
 	// ウェーブの追加
 	wave->SetRatCatRobotPoint(player, rats, catRobot, camera);
-	if (waves_.empty())
+	waves_.push_back(std::move(wave));
+	if (waves_.size() <= 1)
 	{
 		// 最初のウェーブだったらウェーブ開始処理を行う
-		wave->StartInWave();
+		waves_.front()->StartInWave();
 	}
-	waves_.push_back(std::move(wave));
 }
 
 void WaveManager::Update()

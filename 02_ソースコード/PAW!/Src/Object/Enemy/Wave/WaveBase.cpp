@@ -3,7 +3,6 @@
 #include "../../../Application.h"
 #include "../../../Input/InputManager.h"
 #include "../../../Audio/AudioManager.h"
-#include "../CatRobot/CatRobot.h"
 
 #include "WaveBase.h"
 
@@ -77,7 +76,6 @@ void WaveBase::Update(void)
         {
             // 猫ロボット行動へ
             ChangeState(WAVE_STATE::CAT_ROBOT);
-            catRobot_->SetCatRobotData();
         }
         break;
 
@@ -118,6 +116,8 @@ void WaveBase::StartInWave(void)
 {
     // ウェーブ開始させる
     ChangeState(WAVE_STATE::EVENT);
+
+    catRobot_->SetCatRobotData();
 
     // 初期化処理
     OnStart();

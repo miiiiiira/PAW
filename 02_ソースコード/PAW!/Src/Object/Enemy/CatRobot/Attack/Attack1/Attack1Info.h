@@ -27,6 +27,18 @@ struct Attack1StateCtrl
 	attack1StateFunction updateStateTable_[ATTACK1_STATE_MAX];
 };
 
+// 野菜の種類タグ
+enum class ATTACK1_TAG
+{
+	APPLE,
+	PEAR,
+	ONION,
+	TOMATO,
+	PEPPER,
+
+	MAX
+};
+
 struct Attack1Info
 {
 	VECTOR moveDir_ = {};	// 移動方向
@@ -36,4 +48,6 @@ struct Attack1Info
 	int idleCount_ = 0;		// 待機時カウント（待機時に攻撃範囲見せる用）
 
 	std::string modelPath_ = "Default"; // モデルパス
+
+	ATTACK1_TAG tag_ = ATTACK1_TAG::MAX;	// 野菜の種類タグ
 };
