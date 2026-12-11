@@ -123,6 +123,9 @@ private:
 	// 回避クールタイムを更新
 	void UpdateAvoidCoolTime(void);
 
+	// 瞬き処理
+	void UpdateBlink(void);
+
 	// 移動系
 	bool InputMove(void);			// 移動しているか	true / 移動している, false / 移動していない
 	void Move(void);				// 移動処理

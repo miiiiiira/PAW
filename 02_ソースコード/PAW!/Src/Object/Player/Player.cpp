@@ -116,6 +116,10 @@ namespace
 
 	// イベントシーン待機時間
 	constexpr int EVENT_IDLE_TIME = 3;
+
+	// 瞬きカウント
+	constexpr int BRINK_COUNT_OPEN = 180;	// 目を開けている時間
+	constexpr int BRINK_COUNT_CLOSE = 10;	// 目を閉じている時間
 }
 
 Player::Player(void)
@@ -329,6 +333,9 @@ void Player::Update(void)
 	// 回避クールタイムを更新
 	UpdateAvoidCoolTime();
 
+	// 瞬き処理
+	UpdateBlink();
+
 	// 死亡座標へ到達しているか
 	IsReachedDeadPos();
 
@@ -389,6 +396,9 @@ void Player::ResetPlayerEvent(bool beforeAttack)
 
 	// 球の当たり判定を行わないようタグをNONEへ
 	sphereCollder_->SetCollisionTag(CollisionTag::NONE);
+
+	// 瞬きカウンター初期化
+	info_.changeCatCount = 0;
 
 	if (beforeAttack)
 	{
@@ -1157,6 +1167,35 @@ void Player::UpdateAvoidCoolTime(void)
 		{
 			info_.isAvoid_ = false;
 		}
+	}
+}
+
+void Player::UpdateBlink(void)
+{
+	// カウンターを進める
+	info_.changeCatCount++;
+
+	if (info_.isOpenEye)
+	{
+		// 変更タイミングに到達していなければ処理を行わない
+		if (info_.changeCatCount < BRINK_COUNT_OPEN)return;
+
+		// カウンター初期化
+		info_.changeCatCount = 0;
+		// 目を閉じる
+		MV1SetShapeRate(render3D_->GetHandle(), 13, 1.0f);
+		info_.isOpenEye = false;
+	}
+	else
+	{
+		// 変更タイミングに到達していなければ処理を行わない
+		if (info_.changeCatCount < BRINK_COUNT_CLOSE)return;
+
+		// カウンター初期化
+		info_.changeCatCount = 0;
+		// 目を開ける
+		MV1SetShapeRate(render3D_->GetHandle(), 13, 0.0f);
+		info_.isOpenEye = true;
 	}
 }
 

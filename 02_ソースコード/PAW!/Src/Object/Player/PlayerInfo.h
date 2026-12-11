@@ -121,6 +121,9 @@ struct PlayerInfo
 	std::vector<const Transform*> attackAssistCandidates_;	// 補正対象の候補
 	const Transform* finalCandidateTransform_;				// 補正対象の最終候補
 
+	int changeCatCount = 0;		// 変更までのカウント
+	bool isOpenEye = true;		// 目を開けているか
+
 	// イベントシーン用
 	int idleTime_ = 0;						// 待機時間
 };

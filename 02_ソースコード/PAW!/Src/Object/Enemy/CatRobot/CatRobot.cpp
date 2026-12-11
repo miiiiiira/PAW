@@ -944,7 +944,7 @@ void CatRobot::Attack4Attack5Component(int useNum)
 	}
 	else
 	{
-		int num = useNum - cutleryAttack_.size();
+		int num = useNum - static_cast<int>(cutleryAttack_.size());
 
 		// ‘«‚è‚È‚¢ŒÂ”•ª‘‚â‚·
 		for (int i = 0; i < num; i++)
