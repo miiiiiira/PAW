@@ -1,6 +1,7 @@
 #pragma once
 
 #include <DxLib.h>
+#include "Camera.h"
 
 class Camera;
 
@@ -20,6 +21,9 @@ namespace CameraUtility
 
 	// カメラのアングルを渡す
 	VECTOR GetCameraAngle(void);
+
+	// カメラのモードを変更
+	void ChangeCameraMode(Camera::MODE mode, VECTOR pos = {}, VECTOR angle = {});
 
 	// カメラの回転行列を渡す
 	MATRIX  GetCameraMatrix(void);

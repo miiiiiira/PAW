@@ -1,4 +1,3 @@
-#include "Camera.h"
 #include "../../Object/Component/Transform/Transform.h"
 #include "../../Math/MatrixUtility.h"
 
@@ -20,6 +19,12 @@ VECTOR CameraUtility::GetCameraAngle(void)
 {
 	// カメラのアングルを渡す
 	return camera_->GetTransform()->angle_;
+}
+
+void CameraUtility::ChangeCameraMode(Camera::MODE mode, VECTOR pos, VECTOR angle)
+{
+	// カメラのモードを変更する
+	camera_->ChangeMode(mode, pos, angle);
 }
 
 MATRIX CameraUtility::GetCameraMatrix(void)
@@ -55,8 +60,8 @@ VECTOR CameraUtility::AddCameraPosLocalPos(VECTOR localPos)
 {
 	// ローカル座標とカメラ座標を足す
 	VECTOR pos = VAdd(
-			camera_->GetTransform()->pos_,
-			CameraRotToPos(localPos));
+		camera_->GetTransform()->pos_,
+		CameraRotToPos(localPos));
 
 	return pos;
 }

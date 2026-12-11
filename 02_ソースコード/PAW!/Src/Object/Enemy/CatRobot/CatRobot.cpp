@@ -1,4 +1,5 @@
 #include "../../Object.h"
+#include "../../Camera/CameraUtility.h"
 #include "../../Component/Graphics/Render3D.h"
 #include "../../Component/Animation/Animation.h"
 #include "../../Camera/CameraUtility.h"
@@ -677,11 +678,17 @@ void CatRobot::InitChanceStart(CatRobot& catRobot)
 
 	// 待機アニメーション再生
 	catRobot.animation_->Play(static_cast<int>(CAT_ROBOT_ANIMATION::CONFUSION));
+
+	// カメラのモード変更
+	CameraUtility::ChangeCameraMode(Camera::MODE::CATROBOT, {},{});
 }
 
 void CatRobot::InitChanceStun(CatRobot& catRobot)
 {
 	catRobot.info_.stunTime_ = STUN_TIME;
+
+	// カメラのモード変更
+	CameraUtility::ChangeCameraMode(Camera::MODE::FOLLOW);
 }
 
 void CatRobot::InitChanceEnd(CatRobot& catRobot)

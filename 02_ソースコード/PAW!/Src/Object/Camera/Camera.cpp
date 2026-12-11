@@ -5,6 +5,7 @@
 #include "../../Math/Easing.h"
 #include "../../Input/InputManager.h"
 #include "../../Application.h"
+#include "../../Object/Enemy/CatRobot/CatRobot.h"
 
 #include "Camera.h"
 
@@ -43,13 +44,15 @@ void Camera::Update(void)
 	case Camera::MODE::FREE:
 		break;
 
-	case Camera::MODE::FOLLOW:
-		transform_->pos_ = Math::Lerp(transform_->pos_, goalPos_, 0.01f);
+	case Camera::MODE::CATROBOT:
+		UpdateFollowCatRobot();
+		break;
 
+	case Camera::MODE::FOLLOW:
 		// カメラの回転処理
 		ProcessRot(true);
 
-		UpdateFollow();
+		UpdateFollowTarget();
 		break;
 
 	case Camera::MODE::NONE:
@@ -80,6 +83,10 @@ void Camera::SetBeforeDraw(void)
 		SetBeforeDrawFree();
 		break;
 
+	case Camera::MODE::CATROBOT:
+		SetBeforeDrawFollow();
+		break;
+
 	case Camera::MODE::FOLLOW:
 		SetBeforeDrawFollow();
 		break;
@@ -108,6 +115,11 @@ void Camera::ChangeMode(MODE mode, VECTOR pos, VECTOR angle)
 	case Camera::MODE::FREE:
 		break;
 
+	case Camera::MODE::CATROBOT:
+		transform_->pos_ = pos;
+		transform_->angle_ = angle;
+		break;
+
 	case Camera::MODE::FOLLOW:
 		transform_->pos_ = pos;
 		transform_->angle_ = angle;
@@ -122,7 +134,7 @@ void Camera::ChangeMode(MODE mode, VECTOR pos, VECTOR angle)
 	}
 }
 
-void Camera::UpdateFollow(void)
+void Camera::UpdateFollowTarget(void)
 {
 	// カメラの回転行列を作成
 	MATRIX mat = MGetIdent();
@@ -130,10 +142,30 @@ void Camera::UpdateFollow(void)
 	mat = MMult(mat, MGetRotY(transform_->angle_.y));
 
 	// 注視点の移動
-	TargetPosUpdate(mat);
+	TargetPosUpdateTarget(mat);
 
 	// カメラの移動
-	CameraPosUpdate(mat);
+	CameraPosUpdateTarget(mat);
+
+	// 下に行き過ぎないようにする
+	if (transform_->pos_.y < CAMERA_RADIUS)
+	{
+		transform_->pos_.y = CAMERA_RADIUS;
+	}
+}
+
+void Camera::UpdateFollowCatRobot(void)
+{
+	// カメラの回転行列を作成
+	MATRIX mat = MGetIdent();
+	mat = MMult(mat, MGetRotX(transform_->angle_.x));
+	mat = MMult(mat, MGetRotY(transform_->angle_.y));
+
+	// 注視点の移動
+	TargetPosUpdateCatRobot(mat);
+
+	// カメラの移動
+	CameraPosUpdateCatRobot(mat);
 
 	// 下に行き過ぎないようにする
 	if (transform_->pos_.y < CAMERA_RADIUS)
@@ -166,8 +198,6 @@ void Camera::SetBeforeDrawFree(void)
 
 void Camera::SetBeforeDrawFollow(void)
 {
-	if (!targetTransform_) return;
-
 	// カメラの回転行列を作成
 	MATRIX mat = MGetIdent();
 	mat = MMult(mat, MGetRotX(transform_->angle_.x));
@@ -342,7 +372,7 @@ void Camera::RotMouse(bool isLimit)
 	SetMousePoint(Application::SCREEN_SIZE_X / 2, Application::SCREEN_SIZE_Y / 2);
 }
 
-void Camera::TargetPosUpdate(MATRIX mat)
+void Camera::TargetPosUpdateTarget(MATRIX mat)
 {
 	// 回転させた相対座標
 	VECTOR targetLocalRotPos = VTransform(FOLLOW_TARGET_LOCAL_POS, mat);
@@ -354,11 +384,32 @@ void Camera::TargetPosUpdate(MATRIX mat)
 	Set3DSoundListenerPosAndFrontPos_UpVecY(transform_->pos_, targetPos_);
 }
 
-void Camera::CameraPosUpdate(MATRIX mat)
+void Camera::TargetPosUpdateCatRobot(MATRIX mat)
+{
+	// 回転させた相対座標
+	VECTOR targetLocalRotPos = VTransform(CATROBOT_TARGET_LOCAL_POS, mat);
+
+	// カメラ座標との高さを一致させるためカメラ座標から回転させた相対座標を足す
+	targetPos_ = VAdd(catRobot_->GetHeadPos(), targetLocalRotPos);
+
+	// 3Dサウンドのリスナーの位置とリスナーの前方位置を設定する
+	Set3DSoundListenerPosAndFrontPos_UpVecY(transform_->pos_, targetPos_);
+}
+
+void Camera::CameraPosUpdateTarget(MATRIX mat)
 {
 	// 回転させた相対座標
 	VECTOR targetLocalRotPos = VTransform(FOLLOW_CAMERA_LOCAL_POS, mat);
 
 	// カメラ座標との高さを一致させるためカメラ座標から回転させた相対座標を足す
 	transform_->pos_ = VAdd(targetTransform_->pos_, targetLocalRotPos);
+}
+
+void Camera::CameraPosUpdateCatRobot(MATRIX mat)
+{
+	// 回転させた相対座標
+	VECTOR targetLocalRotPos = VTransform(CATROBOT_CAMERA_LOCAL_POS, mat);
+
+	// カメラ座標との高さを一致させるためカメラ座標から回転させた相対座標を足す
+	transform_->pos_ = VAdd(catRobot_->GetHeadPos(), targetLocalRotPos);
 }

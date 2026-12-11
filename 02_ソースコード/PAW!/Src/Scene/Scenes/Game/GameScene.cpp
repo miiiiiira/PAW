@@ -327,6 +327,7 @@ void GameScene::SetUp(void)
 
 	// プレイヤーのTransformをカメラに設定
 	camera->SetTarget(player->GetTransform());
+	camera->SetCatRobot(catRobot);
 
 	// カメラユーティリティにカメラのポインタを渡す
 	CameraUtility::SetCameraPoint(camera);
