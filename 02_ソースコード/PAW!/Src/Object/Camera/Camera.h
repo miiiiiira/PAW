@@ -59,9 +59,9 @@ private:
 	static constexpr VECTOR FOLLOW_TARGET_LOCAL_POS = { 0.0f, 150.0f, 200.0f };
 
 	// 猫ロボットからカメラへの相対座標
-	static constexpr VECTOR CATROBOT_CAMERA_LOCAL_POS = { 0.0f, 200.0f, -1500.0f };
+	static constexpr VECTOR CATROBOT_CAMERA_LOCAL_POS = { 0.0f, 100.0f, -3000.0f };
 	// 猫ロボットから注視点への相対座標
-	static constexpr VECTOR CATROBOT_TARGET_LOCAL_POS = { 0.0f, 200.0f, 800.0f };
+	static constexpr VECTOR CATROBOT_TARGET_LOCAL_POS = { 0.0f, 100.0f, 2000.0f };
 
 	// カメラのクリップ範囲
 	static constexpr float VIEW_NEAR = 20.0f;

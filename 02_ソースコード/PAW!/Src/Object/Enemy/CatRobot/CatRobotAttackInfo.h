@@ -11,10 +11,10 @@ struct CatRobotAttackData
 
 	// 攻撃出現比率 （5つ全部で1になるように設定）
 	float probabilityAttack1_;	// 食材攻撃
-	float probabilityAttack2_;	// お皿攻撃上下
-	float probabilityAttack3_;	// お皿攻撃左右
-	float probabilityAttack4_;	// カトラリー攻撃上下
-	float probabilityAttack5_;	// カトラリー攻撃左右
+	float probabilityAttack2_;	// お皿攻撃左右
+	float probabilityAttack3_;	// お皿攻撃上下
+	float probabilityAttack4_;	// カトラリー攻撃左右
+	float probabilityAttack5_;	// カトラリー攻撃上下
 };
 
 // 猫ロボットの攻撃情報

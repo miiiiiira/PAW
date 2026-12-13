@@ -88,9 +88,20 @@ EffectResManager::~EffectResManager(void)
 
 void EffectResManager::Load(void)
 {
-	// アイテム破壊時のエフェクト
-	resourceIds_.emplace(TYPE::ATTACK_HIT, LoadEffekseerEffect("Data/Effect/AttackHit.efkproj", 100.0f));
-	resourceIds_.emplace(TYPE::ATTACK_ROBO, LoadEffekseerEffect("Data/Effect/AttackRobo.efkefc", 100.0f));
+	// プレイヤー攻撃ヒット時
+	resourceIds_.emplace(TYPE::ATTACK_HIT, LoadEffekseerEffect("Data/Effect/AttackHit.efkefc", 100.0f));
+	resourceIds_.emplace(TYPE::ATTACK_HIT3, LoadEffekseerEffect("Data/Effect/AttackHit3.efkefc", 100.0f));
+
+	// 食材
+	resourceIds_.emplace(TYPE::BREAK_APPLE, LoadEffekseerEffect("Data/Effect/BreakApple.efkproj", 100.0f));
+	resourceIds_.emplace(TYPE::BREAK_PEAR, LoadEffekseerEffect("Data/Effect/BreakPear.efkproj", 100.0f));
+	resourceIds_.emplace(TYPE::BREAK_ONION, LoadEffekseerEffect("Data/Effect/BreakOnion.efkproj", 100.0f));
+	resourceIds_.emplace(TYPE::BREAK_TOMATO, LoadEffekseerEffect("Data/Effect/BreakTomato.efkproj", 100.0f));
+	resourceIds_.emplace(TYPE::BREAK_PEPPER, LoadEffekseerEffect("Data/Effect/BreakPepper.efkproj", 100.0f));
+
+	// 猫ロボット
 	resourceIds_.emplace(TYPE::BREAK_SMOKE, LoadEffekseerEffect("Data/Effect/BreakSmoke.efkefc", 100.0f));
+
+	// プレイヤージャンプ
 	resourceIds_.emplace(TYPE::JUMP, LoadEffekseerEffect("Data/Effect/Jump.efkproj", 100.0f));
 }

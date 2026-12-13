@@ -8,9 +8,10 @@
 #include "../../../Math/Math.h"
 #include "../../../Audio/AudioManager.h"
 #include "../Wave/WaveManager.h"
+#include "../../../Graphics/EffectResManager.h"
+#include "../../../Input/InputManager.h"
 
 #include "Rat.h"
-#include "../../../Graphics/EffectResManager.h"
 
 namespace
 {
@@ -172,6 +173,15 @@ void Rat::Update(void)
 {
 	// 終了していたら処理を行わない
 	if (stateCtrl_.state_ == RAT_STATE_END)	return;
+
+#ifdef _DEBUG
+	if (InputManager::GetInstance()->IsTrgDown(KEY_INPUT_K))
+	{
+		// 死亡させる
+		ChangeState(RAT_STATE_DEAD);
+	}
+#endif // _DEBUG
+
 
 	// 状態別更新処理
 	UpdateState();
@@ -1332,14 +1342,14 @@ void Rat::OnCollision(Collider* other)
 			HIT_REACT_VELOCITY_Y);
 
 		info_.effectId_ = EffectResManager::GetInstance()->PlayEffect(
-			0.5f,
+			0.75f,
 			{},
 			{
 				transform_->pos_.x,
 				transform_->pos_.y + EFFECT_POS_OFFSET_Y,
 				transform_->pos_.z
 			},
-			EffectResManager::TYPE::ATTACK_ROBO);
+			EffectResManager::TYPE::ATTACK_HIT);
 
 		break;
 	case CollisionTag::PLAYER_STRONG_ATTACK:
@@ -1370,7 +1380,7 @@ void Rat::OnCollision(Collider* other)
 				transform_->pos_.y + EFFECT_POS_OFFSET_Y,
 				transform_->pos_.z
 			},
-			EffectResManager::TYPE::ATTACK_ROBO);
+			EffectResManager::TYPE::ATTACK_HIT3);
 		break;
 
 	default:

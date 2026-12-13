@@ -5,8 +5,8 @@ namespace CatRobotAttackTable
 {
 	const std::unordered_map<WAVE_TAG, CatRobotAttackData> Table =
 	{
-		//{ WAVE_TAG::WAVE_1,{1, 0.4f, 0.2f, 0.2f, 0.1f, 0.1f}},
-		{ WAVE_TAG::WAVE_1,{1, 0.0f, 0.5f, 0.5f, 0.0f, 0.0f}},
+		// ウェーブ番号、攻撃の種類数、食材、お皿左右、お皿上下、カトラリー左右、カトラリー上下
+		{ WAVE_TAG::WAVE_1,{1, 1.0f, 0.5f, 0.5f, 0.0f, 0.0f}},
 		{ WAVE_TAG::WAVE_2,{1, 0.4f, 0.2f, 0.2f, 0.1f, 0.1f}},
 		{ WAVE_TAG::WAVE_3,{1, 0.4f, 0.2f, 0.2f, 0.1f, 0.1f}},
 		{ WAVE_TAG::WAVE_4,{1, 0.4f, 0.2f, 0.2f, 0.1f, 0.1f}},

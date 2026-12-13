@@ -17,6 +17,7 @@
 #include "../../../Audio/AudioManager.h"
 #include "../Wave/WaveManager.h"
 #include "../../../Graphics/EffectResManager.h"
+#include "../../../Input/InputManager.h"
 
 #include "CatRobot.h"
 
@@ -62,6 +63,8 @@ namespace
 	constexpr float ANGLE_COEFFICIENT = 0.05f;	// 補間の係数
 	constexpr float ANGLE_EPSILON = 0.01f;		// 許容角度誤差
 	constexpr float EASING_MAX_TIME = 100;		// 開始値から最終値になるまでの時間
+	constexpr VECTOR STUN_CAMERA_ANGLE = { 20.0f * DX_PI_F / 180.0f,0.0f,0.0f };	// カメラ角度
+	constexpr int STUN_CAMERA_COUNT = 20;	// カメラ終了までの時間
 
 	// ランダム用数
 	constexpr int ATTACK_RAND_NUM = 10000;
@@ -352,6 +355,14 @@ void CatRobot::UpdateMove(CatRobot& catRobot)
 
 void CatRobot::UpdateAttack(CatRobot& catRobot)
 {
+#ifdef _DEBUG
+	if (InputManager::GetInstance()->IsTrgDown(KEY_INPUT_K))
+	{
+		// 終了処理
+		catRobot.FinishOneAttack();
+	}
+#endif // _DEBUG
+
 	// nullチェック
 	if (catRobot.stateCtrl_.updateAttackTable_[catRobot.stateCtrl_.attackState_])
 	{
@@ -680,15 +691,16 @@ void CatRobot::InitChanceStart(CatRobot& catRobot)
 	catRobot.animation_->Play(static_cast<int>(CAT_ROBOT_ANIMATION::CONFUSION));
 
 	// カメラのモード変更
-	CameraUtility::ChangeCameraMode(Camera::MODE::CATROBOT, {},{});
+	CameraUtility::ChangeCameraMode(Camera::MODE::CATROBOT, {}, STUN_CAMERA_ANGLE);
 }
 
 void CatRobot::InitChanceStun(CatRobot& catRobot)
 {
+	// スタン時間設定
 	catRobot.info_.stunTime_ = STUN_TIME;
 
-	// カメラのモード変更
-	CameraUtility::ChangeCameraMode(Camera::MODE::FOLLOW);
+	// カメラ終了時間設定
+	catRobot.info_.stunCameraEndCount_ = STUN_CAMERA_COUNT;
 }
 
 void CatRobot::InitChanceEnd(CatRobot& catRobot)
@@ -731,6 +743,19 @@ void CatRobot::UpdateChanceStart(CatRobot& catRobot)
 
 void CatRobot::UpdateChanceStun(CatRobot& catRobot)
 {
+	// カメラ終了カウントがあれば
+	if (catRobot.info_.stunCameraEndCount_ > 0)
+	{
+		// カウントを減らす
+		catRobot.info_.stunCameraEndCount_--;
+		if (catRobot.info_.stunCameraEndCount_ <= 0)
+		{
+			catRobot.info_.stunCameraEndCount_ = 0;
+			// カメラのモード変更
+			CameraUtility::ChangeCameraMode(Camera::MODE::FOLLOW);
+		}
+	}
+
 	catRobot.info_.stunTime_--;
 
 	if (catRobot.info_.stunTime_ <= 0 ||
@@ -1359,7 +1384,7 @@ void CatRobot::OnCollision(Collider* other)
 				1.0f,
 				{},
 				other->GetCollisionInfo().point,
-				EffectResManager::TYPE::ATTACK_ROBO);
+				EffectResManager::TYPE::ATTACK_HIT);
 		}
 		break;
 

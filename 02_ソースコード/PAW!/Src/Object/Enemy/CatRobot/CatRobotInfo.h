@@ -91,6 +91,8 @@ struct CatRobotInfo
 	VECTOR plateCutleryAttackPos_ = {};	// 攻撃2,3,4,5の座標を返すための変数
 
 	VECTOR startAngle_ = {};	// 角度補間の開始角度
+
+	int stunCameraEndCount_ = 0;	// カメラ終了のカウント
 };
 
 struct CatRobotUiInfo

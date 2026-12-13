@@ -31,8 +31,13 @@ public:
 	// エフェクトの種類
 	enum class TYPE
 	{
-		ATTACK_HIT,		// ネズミ攻撃
-		ATTACK_ROBO,	// ロボ攻撃
+		ATTACK_HIT,		// 攻撃命中
+		ATTACK_HIT3,	// 3段目攻撃命中
+		BREAK_APPLE,	// リンゴ壊れる
+		BREAK_PEAR,		// 洋ナシ壊れる
+		BREAK_ONION,	// 玉ねぎ壊れる
+		BREAK_TOMATO,	// トマト壊れる
+		BREAK_PEPPER,	// ピーマン壊れる
 		BREAK_SMOKE,	// 故障煙
 		JUMP,			// ジャンプ
 	};

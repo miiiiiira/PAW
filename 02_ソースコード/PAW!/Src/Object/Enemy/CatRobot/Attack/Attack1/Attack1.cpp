@@ -2,6 +2,7 @@
 #include "../../../../../Collision/3DCollider/SphereCollider.h"
 #include "../../../../Component/Graphics/Render3D.h"
 #include "../../../../../Audio/AudioManager.h"
+#include "../../../../../Graphics/EffectResManager.h"
 
 #include "Attack1.h"
 
@@ -12,6 +13,9 @@ namespace
 
 	// 初期Y座標
 	constexpr float POS_Y = 1000.0f;
+
+	// エフェクトの大きさ
+	constexpr float EFFECT_SCALE = 100.0f;
 }
 
 Attack1::Attack1(void)
@@ -107,6 +111,53 @@ void Attack1::InitMove(Attack1& attack1)
 
 void Attack1::InitEnd(Attack1& attack1)
 {
+	// エフェクト再生
+	switch (attack1.info_.tag_)
+	{
+	case ATTACK1_TAG::APPLE:
+		EffectResManager::GetInstance()->PlayEffect(
+			EFFECT_SCALE,
+			{},
+			attack1.transform_->pos_,
+			EffectResManager::TYPE::BREAK_APPLE);
+		break;
+
+	case ATTACK1_TAG::PEAR:
+		EffectResManager::GetInstance()->PlayEffect(
+			EFFECT_SCALE,
+			{},
+			attack1.transform_->pos_,
+			EffectResManager::TYPE::BREAK_PEAR);
+		break;
+
+	case ATTACK1_TAG::ONION:
+		EffectResManager::GetInstance()->PlayEffect(
+			EFFECT_SCALE,
+			{},
+			attack1.transform_->pos_,
+			EffectResManager::TYPE::BREAK_ONION);
+		break;
+
+	case ATTACK1_TAG::TOMATO:
+		EffectResManager::GetInstance()->PlayEffect(
+			EFFECT_SCALE,
+			{},
+			attack1.transform_->pos_,
+			EffectResManager::TYPE::BREAK_TOMATO);
+		break;
+
+	case ATTACK1_TAG::PEPPER:
+		EffectResManager::GetInstance()->PlayEffect(
+			EFFECT_SCALE,
+			{},
+			attack1.transform_->pos_,
+			EffectResManager::TYPE::BREAK_PEPPER);
+		break;
+
+	default:
+		break;
+	}
+
 	// タグをNONEへ
 	attack1.sphereCollder_->SetCollisionTag(CollisionTag::NONE);
 
