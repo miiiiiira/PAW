@@ -5,11 +5,11 @@ namespace CatRobotAttackTable
 {
 	const std::unordered_map<WAVE_TAG, CatRobotAttackData> Table =
 	{
-		// ウェーブ番号、攻撃の種類数、食材、お皿左右、お皿上下、カトラリー左右、カトラリー上下
-		{ WAVE_TAG::WAVE_1,{1, 1.0f, 0.5f, 0.5f, 0.0f, 0.0f}},
-		{ WAVE_TAG::WAVE_2,{1, 0.4f, 0.2f, 0.2f, 0.1f, 0.1f}},
-		{ WAVE_TAG::WAVE_3,{1, 0.4f, 0.2f, 0.2f, 0.1f, 0.1f}},
-		{ WAVE_TAG::WAVE_4,{1, 0.4f, 0.2f, 0.2f, 0.1f, 0.1f}},
+		// ウェーブ番号、攻撃の種類数、食材、お皿左右、お皿上下、カトラリー左右、カトラリー上下、お皿左右（ランダム）、お皿上下（ランダム）
+		{ WAVE_TAG::WAVE_1,{1, 0.0f, 0.2f, 0.2f, 0.0f, 0.0f, 0.2f, 0.3f}},
+		{ WAVE_TAG::WAVE_2,{1, 0.4f, 0.2f, 0.2f, 0.1f, 0.1f, 0.1f, 0.1f}},
+		{ WAVE_TAG::WAVE_3,{1, 0.4f, 0.2f, 0.2f, 0.1f, 0.1f, 0.1f, 0.1f}},
+		{ WAVE_TAG::WAVE_4,{1, 0.4f, 0.2f, 0.2f, 0.1f, 0.1f, 0.1f, 0.1f}},
 	};
 }
 
@@ -29,7 +29,7 @@ namespace Attack1Table
 // 左右
 namespace Attack2Table
 {
-	const std::unordered_map<WAVE_TAG, Attack2Attack3Data> Table =
+	const std::unordered_map<WAVE_TAG, PlateAttckData> Table =
 	{
 		{ WAVE_TAG::WAVE_1,{75, 50, 2, 30.0f}},
 		{ WAVE_TAG::WAVE_2,{75, 50, 2, 30.0f}},
@@ -40,7 +40,7 @@ namespace Attack2Table
 // 上下
 namespace Attack3Table
 {
-	const std::unordered_map<WAVE_TAG, Attack2Attack3Data> Table =
+	const std::unordered_map<WAVE_TAG, PlateAttckData> Table =
 	{
 		{ WAVE_TAG::WAVE_1,{75, 50, 2, 30.0f}},
 		{ WAVE_TAG::WAVE_2,{75, 50, 2, 30.0f}},
@@ -53,7 +53,7 @@ namespace Attack3Table
 // 左右
 namespace Attack4Table
 {
-	const std::unordered_map<WAVE_TAG, Attack4Attack5Data> Table =
+	const std::unordered_map<WAVE_TAG, CutleryAttackData> Table =
 	{
 		{ WAVE_TAG::WAVE_1,{4, 75, 50, 1, 30.0f}},
 		{ WAVE_TAG::WAVE_2,{4, 75, 50, 1, 30.0f}},
@@ -64,11 +64,35 @@ namespace Attack4Table
 // 上下
 namespace Attack5Table
 {
-	const std::unordered_map<WAVE_TAG, Attack4Attack5Data> Table =
+	const std::unordered_map<WAVE_TAG, CutleryAttackData> Table =
 	{
 		{ WAVE_TAG::WAVE_1,{4, 75, 50, 1, 30.0f}},
 		{ WAVE_TAG::WAVE_2,{4, 75, 50, 1, 30.0f}},
 		{ WAVE_TAG::WAVE_3,{4, 75, 50, 1, 30.0f}},
 		{ WAVE_TAG::WAVE_4,{4, 75, 50, 1, 30.0f}},
+	};
+}
+
+// ランダムお皿攻撃
+// 左右
+namespace Attack6Table
+{
+	const std::unordered_map<WAVE_TAG, PlateRandomAttckData> Table =
+	{
+		{ WAVE_TAG::WAVE_1,{200, 75, 2, 30.0f}},
+		{ WAVE_TAG::WAVE_2,{200, 75, 2, 30.0f}},
+		{ WAVE_TAG::WAVE_3,{200, 75, 2, 30.0f}},
+		{ WAVE_TAG::WAVE_4,{200, 75, 2, 30.0f}},
+	};
+}
+// 上下
+namespace Attack7Table
+{
+	const std::unordered_map<WAVE_TAG, PlateRandomAttckData> Table =
+	{
+		{ WAVE_TAG::WAVE_1,{200, 75, 2, 30.0f}},
+		{ WAVE_TAG::WAVE_2,{200, 75, 2, 30.0f}},
+		{ WAVE_TAG::WAVE_3,{200, 75, 2, 30.0f}},
+		{ WAVE_TAG::WAVE_4,{200, 75, 2, 30.0f}},
 	};
 }

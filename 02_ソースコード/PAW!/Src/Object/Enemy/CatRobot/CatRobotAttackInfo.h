@@ -15,6 +15,8 @@ struct CatRobotAttackData
 	float probabilityAttack3_;	// お皿攻撃上下
 	float probabilityAttack4_;	// カトラリー攻撃左右
 	float probabilityAttack5_;	// カトラリー攻撃上下
+	float probabilityAttack6_;	// お皿攻撃左右(ランダム)
+	float probabilityAttack7_;	// お皿攻撃上下(ランダム)
 };
 
 // 猫ロボットの攻撃情報
@@ -51,7 +53,7 @@ namespace Attack1Table
 }
 
 // 攻撃2,3の（お皿攻撃）データ
-struct Attack2Attack3Data
+struct PlateAttckData
 {
 	// 待機時間
 	int idleTimeFirst_;	// 1枚目の待機時間
@@ -68,16 +70,16 @@ struct Attack2Attack3Data
 // 左右
 namespace Attack2Table
 {
-	extern const std::unordered_map<WAVE_TAG, Attack2Attack3Data> Table;
+	extern const std::unordered_map<WAVE_TAG, PlateAttckData> Table;
 }
 // 上下
 namespace Attack3Table
 {
-	extern const std::unordered_map<WAVE_TAG, Attack2Attack3Data> Table;
+	extern const std::unordered_map<WAVE_TAG, PlateAttckData> Table;
 }
 
 // 攻撃4,5の（カトラリー攻撃）データ
-struct Attack4Attack5Data
+struct CutleryAttackData
 {
 	// 個数
 	int cutleryNum_;
@@ -97,10 +99,35 @@ struct Attack4Attack5Data
 // 左右
 namespace Attack4Table
 {
-	extern const std::unordered_map<WAVE_TAG, Attack4Attack5Data> Table;
+	extern const std::unordered_map<WAVE_TAG, CutleryAttackData> Table;
 }
 // 上下
 namespace Attack5Table
 {
-	extern const std::unordered_map<WAVE_TAG, Attack4Attack5Data> Table;
+	extern const std::unordered_map<WAVE_TAG, CutleryAttackData> Table;
+}
+
+struct PlateRandomAttckData
+{
+	// 待機時間
+	int idleTimeMin_;	// 最小待機時間
+	int idleTimeMax_;	// 最大待機時間
+
+	// 攻撃を行う回数
+	int attackNum_;
+
+	// 移動速度
+	float moveSpeed_;
+};
+
+// ランダムお皿攻撃
+// 左右
+namespace Attack6Table
+{
+	extern const std::unordered_map<WAVE_TAG, PlateRandomAttckData> Table;
+}
+// 上下
+namespace Attack7Table
+{
+	extern const std::unordered_map<WAVE_TAG, PlateRandomAttckData> Table;
 }

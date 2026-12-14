@@ -94,6 +94,8 @@ private:
 	static void InitAttack3(CatRobot& catRobot);			// お皿攻撃上下
 	static void InitAttack4(CatRobot& catRobot);			// ナイフ攻撃左右
 	static void InitAttack5(CatRobot& catRobot);			// ナイフ攻撃上下
+	static void InitAttack6(CatRobot& catRobot);			/// お皿攻撃左右(ランダム)
+	static void InitAttack7(CatRobot& catRobot);			/// お皿攻撃上下(ランダム)
 	static void InitAttackEnd(CatRobot& catRobot);			// 攻撃終了
 	// 状態別更新
 	static void UpdateAttackSelect(CatRobot& catRobot);		// 攻撃選択
@@ -102,6 +104,8 @@ private:
 	static void UpdateAttack3(CatRobot& catRobot);			// お皿攻撃上下
 	static void UpdateAttack4(CatRobot& catRobot);			// ナイフ攻撃左右
 	static void UpdateAttack5(CatRobot& catRobot);			// ナイフ攻撃上下
+	static void UpdateAttack6(CatRobot& catRobot);			// お皿攻撃左右(ランダム)
+	static void UpdateAttack7(CatRobot& catRobot);			// お皿攻撃上下(ランダム)
 	static void UpdateAttackEnd(CatRobot& catRobot);		// 攻撃終了
 	// 攻撃状態を変更させる
 	void ChangeAttackState(CAT_ROBOT_ATTACK_STATE state);
@@ -148,11 +152,16 @@ private:
 	void ResetAttack1Pos(void);							// 座標決め
 	bool IsFarEnough(VECTOR pos, float rad, int i = 0);	// 攻撃の範囲が重なっていなかったらtrueを返す（円で見る）
 
-	// 攻撃2（お皿攻撃）
-	void ResetPlateAttackPos(bool leftRight);		// 座標決め
-	VECTOR SelectAttackDir(bool leftRight);			// 向き決め
+	// 攻撃2,3（お皿攻撃）
+	void UpdatePlateAttack(void);							// お皿攻撃更新処理
+	void ResetPlateAttackPos(bool leftRight, bool random);	// 座標決め
+	int FixsedPlateIdleTime(bool leftRight, int num);		// 固定待ち時間を決める
+	float FixsedPlateMoveSpeed(bool leftRight);				// 固定待ち移動速度確認
+	int RandomPlateIdleTime(bool leftRight);				// ランダムな待ち時間を決める
+	float RandomPlateMoveSpeed(bool leftRight);				// ランダムな移動速度確認
+	VECTOR SelectAttackDir(bool leftRight);					// 向き決め
 
-	// 攻撃3（カトラリー攻撃）
+	// 攻撃4,5（カトラリー攻撃）
 	void ResetCutleryAttackPos(bool leftRight);		// 座標決め
 
 	// ダメージを与える
@@ -194,11 +203,14 @@ private:
 	// 攻撃1（食材攻撃）
 	Attack1Data attack1Data_;
 	// 攻撃2,3（お皿攻撃）
-	Attack2Attack3Data attack2Data_;
-	Attack2Attack3Data attack3Data_;
+	PlateAttckData attack2Data_;
+	PlateAttckData attack3Data_;
 	// 攻撃4,5（カトラリー攻撃）
-	Attack4Attack5Data attack4Data_;
-	Attack4Attack5Data attack5Data_;
+	CutleryAttackData attack4Data_;
+	CutleryAttackData attack5Data_;
+	// 攻撃6,7（お皿のランダム攻撃）
+	PlateRandomAttckData attack6Data_;
+	PlateRandomAttckData attack7Data_;
 
 	// 猫ロボットUI情報
 	CatRobotUiInfo uiInfo_;
@@ -206,4 +218,3 @@ private:
 	// 猫ロボット状態情報
 	CatRobotStateCtrl stateCtrl_;
 };
-
