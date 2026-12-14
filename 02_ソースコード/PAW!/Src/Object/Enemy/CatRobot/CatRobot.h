@@ -96,6 +96,8 @@ private:
 	static void InitAttack5(CatRobot& catRobot);			// ナイフ攻撃上下
 	static void InitAttack6(CatRobot& catRobot);			/// お皿攻撃左右(ランダム)
 	static void InitAttack7(CatRobot& catRobot);			/// お皿攻撃上下(ランダム)
+	static void InitAttack8(CatRobot& catRobot);			/// お皿攻撃左右(L字)
+	static void InitAttack9(CatRobot& catRobot);			/// お皿攻撃上下(L字)
 	static void InitAttackEnd(CatRobot& catRobot);			// 攻撃終了
 	// 状態別更新
 	static void UpdateAttackSelect(CatRobot& catRobot);		// 攻撃選択
@@ -106,6 +108,8 @@ private:
 	static void UpdateAttack5(CatRobot& catRobot);			// ナイフ攻撃上下
 	static void UpdateAttack6(CatRobot& catRobot);			// お皿攻撃左右(ランダム)
 	static void UpdateAttack7(CatRobot& catRobot);			// お皿攻撃上下(ランダム)
+	static void UpdateAttack8(CatRobot& catRobot);			// お皿攻撃左右(L字)
+	static void UpdateAttack9(CatRobot& catRobot);			// お皿攻撃上下(L字)
 	static void UpdateAttackEnd(CatRobot& catRobot);		// 攻撃終了
 	// 攻撃状態を変更させる
 	void ChangeAttackState(CAT_ROBOT_ATTACK_STATE state);
@@ -157,12 +161,21 @@ private:
 	void ResetPlateAttackPos(bool leftRight, bool random);	// 座標決め
 	int FixsedPlateIdleTime(bool leftRight, int num);		// 固定待ち時間を決める
 	float FixsedPlateMoveSpeed(bool leftRight);				// 固定待ち移動速度確認
-	int RandomPlateIdleTime(bool leftRight);				// ランダムな待ち時間を決める
-	float RandomPlateMoveSpeed(bool leftRight);				// ランダムな移動速度確認
-	VECTOR SelectAttackDir(bool leftRight);					// 向き決め
 
 	// 攻撃4,5（カトラリー攻撃）
 	void ResetCutleryAttackPos(bool leftRight);		// 座標決め
+
+	// 攻撃6,7（お皿のランダム攻撃）
+	int RandomPlateIdleTime(bool leftRight);				// ランダムな待ち時間を決める
+	float RandomPlateMoveSpeed(bool leftRight);				// ランダムな移動速度確認
+
+	// 攻撃8,9（お皿のL字攻撃）
+	void ResetPlateAttackLShapePos(bool leftRight);			// 座標決め
+	int LShapePlateIdleTime(bool leftRight, int num);		// L字待ち時間を決める
+	float LShapePlateMoveSpeed(bool leftRight);				// L字待ち移動速度確認
+
+	// 攻撃向き決め
+	VECTOR SelectAttackDir(bool leftRight);					
 
 	// ダメージを与える
 	void SetDamage(void);
@@ -188,8 +201,8 @@ private:
 	std::vector<Attack1*> attack1_;		// 攻撃1
 	std::vector<Attack1*> useAttack1_;	// 使用する攻撃1
 	std::vector<PlateAttack*> plateAttack_;	// 攻撃2,3
+	std::vector<CutleryAttack*> useCutleryAttack_;// 使用する攻撃4,5
 	std::vector<CutleryAttack*> cutleryAttack_;// 攻撃4,5
-	std::vector<CutleryAttack*> useCutleryAttack_;// 攻撃4,5
 
 	// プレイヤーTransform
 	const Transform* playerTransform_ = nullptr;
@@ -211,6 +224,9 @@ private:
 	// 攻撃6,7（お皿のランダム攻撃）
 	PlateRandomAttckData attack6Data_;
 	PlateRandomAttckData attack7Data_;
+	// 攻撃6,7（お皿のL字攻撃）
+	PlateAttckData attack8Data_;
+	PlateAttckData attack9Data_;
 
 	// 猫ロボットUI情報
 	CatRobotUiInfo uiInfo_;
