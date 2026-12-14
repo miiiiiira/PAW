@@ -3,6 +3,12 @@
 #include "../../Scene/SceneManager.h"
 #include "Fader.h"
 
+namespace
+{
+	// ŒŠ‚Ì”¼Œa
+	constexpr float HOLE_RADIUS = 490.0f * 0.5f;
+}
+
 Fader* Fader::instance_ = nullptr;
 
 Fader::Fader(void)
@@ -120,30 +126,23 @@ void Fader::Draw(void)
 		break;
 	case Fader::TYPE::IRIS:
 	{
-		// iris.png ‚ÌŒŠ‚Ì”¼Œa(px) ¦ÀÛ‚Ì‰æ‘œ‚É‡‚í‚¹‚Ä•ÏX‚·‚é
-		const float HOLE_RADIUS = 490 / 2;
-
-		const int cx = screenX / 2;
-		const int cy = screenY / 2;
+		w = screenX / 2;
+		h = screenY / 2;
 
 		// ŒŠ‚ª‰æ–Ê‚Ìl‹÷‚Ü‚Å“Í‚­Šg‘å—¦(ŠJ‚«‚«‚Á‚½ó‘Ô)
 		const float maxScale =
-			std::sqrt(static_cast<float>(cx * cx + cy * cy)) / HOLE_RADIUS;
+			std::sqrt(static_cast<float>(w * w + h * h)) / HOLE_RADIUS;
 
 		// alpha_ ‚ª‘‚¦‚é‚Ù‚ÇŒŠ‚ğ¬‚³‚­‚·‚é
 		const float scale = maxScale * (1.0f - rate);
 
-		int imgW = 0;
-		int imgH = 0;
-		GetGraphSize(irisImg_, &imgW, &imgH);
-
 		// ‰æ‘œ‚ğ•`‰æ‚·‚é”ÍˆÍ
-		const int halfW = static_cast<int>(imgW * scale * 0.5f);
-		const int halfH = static_cast<int>(imgH * scale * 0.5f);
-		const int left = cx - halfW;
-		const int right = cx + halfW;
-		const int top = cy - halfH;
-		const int bottom = cy + halfH;
+		const int halfW = static_cast<int>(Application::SCREEN_SIZE_X * scale * 0.5f);
+		const int halfH = static_cast<int>(Application::SCREEN_SIZE_Y * scale * 0.5f);
+		const int left = w - halfW;
+		const int right = w + halfW;
+		const int top = h - halfH;
+		const int bottom = h + halfH;
 
 		// ‰æ‘œ‚ÌŠO‘¤‚ğ•‚Å“h‚é
 		const unsigned int black = GetColor(0, 0, 0);
