@@ -1378,49 +1378,131 @@ float CatRobot::RandomPlateMoveSpeed(bool leftRight)
 	return moveSpeed;
 }
 
-void CatRobot::ResetPlateAttackLShapePos(bool leftRight)
+void CatRobot::ResetPlateAttackLShapePos(bool plusPlus)
 {
-	// 1列目と2列目の移動方向
-	VECTOR dirA = SelectAttackDir(leftRight);
-	VECTOR dirB = { dirA.z, dirA.y, dirA.x };
-
-	// L字の角(両方の移動方向の反対側)
-	VECTOR corner = VScale(VAdd(dirA, dirB), -PLATE_MOVE_DISTANCE);
-
-	// 円柱の直径
-	float diameter = PlateAttack::PLATE_RADIUS * 2.0f;
-
-	for (int i = 0; i < PLATE_FLYING_NUM; i++)
+	// 左右指定で向きを出す
+	VECTOR dirA = SelectAttackDir(plusPlus);
+	VECTOR dirB = {};
+	if (plusPlus)
 	{
-		// 1列目:角から dirB 方向に並べる(角の1枚を含む)
-		VECTOR posA = VAdd(corner, VScale(dirB, diameter * (i + 1)));
-
-		plateAttack_[i]->StartAttack(
-			posA,
-			dirA,
-			PLATE_MOVE_DISTANCE,
-			LShapePlateIdleTime(leftRight, i),
-			LShapePlateMoveSpeed(leftRight));
-
-		// 2列目:角の隣から dirA 方向に並べる(角で重ならないように i + 1)
-		VECTOR posB = VAdd(corner, VScale(dirA, diameter * (i + 1)));
-
-		plateAttack_[i + PLATE_FLYING_NUM]->StartAttack(
-			posB,
-			dirB,
-			PLATE_MOVE_DISTANCE,
-			LShapePlateIdleTime(!leftRight, i),
-			LShapePlateMoveSpeed(!leftRight));
+		// dirAの反転させた向きを出す
+		dirB = { dirA.z,dirA.y,dirA.x };
+	}
+	else
+	{
+		// dirAの反転させた向きを出す
+		dirB = { -dirA.z,dirA.y,-dirA.x };
 	}
 
-	// 攻撃の中心(L字の角)を保存
-	info_.plateCutleryAttackPos_ = corner;
+	VECTOR pos = {};
+	int index = 0;
+
+	// 円柱の直径
+	float diameter = PlateAttack::PLATE_RADIUS * 2;
+
+	// 攻撃数分回す
+	for (int i = 0; i < PLATE_FLYING_NUM; i++)
+	{
+		// 左右移動なため
+		if (dirA.x != 0.0f)
+		{
+			// 移動方向の反対側に配置
+			pos.x = PLATE_MOVE_DISTANCE * -dirA.x;
+			// 重ならないように配置
+			pos.z = PLATE_MOVE_DISTANCE - ((i + 1) * diameter);
+
+			if (dirA.x > 0.0f)
+			{
+				index = i;
+			}
+			else
+			{
+				index = PLATE_FLYING_NUM - i - 1;
+			}
+		}
+		// 上下移動なため
+		else if (dirA.z != 0.0f)
+		{
+			// 重ならないように配置
+			pos.x = PLATE_MOVE_DISTANCE - ((i + 1) * diameter);
+			// 移動方向の反対側に配置
+			pos.z = PLATE_MOVE_DISTANCE * -dirA.z;
+
+			if (dirA.z > 0.0f)
+			{
+				index = PLATE_FLYING_NUM - i - 1;
+			}
+			else
+			{
+				index = i;
+			}
+		}
+
+		// 座標を設定
+		plateAttack_[i]->StartAttack(
+			pos,
+			dirA,
+			PLATE_MOVE_DISTANCE,
+			LShapePlateIdleTime(plusPlus, index),
+			LShapePlateMoveSpeed(plusPlus));
+	}
+
+
+	// ５つ目以降
+	for (int j = 0; j < PLATE_FLYING_NUM; j++)
+	{
+		// 左右移動なため
+		if (dirB.x != 0.0f)
+		{
+			// 移動方向の反対側に配置
+			pos.x = PLATE_MOVE_DISTANCE * -dirB.x;
+			// 重ならないように配置
+			pos.z = PLATE_MOVE_DISTANCE - ((j + 1) * diameter);
+
+			if (dirB.x > 0.0f)
+			{
+				index = PLATE_FLYING_NUM - j - 1;
+			}
+			else
+			{
+				index = j;
+			}
+		}
+		// 上下移動なため
+		else if (dirB.z != 0.0f)
+		{
+			// 重ならないように配置
+			pos.x = PLATE_MOVE_DISTANCE - ((j + 1) * diameter);
+			// 移動方向の反対側に配置
+			pos.z = PLATE_MOVE_DISTANCE * -dirB.z;
+
+			if (dirB.z > 0.0f)
+			{
+				index = j;
+			}
+			else
+			{
+				index = PLATE_FLYING_NUM - j - 1;
+			}
+		}
+
+		// 座標を設定
+		plateAttack_[PLATE_FLYING_NUM_L - 1 - j]->StartAttack(
+			pos,
+			dirB,
+			PLATE_MOVE_DISTANCE,
+			LShapePlateIdleTime(plusPlus, index),
+			LShapePlateMoveSpeed(plusPlus));
+	}
+
+	// 攻撃開始される座標を保存しておくL字の角
+	info_.plateCutleryAttackPos_ = VScale(VAdd(dirA, dirB), -PLATE_MOVE_DISTANCE);
 }
 
-int CatRobot::LShapePlateIdleTime(bool leftRight, int num)
+int CatRobot::LShapePlateIdleTime(bool plusPlus, int num)
 {
 	int idleTime = 0;
-	if (leftRight)
+	if (plusPlus)
 	{
 		idleTime = attack8Data_.idleTime_ * num;
 		idleTime += attack8Data_.idleTimeFirst_;
@@ -1434,10 +1516,10 @@ int CatRobot::LShapePlateIdleTime(bool leftRight, int num)
 	return idleTime;
 }
 
-float CatRobot::LShapePlateMoveSpeed(bool leftRight)
+float CatRobot::LShapePlateMoveSpeed(bool plusPlus)
 {
 	float moveSpeed = 0;
-	if (leftRight)
+	if (plusPlus)
 	{
 		moveSpeed = attack8Data_.moveSpeed_;
 	}

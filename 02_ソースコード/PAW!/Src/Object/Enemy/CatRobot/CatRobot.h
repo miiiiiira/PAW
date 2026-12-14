@@ -170,9 +170,9 @@ private:
 	float RandomPlateMoveSpeed(bool leftRight);				// ランダムな移動速度確認
 
 	// 攻撃8,9（お皿のL字攻撃）
-	void ResetPlateAttackLShapePos(bool leftRight);			// 座標決め
-	int LShapePlateIdleTime(bool leftRight, int num);		// L字待ち時間を決める
-	float LShapePlateMoveSpeed(bool leftRight);				// L字待ち移動速度確認
+	void ResetPlateAttackLShapePos(bool plusPlus);			// 座標決め
+	int LShapePlateIdleTime(bool plusPlus, int num);		// L字待ち時間を決める
+	float LShapePlateMoveSpeed(bool plusPlus);				// L字待ち移動速度確認
 
 	// 攻撃向き決め
 	VECTOR SelectAttackDir(bool leftRight);					
