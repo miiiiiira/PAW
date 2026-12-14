@@ -30,8 +30,10 @@ enum CAT_ROBOT_ATTACK_STATE
 	CAT_ROBOT_ATTACK_5,			// ナイフ攻撃左右
 	CAT_ROBOT_ATTACK_6,			// お皿攻撃上下(ランダム)
 	CAT_ROBOT_ATTACK_7,			// お皿攻撃左右(ランダム)
-	CAT_ROBOT_ATTACK_8,			// お皿攻撃左右(L字)
-	CAT_ROBOT_ATTACK_9,			// お皿攻撃左右(L字)
+	CAT_ROBOT_ATTACK_8,			// お皿攻撃+-(L字)
+	CAT_ROBOT_ATTACK_9,			// お皿攻撃++(L字)
+	CAT_ROBOT_ATTACK_10,		// ナイフ攻撃+-(L字)
+	CAT_ROBOT_ATTACK_11,		// ナイフ攻撃++(L字)
 	CAT_ROBOT_ATTACK_END,		// 攻撃終了
 
 	CAT_ROBOT_ATTACK_MAX

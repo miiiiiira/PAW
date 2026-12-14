@@ -119,6 +119,8 @@ CatRobot::CatRobot(void)
 	stateCtrl_.initAttackTable_[CAT_ROBOT_ATTACK_7] = InitAttack7;
 	stateCtrl_.initAttackTable_[CAT_ROBOT_ATTACK_8] = InitAttack8;
 	stateCtrl_.initAttackTable_[CAT_ROBOT_ATTACK_9] = InitAttack9;
+	stateCtrl_.initAttackTable_[CAT_ROBOT_ATTACK_10] = InitAttack10;
+	stateCtrl_.initAttackTable_[CAT_ROBOT_ATTACK_11] = InitAttack11;
 	stateCtrl_.initAttackTable_[CAT_ROBOT_ATTACK_END] = InitAttackEnd;
 	// 更新関数
 	stateCtrl_.updateAttackTable_[CAT_ROBOT_ATTACK_SELECT] = UpdateAttackSelect;
@@ -131,6 +133,8 @@ CatRobot::CatRobot(void)
 	stateCtrl_.updateAttackTable_[CAT_ROBOT_ATTACK_7] = UpdateAttack7;
 	stateCtrl_.updateAttackTable_[CAT_ROBOT_ATTACK_8] = UpdateAttack8;
 	stateCtrl_.updateAttackTable_[CAT_ROBOT_ATTACK_9] = UpdateAttack9;
+	stateCtrl_.updateAttackTable_[CAT_ROBOT_ATTACK_10] = UpdateAttack10;
+	stateCtrl_.updateAttackTable_[CAT_ROBOT_ATTACK_11] = UpdateAttack11;
 	stateCtrl_.updateAttackTable_[CAT_ROBOT_ATTACK_END] = UpdateAttackEnd;
 
 	// プレイヤーの攻撃チャンス状態
@@ -279,7 +283,7 @@ void CatRobot::SetCatRobotData(void)
 	{
 		attack4Data_ = Attack4Table::Table.find(nowWaveTag)->second;
 		// 攻撃4の初期化処理
-		InitUseAttack4();
+		ComponentAttack4();
 	}
 
 	// 攻撃5の情報を取得
@@ -287,7 +291,7 @@ void CatRobot::SetCatRobotData(void)
 	{
 		attack5Data_ = Attack5Table::Table.find(nowWaveTag)->second;
 		// 攻撃5の初期化処理
-		InitUseAttack5();
+		ComponentAttack5();
 	}
 
 	// 攻撃6の情報を取得
@@ -312,6 +316,22 @@ void CatRobot::SetCatRobotData(void)
 	if (attackData->second.probabilityAttack9_ > 0.0f)
 	{
 		attack9Data_ = Attack9Table::Table.find(nowWaveTag)->second;
+	}
+
+	// 攻撃10の情報を取得
+	if (attackData->second.probabilityAttack10_ > 0.0f)
+	{
+		attack10Data_ = Attack10Table::Table.find(nowWaveTag)->second;
+		// 攻撃10の初期化処理
+		ComponentAttack10();
+	}
+
+	// 攻撃11の情報を取得
+	if (attackData->second.probabilityAttack11_ > 0.0f)
+	{
+		attack11Data_ = Attack11Table::Table.find(nowWaveTag)->second;
+		// 攻撃11の初期化処理
+		ComponentAttack11();
 	}
 }
 
@@ -484,6 +504,9 @@ void CatRobot::InitAttack4(CatRobot& catRobot)
 		catRobot.info_.attackNum_ = catRobot.attack4Data_.attackNum_;
 	}
 
+	// 使用本数初期化
+	catRobot.CutleryInit(catRobot.attack4Data_.cutleryNum_);
+
 	// 攻撃2の座標決め
 	catRobot.ResetCutleryAttackPos(true);
 }
@@ -496,6 +519,9 @@ void CatRobot::InitAttack5(CatRobot& catRobot)
 		// カトラリー攻撃の回数初期化
 		catRobot.info_.attackNum_ = catRobot.attack5Data_.attackNum_;
 	}
+
+	// 使用本数初期化
+	catRobot.CutleryInit(catRobot.attack5Data_.cutleryNum_);
 
 	// 攻撃2の座標決め
 	catRobot.ResetCutleryAttackPos(false);
@@ -553,6 +579,38 @@ void CatRobot::InitAttack9(CatRobot& catRobot)
 	catRobot.ResetPlateAttackLShapePos(false);
 }
 
+void CatRobot::InitAttack10(CatRobot& catRobot)
+{
+	// 0より大きければ初期化を行わない
+	if (catRobot.info_.attackNum_ <= 0)
+	{
+		// お皿攻撃の回数初期化
+		catRobot.info_.attackNum_ = catRobot.attack10Data_.attackNum_;
+	}
+
+	// 使用本数初期化
+	catRobot.CutleryInit(catRobot.attack10Data_.cutleryNum_);
+
+	// 攻撃9の座標決め
+	catRobot.ResetCutleryAttackLShapePos(true);
+}
+
+void CatRobot::InitAttack11(CatRobot& catRobot)
+{
+	// 0より大きければ初期化を行わない
+	if (catRobot.info_.attackNum_ <= 0)
+	{
+		// お皿攻撃の回数初期化
+		catRobot.info_.attackNum_ = catRobot.attack11Data_.attackNum_;
+	}
+
+	// 使用本数初期化
+	catRobot.CutleryInit(catRobot.attack11Data_.cutleryNum_);
+
+	// 攻撃9の座標決め
+	catRobot.ResetCutleryAttackLShapePos(false);
+}
+
 void CatRobot::InitAttackEnd(CatRobot& catRobot)
 {
 }
@@ -574,6 +632,8 @@ void CatRobot::UpdateAttackSelect(CatRobot& catRobot)
 	int probabilityAttack7 = static_cast<int>(probabilityAttack6 + ATTACK_RAND_NUM * attackData->second.probabilityAttack7_);
 	int probabilityAttack8 = static_cast<int>(probabilityAttack7 + ATTACK_RAND_NUM * attackData->second.probabilityAttack8_);
 	int probabilityAttack9 = static_cast<int>(probabilityAttack8 + ATTACK_RAND_NUM * attackData->second.probabilityAttack9_);
+	int probabilityAttack10 = static_cast<int>(probabilityAttack9 + ATTACK_RAND_NUM * attackData->second.probabilityAttack10_);
+	int probabilityAttack11 = static_cast<int>(probabilityAttack10 + ATTACK_RAND_NUM * attackData->second.probabilityAttack11_);
 
 	// ランダムな数を取得
 	int rand = GetRand(ATTACK_RAND_NUM - 1);
@@ -624,6 +684,16 @@ void CatRobot::UpdateAttackSelect(CatRobot& catRobot)
 		// 攻撃9へ
 		catRobot.ChangeAttackState(CAT_ROBOT_ATTACK_9);
 	}
+	else if (rand < probabilityAttack10)
+	{
+		// 攻撃10へ
+		catRobot.ChangeAttackState(CAT_ROBOT_ATTACK_10);
+	}
+	else if (rand < probabilityAttack11)
+	{
+		// 攻撃11へ
+		catRobot.ChangeAttackState(CAT_ROBOT_ATTACK_11);
+	}
 }
 
 void CatRobot::UpdateAttack1(CatRobot& catRobot)
@@ -664,50 +734,14 @@ void CatRobot::UpdateAttack3(CatRobot& catRobot)
 
 void CatRobot::UpdateAttack4(CatRobot& catRobot)
 {
-	bool isAllEnd = true;
-
-	// 攻撃数分回す
-	for (const auto& attack : catRobot.useCutleryAttack_)
-	{
-		// 終了していなかったら
-		if (attack->GetState() != CUTLERY_ATTACK_STATE_END)
-		{
-			// フラグを折る
-			isAllEnd = false;
-			break;
-		}
-	}
-
-	// すべて移動し終えていたら
-	if (isAllEnd)
-	{
-		// 終了処理
-		catRobot.FinishOneAttack();
-	}
+	// 更新処理
+	catRobot.UpdateCutleryAttack();
 }
 
 void CatRobot::UpdateAttack5(CatRobot& catRobot)
 {
-	bool isAllEnd = true;
-
-	// 攻撃数分回す
-	for (const auto& attack : catRobot.useCutleryAttack_)
-	{
-		// 終了していなかったら
-		if (attack->GetState() != CUTLERY_ATTACK_STATE_END)
-		{
-			// フラグを折る
-			isAllEnd = false;
-			break;
-		}
-	}
-
-	// すべて移動し終えていたら
-	if (isAllEnd)
-	{
-		// 終了処理
-		catRobot.FinishOneAttack();
-	}
+	// 更新処理
+	catRobot.UpdateCutleryAttack();
 }
 
 void CatRobot::UpdateAttack6(CatRobot& catRobot)
@@ -732,6 +766,18 @@ void CatRobot::UpdateAttack9(CatRobot& catRobot)
 {
 	// 更新処理
 	catRobot.UpdatePlateAttack();
+}
+
+void CatRobot::UpdateAttack10(CatRobot& catRobot)
+{
+	// 更新処理
+	catRobot.UpdateCutleryAttack();
+}
+
+void CatRobot::UpdateAttack11(CatRobot& catRobot)
+{
+	// 更新処理
+	catRobot.UpdateCutleryAttack();
 }
 
 void CatRobot::UpdateAttackEnd(CatRobot& catRobot)
@@ -1040,22 +1086,49 @@ void CatRobot::Attack1Component(ATTACK1_TAG tag, int useNum)
 	}
 }
 
-void CatRobot::InitUseAttack4(void)
+void CatRobot::ComponentAttack4(void)
 {
-	Attack4Attack5Component(attack4Data_.cutleryNum_);
+	CutleryComponent(attack4Data_.cutleryNum_);
 }
 
-void CatRobot::InitUseAttack5(void)
+void CatRobot::ComponentAttack5(void)
 {
-	Attack4Attack5Component(attack5Data_.cutleryNum_);
+	CutleryComponent(attack5Data_.cutleryNum_);
 }
 
-void CatRobot::Attack4Attack5Component(int useNum)
+void CatRobot::ComponentAttack10(void)
+{
+	CutleryComponent(attack10Data_.cutleryNum_);
+}
+
+void CatRobot::ComponentAttack11(void)
+{
+	CutleryComponent(attack11Data_.cutleryNum_);
+}
+
+void CatRobot::CutleryComponent(int useNum)
 {
 	if (useNum <= 0) return;
+	if(cutleryAttack_.size() < useNum)
+	{
+		int num = useNum - static_cast<int>(cutleryAttack_.size());
 
-	// 必要な個数あれば処理を行わない
-	if (cutleryAttack_.size() > useNum)
+		// 足りない個数分増やす
+		for (int i = 0; i < num; i++)
+		{
+			CutleryAttack* attack = cutleryAttack_.emplace_back(owner_->AddComponent<CutleryAttack>());
+			attack->Init();
+		}
+	}
+}
+
+void CatRobot::CutleryInit(int useNum)
+{
+	// 数が一緒であれば処理を行わない
+	if (static_cast<int>(useCutleryAttack_.size()) == useNum)return;
+
+	// 必要な個数あれば
+	if (cutleryAttack_.size() >= useNum)
 	{
 		// 仕様決定した個数
 		int emplaseNum = 0;
@@ -1066,25 +1139,7 @@ void CatRobot::Attack4Attack5Component(int useNum)
 			emplaseNum++;
 
 			// 仕様決定した個数が使用したい個数分に達したら処理終了
-			if (emplaseNum == useNum)break;
-		}
-	}
-	else
-	{
-		int num = useNum - static_cast<int>(cutleryAttack_.size());
-
-		// 足りない個数分増やす
-		for (int i = 0; i < num; i++)
-		{
-			CutleryAttack* attack = cutleryAttack_.emplace_back(owner_->AddComponent<CutleryAttack>());
-			attack->Init();
-		}
-
-		// 上記で足りない分を増やして数はピッタリなはずなため
-		// 対応するタグを全て仕様決定に入れる
-		for (auto attack : cutleryAttack_)
-		{
-			useCutleryAttack_.emplace_back(attack);
+			if (emplaseNum >= useNum)break;
 		}
 	}
 }
@@ -1378,12 +1433,12 @@ float CatRobot::RandomPlateMoveSpeed(bool leftRight)
 	return moveSpeed;
 }
 
-void CatRobot::ResetPlateAttackLShapePos(bool plusPlus)
+void CatRobot::ResetPlateAttackLShapePos(bool plusMines)
 {
 	// 左右指定で向きを出す
-	VECTOR dirA = SelectAttackDir(plusPlus);
+	VECTOR dirA = SelectAttackDir(plusMines);
 	VECTOR dirB = {};
-	if (plusPlus)
+	if (plusMines)
 	{
 		// dirAの反転させた向きを出す
 		dirB = { dirA.z,dirA.y,dirA.x };
@@ -1443,8 +1498,8 @@ void CatRobot::ResetPlateAttackLShapePos(bool plusPlus)
 			pos,
 			dirA,
 			PLATE_MOVE_DISTANCE,
-			LShapePlateIdleTime(plusPlus, index),
-			LShapePlateMoveSpeed(plusPlus));
+			LShapePlateIdleTime(plusMines, index),
+			LShapePlateMoveSpeed(plusMines));
 	}
 
 
@@ -1491,18 +1546,18 @@ void CatRobot::ResetPlateAttackLShapePos(bool plusPlus)
 			pos,
 			dirB,
 			PLATE_MOVE_DISTANCE,
-			LShapePlateIdleTime(plusPlus, index),
-			LShapePlateMoveSpeed(plusPlus));
+			LShapePlateIdleTime(plusMines, index),
+			LShapePlateMoveSpeed(plusMines));
 	}
 
 	// 攻撃開始される座標を保存しておくL字の角
 	info_.plateCutleryAttackPos_ = VScale(VAdd(dirA, dirB), -PLATE_MOVE_DISTANCE);
 }
 
-int CatRobot::LShapePlateIdleTime(bool plusPlus, int num)
+int CatRobot::LShapePlateIdleTime(bool plusMines, int num)
 {
 	int idleTime = 0;
-	if (plusPlus)
+	if (plusMines)
 	{
 		idleTime = attack8Data_.idleTime_ * num;
 		idleTime += attack8Data_.idleTimeFirst_;
@@ -1516,16 +1571,133 @@ int CatRobot::LShapePlateIdleTime(bool plusPlus, int num)
 	return idleTime;
 }
 
-float CatRobot::LShapePlateMoveSpeed(bool plusPlus)
+float CatRobot::LShapePlateMoveSpeed(bool plusMines)
 {
 	float moveSpeed = 0;
-	if (plusPlus)
+	if (plusMines)
 	{
 		moveSpeed = attack8Data_.moveSpeed_;
 	}
 	else
 	{
 		moveSpeed = attack9Data_.moveSpeed_;
+	}
+
+	return moveSpeed;
+}
+
+void CatRobot::ResetCutleryAttackLShapePos(bool plusMines)
+{
+	// 左右指定で向きを出す
+	VECTOR dirA = SelectAttackDir(plusMines);
+	VECTOR dirB = {};
+	if (plusMines)
+	{
+		// dirAの反転させた向きを出す
+		dirB = { dirA.z,dirA.y,dirA.x };
+	}
+	else
+	{
+		// dirAの反転させた向きを出す
+		dirB = { -dirA.z,dirA.y,-dirA.x };
+	}
+
+	VECTOR pos = {};
+
+	int cutleryNum = static_cast<int>(useCutleryAttack_.size());
+	int cutleryNumHulf = cutleryNum / 2;
+
+	// 攻撃数分回す
+	for (int i = 0; i < cutleryNumHulf; i++)
+	{
+		// 左右移動なため
+		if (dirA.x != 0.0f)
+		{
+			// 移動方向の反対側に配置
+			pos.x = CUTLERY_MOVE_DISTANCE * -dirA.x;
+		}
+		// 上下移動なため
+		else if (dirA.z != 0.0f)
+		{
+			// 移動方向の反対側に配置
+			pos.z = CUTLERY_MOVE_DISTANCE * -dirA.z;
+		}
+
+		// 座標を設定
+		useCutleryAttack_[i]->StartAttack(
+			pos,
+			dirA,
+			CUTLERY_MOVE_DISTANCE,
+			LShapeCutleryIdleTime(plusMines, i),
+			LShapeCutleryMoveSpeed(plusMines));
+	}
+
+	pos = {};
+
+	// 半分以上は向きを変更
+	for (int i = 0; i < cutleryNumHulf; i++)
+	{
+		// 左右移動なため
+		if (dirB.x != 0.0f)
+		{
+			// 移動方向の反対側に配置
+			pos.x = CUTLERY_MOVE_DISTANCE * -dirB.x;
+		}
+		// 上下移動なため
+		else if (dirB.z != 0.0f)
+		{
+			// 移動方向の反対側に配置
+			pos.z = CUTLERY_MOVE_DISTANCE * -dirB.z;
+		}
+
+		// 座標を設定
+		useCutleryAttack_[cutleryNum - 1 - i]->StartAttack(
+			pos,
+			dirB,
+			CUTLERY_MOVE_DISTANCE,
+			LShapeCutleryIdleTime(plusMines, i),
+			LShapeCutleryMoveSpeed(plusMines));
+	}
+
+	// 攻撃開始される座標を保存しておく(攻撃の中心)
+	if (plusMines)
+	{
+		pos.z = 0.0f;
+	}
+	else
+	{
+		pos.x = 0.0f;
+	}
+	info_.plateCutleryAttackPos_ = pos;
+}
+
+int CatRobot::LShapeCutleryIdleTime(bool plusMines, int num)
+{
+	int idleTime = 0;
+	if (plusMines)
+	{
+		idleTime = attack10Data_.idleTime_ * num;
+		idleTime += attack10Data_.idleTimeFirst_;
+	}
+	else
+	{
+		idleTime = attack11Data_.idleTime_ * num;
+		idleTime += attack11Data_.idleTimeFirst_;
+	}
+
+	return idleTime;
+}
+
+float CatRobot::LShapeCutleryMoveSpeed(bool plusMines)
+{
+	float moveSpeed = 0;
+	if (plusMines)
+	{
+		moveSpeed = attack10Data_.moveSpeed_;
+	}
+	else
+	{
+		moveSpeed = attack11Data_.moveSpeed_;
 	}
 
 	return moveSpeed;
@@ -1568,6 +1740,30 @@ VECTOR CatRobot::SelectAttackDir(bool leftRight)
 	}
 
 	return dir;
+}
+
+void CatRobot::UpdateCutleryAttack(void)
+{
+	bool isAllEnd = true;
+
+	// 攻撃数分回す
+	for (const auto& attack : useCutleryAttack_)
+	{
+		// 終了していなかったら
+		if (attack->GetState() != CUTLERY_ATTACK_STATE_END)
+		{
+			// フラグを折る
+			isAllEnd = false;
+			break;
+		}
+	}
+
+	// すべて移動し終えていたら
+	if (isAllEnd)
+	{
+		// 終了処理
+		FinishOneAttack();
+	}
 }
 
 void CatRobot::ResetCutleryAttackPos(bool leftRight)
