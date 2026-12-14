@@ -16,7 +16,7 @@ public:
 	enum class TYPE
 	{
 		NORMAL,
-		SHUTTER,
+		IRIS,
 		WIPE,
 		CROSS,
 	};
@@ -43,10 +43,7 @@ private:
 	// フェードが進む速さ
 	static constexpr int SPEED_ALPHA = 3;
 
-	// シャッター画像のサイズ
-	static constexpr int SHUTTER_SIZE_WID = 1024;
-	static constexpr int SHUTTER_SIZE_HIG = 320;
-	static constexpr int SHUTTER_IMG_NUM = 2;
+
 
 private:
 	// コンストラクタ・デストラクタ
@@ -68,8 +65,8 @@ private:
 	// 透明度
 	int alpha_;
 
-	// シャッター画像
-	int shutterImg_[SHUTTER_IMG_NUM];
+	// 肉球アイリスアウトがぞ王
+	int irisImg_;
 
 	bool isOutIn_ = false;
 };

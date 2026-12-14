@@ -7,20 +7,14 @@ Fader* Fader::instance_ = nullptr;
 
 Fader::Fader(void)
 {
-	// シャッター画像読み込み
-	for (int i = 0; i < SHUTTER_IMG_NUM; ++i)
-	{
-		shutterImg_[i] = LoadGraph("Data/Image/Fade/shutter.png");
-	}
+	// 画像読み込み
+	irisImg_ = LoadGraph("Data/Image/iris.png");
 }
 
 Fader::~Fader(void)
 {
-	// シャッター画像解放
-	for (int i = 0; i < SHUTTER_IMG_NUM; ++i)
-	{
-		DeleteGraph(shutterImg_[i]);
-	}
+	// 画像解放
+	DeleteGraph(irisImg_);
 }
 
 void Fader::Init(void)
@@ -124,15 +118,47 @@ void Fader::Draw(void)
 		SetDrawBlendMode(DX_BLENDMODE_NOBLEND, 0);
 
 		break;
-	case Fader::TYPE::SHUTTER:
+	case Fader::TYPE::IRIS:
 	{
-		int sizeX = SHUTTER_SIZE_WID / 2;
-		int sizeY = SHUTTER_SIZE_HIG / 2;
-		h = static_cast<int>(Application::SCREEN_SIZE_Y * 0.5 * rate);
+		// iris.png の穴の半径(px) ※実際の画像に合わせて変更する
+		const float HOLE_RADIUS = 490 / 2;
 
-		// シャッターの画像
-		DrawRotaGraph(sizeX, -sizeY + h, 1.0, 0.0, shutterImg_[0], true);
-		DrawRotaGraph(sizeX, Application::SCREEN_SIZE_Y + sizeY - h, 1.0, 0.0, shutterImg_[1], true);
+		const int cx = screenX / 2;
+		const int cy = screenY / 2;
+
+		// 穴が画面の四隅まで届く拡大率(開ききった状態)
+		const float maxScale =
+			std::sqrt(static_cast<float>(cx * cx + cy * cy)) / HOLE_RADIUS;
+
+		// alpha_ が増えるほど穴を小さくする
+		const float scale = maxScale * (1.0f - rate);
+
+		int imgW = 0;
+		int imgH = 0;
+		GetGraphSize(irisImg_, &imgW, &imgH);
+
+		// 画像を描画する範囲
+		const int halfW = static_cast<int>(imgW * scale * 0.5f);
+		const int halfH = static_cast<int>(imgH * scale * 0.5f);
+		const int left = cx - halfW;
+		const int right = cx + halfW;
+		const int top = cy - halfH;
+		const int bottom = cy + halfH;
+
+		// 画像の外側を黒で塗る
+		const unsigned int black = GetColor(0, 0, 0);
+		if (top > 0)          DrawBox(0, 0, screenX, top, black, TRUE);
+		if (bottom < screenY) DrawBox(0, bottom, screenX, screenY, black, TRUE);
+		if (left > 0)         DrawBox(0, top, left, bottom, black, TRUE);
+		if (right < screenX)  DrawBox(right, top, screenX, bottom, black, TRUE);
+
+		// 画像
+		if (halfW > 0 && halfH > 0)
+		{
+			SetDrawMode(DX_DRAWMODE_BILINEAR);	// 縁を滑らかにする
+			DrawExtendGraph(left, top, right, bottom, irisImg_, TRUE);
+			SetDrawMode(DX_DRAWMODE_NEAREST);
+		}
 	}
 	break;
 	case Fader::TYPE::WIPE:
