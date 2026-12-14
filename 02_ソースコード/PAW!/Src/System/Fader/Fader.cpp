@@ -145,11 +145,10 @@ void Fader::Draw(void)
 		const int bottom = h + halfH;
 
 		// ‰æ‘œ‚ÌŠO‘¤‚ð•‚Å“h‚é
-		const unsigned int black = GetColor(0, 0, 0);
-		if (top > 0)          DrawBox(0, 0, screenX, top, black, TRUE);
-		if (bottom < screenY) DrawBox(0, bottom, screenX, screenY, black, TRUE);
-		if (left > 0)         DrawBox(0, top, left, bottom, black, TRUE);
-		if (right < screenX)  DrawBox(right, top, screenX, bottom, black, TRUE);
+		if (top > 0)          DrawBox(0, 0, screenX, top, 0xfdbecc, TRUE);
+		if (bottom < screenY) DrawBox(0, bottom, screenX, screenY, 0xfdbecc, TRUE);
+		if (left > 0)         DrawBox(0, top, left, bottom, 0xfdbecc, TRUE);
+		if (right < screenX)  DrawBox(right, top, screenX, bottom, 0xfdbecc, TRUE);
 
 		// ‰æ‘œ
 		if (halfW > 0 && halfH > 0)

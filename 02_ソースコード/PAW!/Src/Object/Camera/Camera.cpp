@@ -103,6 +103,9 @@ void Camera::SetBeforeDraw(void)
 
 void Camera::ChangeMode(MODE mode, VECTOR pos, VECTOR angle)
 {
+	// “¯‚¶ƒ‚[ƒh‚Å‚ ‚ê‚Îˆ—‚ğs‚í‚È‚¢
+	if (mode_ == mode)return;
+
 	mode_ = mode;
 
 	switch (mode_)

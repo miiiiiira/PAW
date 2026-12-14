@@ -690,8 +690,11 @@ void CatRobot::InitChanceStart(CatRobot& catRobot)
 	// 待機アニメーション再生
 	catRobot.animation_->Play(static_cast<int>(CAT_ROBOT_ANIMATION::CONFUSION));
 
-	// カメラのモード変更
-	CameraUtility::ChangeCameraMode(Camera::MODE::CATROBOT, {}, STUN_CAMERA_ANGLE);
+	if (WaveManager::GetInstance().GetCurrentWave()->GetWaveTag() == WAVE_TAG::WAVE_1)
+	{
+		// カメラのモード変更
+		CameraUtility::ChangeCameraMode(Camera::MODE::CATROBOT, {}, STUN_CAMERA_ANGLE);
+	}
 }
 
 void CatRobot::InitChanceStun(CatRobot& catRobot)
