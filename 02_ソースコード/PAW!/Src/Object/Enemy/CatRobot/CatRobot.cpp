@@ -364,9 +364,6 @@ void CatRobot::InitAttack(CatRobot& catRobot)
 	catRobot.info_.attackNumAll_ =
 		CatRobotAttackTable::Table.find(WaveManager::GetInstance().GetNowWaveTag())->second.attackNum_;
 
-	// 攻撃開始音
-	AudioManager::GetInstance()->PlaySE(SoundID::SE_ROBOT_ATTACK_START);
-
 	// 攻撃種類選択へ
 	catRobot.ChangeAttackState(CAT_ROBOT_ATTACK_SELECT);
 }
@@ -454,6 +451,8 @@ void CatRobot::ChangeState(CAT_ROBOT_STATE state)
 
 void CatRobot::InitAttackSelect(CatRobot& catRobot)
 {
+	// 攻撃開始音
+	AudioManager::GetInstance()->PlaySE(SoundID::SE_ROBOT_ATTACK_START);
 }
 
 void CatRobot::InitAttack1(CatRobot& catRobot)
@@ -1857,6 +1856,9 @@ void CatRobot::FinishOneAttack(void)
 	// 回数が残っていたら攻撃終了しない
 	if (info_.attackNum_ > 0)
 	{
+		// 攻撃開始音
+		AudioManager::GetInstance()->PlaySE(SoundID::SE_ROBOT_ATTACK_START);
+
 		// もう一度攻撃させる
 		ChangeAttackState(stateCtrl_.attackState_);
 		return;
