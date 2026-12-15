@@ -13,6 +13,8 @@ static constexpr int HP_UI_DIV = 6;
 // プレイヤーの状態
 enum PLAYER_STATE
 {
+	PLAYER_STATE_EVENT_SCRATCH,			// イベントシーン毛づくろい
+	PLAYER_STATE_EVENT_IDLE_SIT,		// イベントシーン待機中(座り状態)
 	PLAYER_STATE_EVENT_IDLE,			// イベントシーン待機中
 	PLAYER_STATE_EVENT_BEFOREATTACK,	// イベントシーン攻撃前
 	PLAYER_STATE_EVENT_ATTACK,			// イベントシーン攻撃中

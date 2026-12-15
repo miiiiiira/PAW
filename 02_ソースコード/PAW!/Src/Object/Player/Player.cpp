@@ -61,14 +61,14 @@ namespace
 
 	// アニメーション設定
 	constexpr float ANIM_SPEED_STANDING_IDLE = 0.5f;
-	constexpr float ANIM_SPEED_SITTING_IDLE = 0.7f;
+	constexpr float ANIM_SPEED_SITTING_IDLE = 0.5f;
 	constexpr float ANIM_SPEED_WALK = 0.7f;
 	constexpr float ANIM_SPEED_RUN = 0.7f;
 	constexpr float ANIM_SPEED_JUMP = 0.7f;
 	constexpr float ANIM_SPEED_PUNCH = 0.6f;
 	constexpr float ANIM_SPEED_PUNCH_2 = 0.6f;
 	constexpr float ANIM_SPEED_PUNCH_3 = 0.5f;
-	constexpr float ANIM_SPEED_SCRATCH = 0.7f;
+	constexpr float ANIM_SPEED_SCRATCH = 0.5f;
 	constexpr float ANIM_SPEED_LOAF = 0.7f;
 	constexpr float ANIM_SPEED_GROOMING = 0.7f;
 
@@ -128,6 +128,8 @@ Player::Player(void)
 
 	// プレイヤー状態
 	// 初期化関数
+	stateCtrl_.initStateTable_[PLAYER_STATE_EVENT_SCRATCH] = InitEventScratch;
+	stateCtrl_.initStateTable_[PLAYER_STATE_EVENT_IDLE_SIT] = InitEventIdleSit;
 	stateCtrl_.initStateTable_[PLAYER_STATE_EVENT_IDLE] = InitEventIdle;
 	stateCtrl_.initStateTable_[PLAYER_STATE_EVENT_BEFOREATTACK] = InitEventBeforeAttack;
 	stateCtrl_.initStateTable_[PLAYER_STATE_EVENT_ATTACK] = InitEventAttack;
@@ -140,6 +142,8 @@ Player::Player(void)
 	stateCtrl_.initStateTable_[PLAYER_STATE_DEAD] = InitDead;
 	stateCtrl_.initStateTable_[PLAYER_STATE_END] = InitEnd;
 	// 更新関数
+	stateCtrl_.updateStateTable_[PLAYER_STATE_EVENT_SCRATCH] = UpdateEventIdleScratch;
+	stateCtrl_.updateStateTable_[PLAYER_STATE_EVENT_IDLE_SIT] = UpdateEventIdleSit;
 	stateCtrl_.updateStateTable_[PLAYER_STATE_EVENT_IDLE] = UpdateEventIdle;
 	stateCtrl_.updateStateTable_[PLAYER_STATE_EVENT_BEFOREATTACK] = UpdateEventBeforeAttack;
 	stateCtrl_.updateStateTable_[PLAYER_STATE_EVENT_ATTACK] = UpdateEventAttack;
@@ -352,7 +356,8 @@ void Player::Draw2D(void)
 	auto currentWave = WaveManager::GetInstance().GetCurrentWave();
 	if (currentWave != nullptr)
 	{
-		if (currentWave->GetState() == WaveBase::WAVE_STATE::EVENT)return;
+		if (currentWave->GetState() == WaveBase::WAVE_STATE::EVENT ||
+			currentWave->GetState() == WaveBase::WAVE_STATE::CLEARED)return;
 	}
 	else if (rats_[0]->GetState() == RAT_STATE_EVENT_RETREAT ||
 		rats_[0]->GetState() == RAT_STATE_EVENT_DOWN ||
@@ -411,6 +416,26 @@ void Player::ResetPlayerEvent(bool beforeAttack)
 	}
 }
 
+void Player::ResetPlayerFirstEvent(void)
+{
+	// 座標を初期化
+	transform_->pos_ = {};
+	MV1SetPosition(render3D_->GetHandle(), transform_->pos_);
+	MV1SetPosition(render3DShadow_->GetHandle(), { transform_->pos_.x,0.0f,transform_->pos_.z });
+
+	// 角度を初期化
+	transform_->angle_ = DEFAULT_ANGLE;
+
+	// 球の当たり判定を行わないようタグをNONEへ
+	sphereCollder_->SetCollisionTag(CollisionTag::NONE);
+
+	// 瞬きカウンター初期化
+	info_.changeCatCount = 0;
+
+	// 毛づくろい状態へ
+	ChangeState(PLAYER_STATE_EVENT_SCRATCH);
+}
+
 void Player::UpdateState(void)
 {
 	// Transformがなければ処理しない
@@ -422,6 +447,21 @@ void Player::UpdateState(void)
 		// 状態別更新
 		stateCtrl_.updateStateTable_[stateCtrl_.state_](*this);
 	}
+}
+
+void Player::InitEventScratch(Player& player)
+{
+	// 目のシェイプを初期化
+	MV1SetShapeRate(player.render3D_->GetHandle(), 13, 1.0f);
+	// 毛づくろいアニメーションを設定
+	player.animation_->Play(static_cast<int>(PLAYER_ANIMATION::SCRATCH),false);
+}
+
+void Player::InitEventIdleSit(Player& player)
+{
+
+	// 待機アニメーション(座り状態)を設定
+	player.animation_->Play(static_cast<int>(PLAYER_ANIMATION::SITTING_IDLE));
 }
 
 void Player::InitEventIdle(Player& player)
@@ -532,6 +572,21 @@ void Player::InitEnd(Player& player)
 {
 	// ゲームオーバーフラグを立てる
 	SceneManager::GetInstance()->TrueGameOver();
+}
+
+void Player::UpdateEventIdleScratch(Player& player)
+{
+	if (player.animation_->IsEnd())
+	{
+		// 待機状態へ
+		player.ChangeState(PLAYER_STATE_EVENT_IDLE_SIT);
+		// 目のシェイプを初期化
+		MV1SetShapeRate(player.render3D_->GetHandle(), 13, 0.0f);
+	}
+}
+
+void Player::UpdateEventIdleSit(Player& player)
+{
 }
 
 void Player::UpdateEventIdle(Player& player)

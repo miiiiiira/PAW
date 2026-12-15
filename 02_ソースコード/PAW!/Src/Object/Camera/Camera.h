@@ -51,6 +51,10 @@ public:
 	// Transform‚ð•Ô‚·
 	Transform* GetTransform(void) { return transform_; }
 
+	bool IsGoal(void){return goalPos_.x == transform_->pos_.x&&
+								goalPos_.y == transform_->pos_.y&&
+								goalPos_.z == transform_->pos_.z;}
+
 private:
 
 	// ’Ç]‘ÎÛ‚©‚çƒJƒƒ‰‚Ö‚Ì‘Š‘ÎÀ•W

@@ -320,14 +320,13 @@ void Rat::InitDead(Rat& rat)
 
 	// ƒlƒYƒ~‚ÌˆÚ“®‘¬“x‚ðÝ’è
 	rat.info_.moveSpeed_ = DEAD_MOVE_SPEED;
-
-	// ‰e‚ðÁ‚·
-	rat.render3DShadow_->SetIsDraw(false);
 }
 
 void Rat::InitEnd(Rat& rat)
 {
 	rat.render3D_->SetIsDraw(false);
+	// ‰e‚ðÁ‚·
+	rat.render3DShadow_->SetIsDraw(false);
 }
 
 void Rat::UpdateEventOrder(Rat& rat)

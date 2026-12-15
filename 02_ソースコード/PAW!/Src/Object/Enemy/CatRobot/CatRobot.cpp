@@ -213,6 +213,14 @@ void CatRobot::Draw2D(void)
 			true);
 	}
 
+	// イベントシーン時は描画を行わない
+	auto currentWave = WaveManager::GetInstance().GetCurrentWave();
+	if (currentWave != nullptr)
+	{
+		if (currentWave->GetState() == WaveBase::WAVE_STATE::EVENT||
+			currentWave->GetState() == WaveBase::WAVE_STATE::CLEARED)return;
+	}
+
 	// HP描画
 	// 猫ロボットテキスト
 	DrawRotaGraph(
