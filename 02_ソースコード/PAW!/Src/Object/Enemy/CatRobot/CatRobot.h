@@ -96,6 +96,10 @@ private:
 	static void InitAttack5(CatRobot& catRobot);			// ナイフ攻撃上下
 	static void InitAttack6(CatRobot& catRobot);			/// お皿攻撃左右(ランダム)
 	static void InitAttack7(CatRobot& catRobot);			/// お皿攻撃上下(ランダム)
+	static void InitAttack8(CatRobot& catRobot);			/// お皿攻撃-+(L字)
+	static void InitAttack9(CatRobot& catRobot);			/// お皿攻撃++(L字)
+	static void InitAttack10(CatRobot& catRobot);			// ナイフ攻撃-+(L字)
+	static void InitAttack11(CatRobot& catRobot);			// ナイフ攻撃++(L字)
 	static void InitAttackEnd(CatRobot& catRobot);			// 攻撃終了
 	// 状態別更新
 	static void UpdateAttackSelect(CatRobot& catRobot);		// 攻撃選択
@@ -106,6 +110,10 @@ private:
 	static void UpdateAttack5(CatRobot& catRobot);			// ナイフ攻撃上下
 	static void UpdateAttack6(CatRobot& catRobot);			// お皿攻撃左右(ランダム)
 	static void UpdateAttack7(CatRobot& catRobot);			// お皿攻撃上下(ランダム)
+	static void UpdateAttack8(CatRobot& catRobot);			// お皿攻撃-+(L字)
+	static void UpdateAttack9(CatRobot& catRobot);			// お皿攻撃++(L字)
+	static void UpdateAttack10(CatRobot& catRobot);			// ナイフ攻撃-+(L字)
+	static void UpdateAttack11(CatRobot& catRobot);			// ナイフ攻撃++(L字)
 	static void UpdateAttackEnd(CatRobot& catRobot);		// 攻撃終了
 	// 攻撃状態を変更させる
 	void ChangeAttackState(CAT_ROBOT_ATTACK_STATE state);
@@ -131,12 +139,18 @@ private:
 	// 攻撃1のコンポーネント
 	void Attack1Component(ATTACK1_TAG tag, int useNum);
 
-	// 攻撃4の初期化処理
-	void InitUseAttack4(void);
-	// 攻撃5の初期化処理
-	void InitUseAttack5(void);
+	// 攻撃4のコンポーネント
+	void ComponentAttack4(void);
+	// 攻撃5のコンポーネント
+	void ComponentAttack5(void);
+	// 攻撃10のコンポーネント
+	void ComponentAttack10(void);
+	// 攻撃11のコンポーネント
+	void ComponentAttack11(void);
 	// 攻撃4,5のコンポーネント
-	void Attack4Attack5Component(int useNum);
+	void CutleryComponent(int useNum);
+	// カトラリーの初期化処理
+	void CutleryInit(int useNum);
 
 	// 無敵時間を更新
 	void UpdateInvincible(void);
@@ -157,12 +171,27 @@ private:
 	void ResetPlateAttackPos(bool leftRight, bool random);	// 座標決め
 	int FixsedPlateIdleTime(bool leftRight, int num);		// 固定待ち時間を決める
 	float FixsedPlateMoveSpeed(bool leftRight);				// 固定待ち移動速度確認
-	int RandomPlateIdleTime(bool leftRight);				// ランダムな待ち時間を決める
-	float RandomPlateMoveSpeed(bool leftRight);				// ランダムな移動速度確認
-	VECTOR SelectAttackDir(bool leftRight);					// 向き決め
 
 	// 攻撃4,5（カトラリー攻撃）
+	void UpdateCutleryAttack(void);					// カトラリー攻撃更新処理
 	void ResetCutleryAttackPos(bool leftRight);		// 座標決め
+
+	// 攻撃6,7（お皿のランダム攻撃）
+	int RandomPlateIdleTime(bool leftRight);				// ランダムな待ち時間を決める
+	float RandomPlateMoveSpeed(bool leftRight);				// ランダムな移動速度確認
+
+	// 攻撃8,9（お皿のL字攻撃）
+	void ResetPlateAttackLShapePos(bool plusMines);			// 座標決め
+	int LShapePlateIdleTime(bool plusMines, int num);		// L字待ち時間を決める
+	float LShapePlateMoveSpeed(bool plusMines);				// L字待ち移動速度確認
+	
+	// 攻撃10,11（カトラリーのL字攻撃）
+	void ResetCutleryAttackLShapePos(bool plusMines);		// 座標決め
+	int LShapeCutleryIdleTime(bool plusMines, int num);		// L字待ち時間を決める
+	float LShapeCutleryMoveSpeed(bool plusMines);			// L字待ち移動速度確認
+
+	// 攻撃向き決め
+	VECTOR SelectAttackDir(bool leftRight);					
 
 	// ダメージを与える
 	void SetDamage(void);
@@ -188,8 +217,8 @@ private:
 	std::vector<Attack1*> attack1_;		// 攻撃1
 	std::vector<Attack1*> useAttack1_;	// 使用する攻撃1
 	std::vector<PlateAttack*> plateAttack_;	// 攻撃2,3
+	std::vector<CutleryAttack*> useCutleryAttack_;// 使用する攻撃4,5
 	std::vector<CutleryAttack*> cutleryAttack_;// 攻撃4,5
-	std::vector<CutleryAttack*> useCutleryAttack_;// 攻撃4,5
 
 	// プレイヤーTransform
 	const Transform* playerTransform_ = nullptr;
@@ -211,6 +240,12 @@ private:
 	// 攻撃6,7（お皿のランダム攻撃）
 	PlateRandomAttckData attack6Data_;
 	PlateRandomAttckData attack7Data_;
+	// 攻撃8,9（お皿のL字攻撃）
+	PlateAttckData attack8Data_;
+	PlateAttckData attack9Data_;
+	// 攻撃10,11（カトラリー攻撃）
+	CutleryAttackData attack10Data_;
+	CutleryAttackData attack11Data_;
 
 	// 猫ロボットUI情報
 	CatRobotUiInfo uiInfo_;

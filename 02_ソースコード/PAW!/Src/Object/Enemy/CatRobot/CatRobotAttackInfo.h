@@ -17,6 +17,10 @@ struct CatRobotAttackData
 	float probabilityAttack5_;	// ƒJƒgƒ‰ƒŠ[UŒ‚ã‰º
 	float probabilityAttack6_;	// ‚¨MUŒ‚¶‰E(ƒ‰ƒ“ƒ_ƒ€)
 	float probabilityAttack7_;	// ‚¨MUŒ‚ã‰º(ƒ‰ƒ“ƒ_ƒ€)
+	float probabilityAttack8_;	// ‚¨MUŒ‚-+(Lš)
+	float probabilityAttack9_;	// ‚¨MUŒ‚++(Lš)
+	float probabilityAttack10_;	// ‚¨MUŒ‚++(Lš)
+	float probabilityAttack11_;	// ‚¨MUŒ‚++(Lš)
 };
 
 // ”Lƒƒ{ƒbƒg‚ÌUŒ‚î•ñ
@@ -130,4 +134,28 @@ namespace Attack6Table
 namespace Attack7Table
 {
 	extern const std::unordered_map<WAVE_TAG, PlateRandomAttckData> Table;
+}
+
+// Lš‚¨MUŒ‚
+// -*
+namespace Attack8Table
+{
+	extern const std::unordered_map<WAVE_TAG, PlateAttckData> Table;
+}
+// ++
+namespace Attack9Table
+{
+	extern const std::unordered_map<WAVE_TAG, PlateAttckData> Table;
+}
+
+// LšƒJƒgƒ‰ƒŠ[UŒ‚
+// -+
+namespace Attack10Table
+{
+	extern const std::unordered_map<WAVE_TAG, CutleryAttackData> Table;
+}
+// ++
+namespace Attack11Table
+{
+	extern const std::unordered_map<WAVE_TAG, CutleryAttackData> Table;
 }
