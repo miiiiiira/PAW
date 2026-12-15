@@ -33,7 +33,11 @@ namespace SoundTable_Game
 {
 	const std::unordered_map<SoundID, SoundData> Table =
 	{
-		{ SoundID::BGM_GAME,		{"Data/Sound/Game/BGM_GAME.mp3",		SoundType::BGM, 200, 0.0f ,0.0f} },
+		{ SoundID::BGM_GAME_1,		{"Data/Sound/Game/BGM_GAME.mp3",		SoundType::BGM, 180, 0.0f ,0.0f} },
+		{ SoundID::BGM_GAME_2,		{"Data/Sound/Game/BGM_GAME.mp3",		SoundType::BGM, 180, 0.0f ,0.0f} },
+		{ SoundID::BGM_GAME_3,		{"Data/Sound/Game/BGM_GAME.mp3",		SoundType::BGM, 180, 0.0f ,0.0f} },
+		{ SoundID::BGM_GAME_4,		{"Data/Sound/Game/BGM_GAME.mp3",		SoundType::BGM, 180, 200.0f ,0.9f} },
+
 		{ SoundID::BGM_RAT_EVENT,	{"Data/Sound/Game/BGM_RAT_EVENT.mp3",	SoundType::BGM, 200, 0.0f ,0.0f} },
 
 		{ SoundID::SE_JUMP,			{"Data/Sound/Game/Player/SE_JUMP.mp3",			SoundType::SE_2D, 200, 0.0f ,0.0f} },

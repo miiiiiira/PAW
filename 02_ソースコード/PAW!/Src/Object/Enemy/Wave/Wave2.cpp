@@ -123,7 +123,7 @@ bool Wave2::CheckEventClear(void)
 		allClear)
 	{
 		// BGM‚ð–Â‚ç‚·
-		AudioManager::GetInstance()->PlayBGM(SoundID::BGM_GAME, true);
+		AudioManager::GetInstance()->PlayBGM(SoundID::BGM_GAME_2, true);
 		return true;
 	}
 

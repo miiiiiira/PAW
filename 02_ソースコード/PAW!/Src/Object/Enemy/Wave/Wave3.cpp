@@ -154,7 +154,7 @@ bool Wave3::CheckEventClear(void)
 		allClear)
 	{
 		// BGM‚ð–Â‚ç‚·
-		AudioManager::GetInstance()->PlayBGM(SoundID::BGM_GAME, true);
+		AudioManager::GetInstance()->PlayBGM(SoundID::BGM_GAME_3, true);
 		return true;
 	}
 
