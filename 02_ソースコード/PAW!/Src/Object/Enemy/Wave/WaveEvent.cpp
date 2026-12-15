@@ -20,8 +20,8 @@ namespace
 	constexpr int ALPHA_SUB_STEP = 5;	// アルファ値の減量
 
 	// イベントシーン時のカメラ座標
-	static constexpr VECTOR EVENT_CAMERA_POS_FINAL = { 90.0f,155.0f,-180.0f };
-	static constexpr VECTOR EVENT_CAMERA_ANGLE_FINAL =
+	static constexpr VECTOR EVENT_CAMERA_POS_1 = { 90.0f,155.0f,-180.0f };
+	static constexpr VECTOR EVENT_CAMERA_ANGLE_1 =
 	{ 5.0f * DX_PI_F / 180.0f, -10.0f * DX_PI_F / 180.0f,0.0f };
 }
 
@@ -262,8 +262,8 @@ void WaveEvent::ChangeInit(void)
 		// カメラのモード変更
 		camera_->ChangeMode(
 			Camera::MODE::FIXED,
-			EVENT_CAMERA_POS_FINAL,
-			EVENT_CAMERA_ANGLE_FINAL);
+			EVENT_CAMERA_POS_1,
+			EVENT_CAMERA_ANGLE_1);
 		break;
 
 	case WaveBase::WAVE_STATE::RAT:

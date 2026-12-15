@@ -4,6 +4,7 @@
 enum class WAVE_TAG
 {
 	NONE,
+	WAVE_FIRST_EVENT,
 	WAVE_1,
 	WAVE_2,
 	WAVE_3,

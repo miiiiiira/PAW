@@ -8,7 +8,7 @@ public:
 	WaveEvent(void);            // コンストラクタ
 	~WaveEvent(void)override;   // デストラクタ
 
-	void Update(void)override;    // 描画
+	void Update(void)override;  // 更新
 	void Draw(void)override;    // 描画
 
 protected:

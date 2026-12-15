@@ -30,6 +30,7 @@
 #include "../../../Object/Enemy/Wave/WaveEvent.h"
 #include "../../../Object/UI/DangerIndicator/DangerIndicator.h"
 #include "../../../Graphics/EffectResManager.h"
+#include "../../../Object/Enemy/Wave/WaveFirstEvent.h"
 
 #include "GameScene.h"
 
@@ -65,6 +66,7 @@ void GameScene::Init(void)
 
 	// ウェーブの作成・各ウェーブの追加
 	WaveManager::CreateInstance();
+	WaveManager::GetInstance().AddWave(std::make_unique<WaveFirstEvent>(), player, rats, catRobot, camera);
 	WaveManager::GetInstance().AddWave(std::make_unique<Wave1>(), player, rats, catRobot, camera);
 	WaveManager::GetInstance().AddWave(std::make_unique<Wave2>(), player, rats, catRobot, camera);
 	WaveManager::GetInstance().AddWave(std::make_unique<Wave3>(), player, rats, catRobot, camera);
