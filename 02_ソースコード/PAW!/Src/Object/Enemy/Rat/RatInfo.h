@@ -10,6 +10,7 @@ typedef void(*ratStateFunction)(Rat&);
 // ネズミの状態
 enum RAT_STATE
 {
+	RAT_STATE_EVENT_ORDER,		// イベントシーン時の移動
 	RAT_STATE_EVENT_MOVE,		// イベントシーン時の移動
 	RAT_STATE_EVENT_IDLE,		// イベントシーン時の移動
 	RAT_STATE_EVENT_DOWN,		// イベントシーン時の倒れる

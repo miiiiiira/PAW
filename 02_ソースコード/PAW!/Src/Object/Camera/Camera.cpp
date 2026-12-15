@@ -13,6 +13,9 @@ namespace
 {
 	// カメラの半径
 	constexpr float CAMERA_RADIUS = 10.0f;
+
+	// イージングの補間係数
+	constexpr float COEFFICIENT = 0.09f;
 }
 
 void Camera::Init(void)
@@ -42,6 +45,10 @@ void Camera::Update(void)
 		break;
 
 	case Camera::MODE::FREE:
+		break;
+
+	case Camera::MODE::FIXED_EASING:
+		UpdateEasingFixed();
 		break;
 
 	case Camera::MODE::CATROBOT:
@@ -83,6 +90,10 @@ void Camera::SetBeforeDraw(void)
 		SetBeforeDrawFree();
 		break;
 
+	case Camera::MODE::FIXED_EASING:
+		SetBeforeDrawFixedPoint();
+		break;
+
 	case Camera::MODE::CATROBOT:
 		SetBeforeDrawFollow();
 		break;
@@ -101,10 +112,10 @@ void Camera::SetBeforeDraw(void)
 	Effekseer_Sync3DSetting();
 }
 
-void Camera::ChangeMode(MODE mode, VECTOR pos, VECTOR angle)
+void Camera::ChangeMode(MODE mode, VECTOR pos, VECTOR angle, float easeTime)
 {
 	// 同じモードであれば処理を行わない
-	if (mode_ == mode)return;
+	if (mode_ == mode && mode_ != Camera::MODE::FIXED_EASING)return;
 
 	mode_ = mode;
 
@@ -116,6 +127,13 @@ void Camera::ChangeMode(MODE mode, VECTOR pos, VECTOR angle)
 		break;
 
 	case Camera::MODE::FREE:
+		break;
+
+	case Camera::MODE::FIXED_EASING:
+		easeTime_ = 0;
+		goalPos_ = pos;
+		goalAngle_ = angle;
+		easeTimeMax_ = easeTime;
 		break;
 
 	case Camera::MODE::CATROBOT:
@@ -134,6 +152,31 @@ void Camera::ChangeMode(MODE mode, VECTOR pos, VECTOR angle)
 	case Camera::MODE::NONE:
 	default:
 		break;
+	}
+}
+
+void Camera::UpdateEasingFixed(void)
+{
+	easeTime_++;
+	if (easeTime_ >= easeTimeMax_)
+	{
+		// 時間になったら目標座標にぴったり合わせる
+		transform_->pos_ = goalPos_;
+		// 時間になったら目標角度にぴったり合わせる
+		transform_->angle_ = goalAngle_;
+
+	}
+	else
+	{
+		// 座標の補間
+		transform_->pos_.x = SineInOut(easeTime_, easeTimeMax_, transform_->pos_.x, goalPos_.x);
+		transform_->pos_.y = SineInOut(easeTime_, easeTimeMax_, transform_->pos_.y, goalPos_.y);
+		transform_->pos_.z = SineInOut(easeTime_, easeTimeMax_, transform_->pos_.z, goalPos_.z);
+
+		// 角度の補間
+		transform_->angle_.x = SineInOut(easeTime_, easeTimeMax_, transform_->angle_.x, goalAngle_.x);
+		transform_->angle_.y = SineInOut(easeTime_, easeTimeMax_, transform_->angle_.y, goalAngle_.y);
+		transform_->angle_.z = SineInOut(easeTime_, easeTimeMax_, transform_->angle_.z, goalAngle_.z);
 	}
 }
 

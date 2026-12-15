@@ -89,6 +89,7 @@ Rat::Rat(void)
 {
 	// ネズミ状態
 	// 初期化関数
+	stateCtrl_.initStateTable_[RAT_STATE_EVENT_ORDER] = InitEventOrder;
 	stateCtrl_.initStateTable_[RAT_STATE_EVENT_MOVE] = InitEventMove;
 	stateCtrl_.initStateTable_[RAT_STATE_EVENT_IDLE] = InitEventIdle;
 	stateCtrl_.initStateTable_[RAT_STATE_EVENT_DOWN] = InitEventDown;
@@ -102,6 +103,7 @@ Rat::Rat(void)
 	stateCtrl_.initStateTable_[RAT_STATE_DEAD] = InitDead;
 	stateCtrl_.initStateTable_[RAT_STATE_END] = InitEnd;
 	// 更新関数
+	stateCtrl_.updateStateTable_[RAT_STATE_EVENT_ORDER] = UpdateEventOrder;
 	stateCtrl_.updateStateTable_[RAT_STATE_EVENT_MOVE] = UpdateEventMove;
 	stateCtrl_.updateStateTable_[RAT_STATE_EVENT_IDLE] = UpdateEventIdle;
 	stateCtrl_.updateStateTable_[RAT_STATE_EVENT_DOWN] = UpdateEventDown;
@@ -230,6 +232,12 @@ void Rat::UpdateState(void)
 	}
 }
 
+void Rat::InitEventOrder(Rat& rat)
+{
+	// 待機アニメーション再生
+	rat.animation_->Play(static_cast<int>(RAT_ANIMATION::IDLE));
+}
+
 void Rat::InitEventMove(Rat& rat)
 {
 	// 移動アニメーション再生
@@ -312,14 +320,31 @@ void Rat::InitDead(Rat& rat)
 
 	// ネズミの移動速度を設定
 	rat.info_.moveSpeed_ = DEAD_MOVE_SPEED;
-
-	// 影を消す
-	rat.render3DShadow_->SetIsDraw(false);
 }
 
 void Rat::InitEnd(Rat& rat)
 {
 	rat.render3D_->SetIsDraw(false);
+	// 影を消す
+	rat.render3DShadow_->SetIsDraw(false);
+}
+
+void Rat::UpdateEventOrder(Rat& rat)
+{
+	rat.info_.eventIdleTime_++;
+
+	if (rat.info_.eventAnimation_ != RAT_ANIMATION::MAX &&
+		rat.info_.eventIdleTime_ > rat.info_.eventAnimationChangeTime_)
+	{
+		// 待機アニメーション再生
+		rat.animation_->Play(static_cast<int>(rat.info_.eventAnimation_), rat.info_.isAnimationLoop_);
+		rat.info_.eventAnimation_ = RAT_ANIMATION::MAX;
+	}
+	else if (rat.animation_->IsEnd())
+	{
+		// 待機アニメーション再生
+		rat.animation_->Play(static_cast<int>(RAT_ANIMATION::IDLE));
+	}
 }
 
 void Rat::UpdateEventMove(Rat& rat)
@@ -604,6 +629,36 @@ void Rat::ResetRat(VECTOR pos, RAT_ANIMATION anim, int eventAnimationChangeTime,
 
 	// イベントシーン用にする
 	ChangeState(RAT_STATE_EVENT_MOVE);
+}
+
+void Rat::ResetRatFirstEvent(VECTOR pos, RAT_ANIMATION anim, int eventAnimationChangeTime, bool isLoop)
+{
+	// 指定の座標を設定
+	transform_->pos_ = pos;
+
+	// イベントシーン時の待機アニメーションを設定
+	info_.eventAnimation_ = anim;
+
+	// イベントシーン時の待機時間を設定
+	info_.eventAnimationChangeTime_ = eventAnimationChangeTime;
+
+	// アニメーションをループさせるかどうかを設定
+	info_.isAnimationLoop_ = isLoop;
+
+	// HPを初期化
+	info_.hp_ = 1;
+
+	// 向きを設定
+	info_.moveDir_ = { 0.0f,0.0f,-1.0f };
+	transform_->angle_.y = atan2f(info_.moveDir_.x, info_.moveDir_.z);
+	transform_->angle_.y += DX_PI_F;
+
+	// 描画フラグをtrueにする
+	render3D_->SetIsDraw(true);
+	render3DShadow_->SetIsDraw(true);
+
+	// 最終イベントシーン用にする
+	ChangeState(RAT_STATE_EVENT_ORDER);
 }
 
 void Rat::ResetRatEvent(VECTOR pos)

@@ -15,10 +15,11 @@ public:
 	enum class MODE
 	{
 		NONE,
-		FIXED,		// 固定カメラ
-		FREE,		// フリーカメラ
-		CATROBOT,	// 猫ロボットに追従
-		FOLLOW,		// 指定の物体に追従
+		FIXED,			// 固定カメラ
+		FIXED_EASING,	// 固定カメラ補間付き
+		FREE,			// フリーカメラ
+		CATROBOT,		// 猫ロボットに追従
+		FOLLOW,			// 指定の物体に追従
 	};
 
 public:
@@ -41,7 +42,7 @@ public:
 	void SetBeforeDraw(void);
 
 	// モード変更
-	void ChangeMode(MODE mode, VECTOR pos = {}, VECTOR angle = {});
+	void ChangeMode(MODE mode, VECTOR pos = {}, VECTOR angle = {}, float easeTime = 0);
 
 	// 追従対象
 	void SetTarget(Transform* targetTransform) { targetTransform_ = targetTransform; }
@@ -49,6 +50,10 @@ public:
 
 	// Transformを返す
 	Transform* GetTransform(void) { return transform_; }
+
+	bool IsGoal(void){return goalPos_.x == transform_->pos_.x&&
+								goalPos_.y == transform_->pos_.y&&
+								goalPos_.z == transform_->pos_.z;}
 
 private:
 
@@ -90,18 +95,23 @@ private:
 	// Transform
 	Transform* transform_ = nullptr;
 
+
 	// 追従対象Transform
 	Transform* targetTransform_ = nullptr;
 
 	// 猫ロボット
 	CatRobot* catRobot_ = nullptr;
 private:
-
 	// カメラのモード
 	MODE mode_ = MODE::NONE;
 
 	// 追従対象の座標
 	VECTOR targetPos_ = {};
+
+	// 目標座標
+	VECTOR goalPos_ = {};
+	// 目標角度
+	VECTOR goalAngle_ = {};
 
 	// マウス画像
 	int mousePosX_ = 0;
@@ -110,8 +120,13 @@ private:
 	// 移動時の上下揺らし用カウント
 	float angleMoveCount = 0.0f;
 
-private:
+	// 補間用カウント
+	float easeTime_ = 0;	
+	float easeTimeMax_ = 0;	
 
+private:
+	// 固定カメラの更新処理
+	void UpdateEasingFixed(void);
 	// フォローモードの更新処理
 	void UpdateFollowTarget(void);
 	void UpdateFollowCatRobot(void);

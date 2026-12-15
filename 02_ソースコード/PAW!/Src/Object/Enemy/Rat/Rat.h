@@ -47,6 +47,7 @@ public:
 
 	// 敵のパラメータをリセットする
 	void ResetRat(VECTOR pos, RAT_ANIMATION anim = RAT_ANIMATION::MAX, int eventAnimationChangeTime = 0, bool isLoop = true);
+	void ResetRatFirstEvent(VECTOR pos, RAT_ANIMATION anim, int eventAnimationChangeTime = 0, bool isLoop = true);
 	void ResetRatEvent(VECTOR pos);
 	void SetEventEndPos(VECTOR pos);	// 座標のみ
 
@@ -62,6 +63,7 @@ private:
 
 	// 行動状態
 	// 状態別初期化
+	static void InitEventOrder(Rat& rat);	// イベントシーン時のオーダー
 	static void InitEventMove(Rat& rat);	// イベントシーン時の移動
 	static void InitEventIdle(Rat& rat);	// イベントシーン時の待機
 	static void InitEventDown(Rat& rat);	// イベントシーン時の倒れる
@@ -75,6 +77,7 @@ private:
 	static void InitDead(Rat& rat);			// 死亡
 	static void InitEnd(Rat& rat);			// 終了
 	// 状態別更新
+	static void UpdateEventOrder(Rat& rat);	// イベントシーン時のオーダー
 	static void UpdateEventMove(Rat& rat);	// イベントシーン時の移動
 	static void UpdateEventIdle(Rat& rat);	// イベントシーン時の待機
 	static void UpdateEventDown(Rat& rat);	// イベントシーン時の倒れる
@@ -138,7 +141,7 @@ private:
 
 	// エフェクトの座標を更新
 	void UpdateEffectPosition(void);
-	
+
 	// 移動処理
 	void Move(void);
 
