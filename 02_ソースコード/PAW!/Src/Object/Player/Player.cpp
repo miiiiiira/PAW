@@ -57,7 +57,11 @@ namespace
 
 	constexpr float HIT_ATTACK_FRAME = 3.0f;	// 攻撃が当たるアニメーションフレーム
 	constexpr float ASSIST_RANGE = 300.0f;		// プレイヤー周辺の円半径
+	
 	constexpr float ASSIST_ANGLE = 120.0f;		// 補正可能角度
+
+	// ジャンプ先行入力の猶予(フレーム)
+	constexpr int JUMP_BUFFER_FRAME = 6;   
 
 	// アニメーション設定
 	constexpr float ANIM_SPEED_STANDING_IDLE = 0.5f;
@@ -342,6 +346,9 @@ void Player::Update(void)
 
 	// 死亡座標へ到達しているか
 	IsReachedDeadPos();
+
+	// ジャンプの専攻入力受付
+	UpdateJumpBuffer();
 
 	// 座標を範囲内に収める
 	ClampPosition();
@@ -635,10 +642,11 @@ void Player::UpdateIdle(Player& player)
 		return;
 	}
 
-	// ジャンプボタンを押されたかつ、ジャンプ中ではなかったら
-	if (InputManager::GetInstance()->JumpButton() &&
-		!player.info_.isJump_)
+	// ジャンプができる状態であれば
+	if (player.IsJumpRequested())
 	{
+		// 先行入力カウントを初期化
+		player.info_.jumpBufferCount_ = 0;   
 		// ジャンプ状態へ
 		player.ChangeState(PLAYER_STATE_JUMP);
 		return;
@@ -687,10 +695,11 @@ void Player::UpdateMove(Player& player)
 		return;
 	}
 
-	// ジャンプボタンを押されたかつ、ジャンプ中ではなかったら
-	if (InputManager::GetInstance()->JumpButton() &&
-		!player.info_.isJump_)
+	// ジャンプができる状態であれば
+	if (player.IsJumpRequested())
 	{
+		// 先行入力カウントを初期化
+		player.info_.jumpBufferCount_ = 0;
 		// ジャンプ状態へ
 		player.ChangeState(PLAYER_STATE_JUMP);
 		return;
@@ -724,10 +733,11 @@ void Player::UpdateAttack(Player& player)
 		return;
 	}
 
-	// ジャンプボタンを押されたかつ、ジャンプ中ではなかったら
-	if (InputManager::GetInstance()->JumpButton() &&
-		!player.info_.isJump_)
+	// ジャンプができる状態であれば
+	if (player.IsJumpRequested())
 	{
+		// 先行入力カウントを初期化
+		player.info_.jumpBufferCount_ = 0;
 		// ジャンプ状態へ
 		player.ChangeState(PLAYER_STATE_JUMP);
 		return;
@@ -1327,6 +1337,27 @@ void Player::IsReachedDeadPos(void)
 		// 待機状態へ
 		ChangeState(PLAYER_STATE_IDLE);
 	}
+}
+
+void Player::UpdateJumpBuffer(void)
+{
+	// ジャンプボタンが押されていたら
+	if (InputManager::GetInstance()->JumpButton())
+	{
+		// カウントを初期化
+		info_.jumpBufferCount_ = JUMP_BUFFER_FRAME;
+	}
+	else if (info_.jumpBufferCount_ > 0)
+	{
+		// カウントを減らす
+		info_.jumpBufferCount_--;
+	}
+}
+
+bool Player::IsJumpRequested(void)
+{
+	// 先行入力カウントがあるかつ、地面についていたらtrue
+	return info_.jumpBufferCount_ > 0 && !info_.isJump_;
 }
 
 void Player::RotAngle(void)

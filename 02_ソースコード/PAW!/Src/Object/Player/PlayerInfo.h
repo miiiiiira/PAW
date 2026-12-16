@@ -109,6 +109,8 @@ struct PlayerInfo
 	bool isJump_ = false;	// ジャンプをしている最中かどうか
 	bool isAvoid_ = false;	// 回避をしている最中かどうか
 
+	int jumpBufferCount_ = 0;	// ジャンプの猶予カウント
+
 	int avoidCoolTime_ = 0;	// 回避クールタイム
 
 	VECTOR avoidPos_ = {};	// 回避先の座標

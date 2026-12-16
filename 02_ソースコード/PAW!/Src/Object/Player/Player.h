@@ -137,6 +137,10 @@ private:
 	void Move(void);				// 移動処理
 	void IsReachedDeadPos(void);	// 死亡座標へ到達しているか
 
+	// ジャンプ系
+	void UpdateJumpBuffer(void);	// ジャンプボタンの入力を受け付ける
+	bool IsJumpRequested(void);		// ジャンプが可能な状態か
+
 	// 角度処理
 	void RotAngle(void);
 
