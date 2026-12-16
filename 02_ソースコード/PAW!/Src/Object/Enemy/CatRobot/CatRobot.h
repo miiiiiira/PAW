@@ -66,6 +66,9 @@ public:
 	// 猫ロボットのステータスを現在ウェーブに合う設定にしなおす
 	void SetCatRobotData(void);
 
+	int GetUsePlateNum(void) const { return info_.usePlateNum_; }
+	const std::vector<CutleryAttack*>& GetUseCutleryAttack(void) const { return useCutleryAttack_; }
+
 private:
 	// 状態別更新処理
 	void UpdateState(void);

@@ -76,18 +76,20 @@ void DangerIndicator::Update(void)
 	{
 	case CAT_ROBOT_ATTACK_2:
 	case CAT_ROBOT_ATTACK_3:
+	case CAT_ROBOT_ATTACK_6:
+	case CAT_ROBOT_ATTACK_7:
+	case CAT_ROBOT_ATTACK_8:
+	case CAT_ROBOT_ATTACK_9:
 		CheckPlateAttack();
 		break;
 
 	case CAT_ROBOT_ATTACK_4:
 	case CAT_ROBOT_ATTACK_5:
+	case CAT_ROBOT_ATTACK_10:
+	case CAT_ROBOT_ATTACK_11:
 		CheckCutleryAttack();
 		break;
 
-	case CAT_ROBOT_ATTACK_SELECT:
-	case CAT_ROBOT_ATTACK_1:
-	case CAT_ROBOT_ATTACK_END:
-	case CAT_ROBOT_ATTACK_MAX:
 	default:
 		break;
 	}
@@ -116,36 +118,41 @@ void DangerIndicator::Release(void)
 
 void DangerIndicator::CheckPlateAttack(void)
 {
-	// 表示が行われていたら
+	const auto& plates = catRobot_.GetPlateAttack();
+	const int useNum = catRobot_.GetUsePlateNum();
+
 	if (arrowType_ != ARROW_TYPE::ARROW_MAX)
 	{
 		bool isAllEnd = true;
-		for (const auto& plate : catRobot_.GetPlateAttack())
+
+		// 使用しているお皿の状態を見る
+		for (int i = 0; i < useNum; i++)
 		{
-			// 終了状態になっていなければ
-			if (plate->GetState() != PLATE_ATTACK_STATE_END)
-			{
-				// フラグ折る
-				isAllEnd = false;
+			// 終了していない処理を抜ける
+			if (plates[i]->GetState() != PLATE_ATTACK_STATE_END) 
+			{ 
+				isAllEnd = false; 
+				break; 
 			}
 		}
 
-		if (isAllEnd)
+		// すべて終了していれば
+		if (isAllEnd) 
 		{
-			// すべて終了状態であれば初期化
-			arrowType_ = ARROW_MAX;
-			alpha_ = 0;
+			// 初期化
+			arrowType_ = ARROW_MAX; 
+			alpha_ = 0; 
 		}
-
 		return;
 	}
 
 	bool isAllIdle = true;
-	for (int i = 1; i < catRobot_.GetPlateAttack().size(); i++)
+	// 使用しているお皿の状態を見る
+	for (int i = 1; i < useNum; i++)
 	{
-		if (catRobot_.GetPlateAttack()[i]->GetState() != PLATE_ATTACK_STATE_IDLE)
-		{
-			isAllIdle = false;
+		if (plates[i]->GetState() != PLATE_ATTACK_STATE_IDLE)
+		{ 
+			isAllIdle = false; break; 
 		}
 	}
 

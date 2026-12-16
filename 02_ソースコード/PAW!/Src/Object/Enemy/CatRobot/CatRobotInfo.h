@@ -99,6 +99,8 @@ struct CatRobotInfo
 	VECTOR startAngle_ = {};	// 角度補間の開始角度
 
 	int stunCameraEndCount_ = 0;	// カメラ終了のカウント
+
+	int usePlateNum_ = 0;	// 使用している皿の数
 };
 
 struct CatRobotUiInfo

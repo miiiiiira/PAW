@@ -217,7 +217,7 @@ void CatRobot::Draw2D(void)
 	auto currentWave = WaveManager::GetInstance().GetCurrentWave();
 	if (currentWave != nullptr)
 	{
-		if (currentWave->GetState() == WaveBase::WAVE_STATE::EVENT||
+		if (currentWave->GetState() == WaveBase::WAVE_STATE::EVENT ||
 			currentWave->GetState() == WaveBase::WAVE_STATE::CLEARED)return;
 	}
 
@@ -1116,7 +1116,7 @@ void CatRobot::ComponentAttack11(void)
 void CatRobot::CutleryComponent(int useNum)
 {
 	if (useNum <= 0) return;
-	if(cutleryAttack_.size() < useNum)
+	if (cutleryAttack_.size() < useNum)
 	{
 		int num = useNum - static_cast<int>(cutleryAttack_.size());
 
@@ -1131,23 +1131,11 @@ void CatRobot::CutleryComponent(int useNum)
 
 void CatRobot::CutleryInit(int useNum)
 {
-	// 数が一緒であれば処理を行わない
-	if (static_cast<int>(useCutleryAttack_.size()) == useNum)return;
-
-	// 必要な個数あれば
-	if (cutleryAttack_.size() >= useNum)
+	useCutleryAttack_.clear();
+	// 必要な個数分入れる
+	for (int i = 0; i < useNum && i < static_cast<int>(cutleryAttack_.size()); i++)
 	{
-		// 仕様決定した個数
-		int emplaseNum = 0;
-
-		for (auto attack : cutleryAttack_)
-		{
-			useCutleryAttack_.emplace_back(attack);
-			emplaseNum++;
-
-			// 仕様決定した個数が使用したい個数分に達したら処理終了
-			if (emplaseNum >= useNum)break;
-		}
+		useCutleryAttack_.emplace_back(cutleryAttack_[i]);
 	}
 }
 
@@ -1316,6 +1304,9 @@ void CatRobot::UpdatePlateAttack(void)
 
 void CatRobot::ResetPlateAttackPos(bool leftRight, bool random)
 {
+	// 使用する個数を設定
+	info_.usePlateNum_ = PLATE_FLYING_NUM;
+
 	// 左右指定で向きを出す
 	VECTOR dir = SelectAttackDir(leftRight);
 	VECTOR pos = {};
@@ -1327,7 +1318,7 @@ void CatRobot::ResetPlateAttackPos(bool leftRight, bool random)
 	float moveSpeed = 0;
 
 	// 攻撃数分回す
-	for (int i = 0; i < PLATE_FLYING_NUM; i++)
+	for (int i = 0; i < info_.usePlateNum_; i++)
 	{
 		// 左右移動なため
 		if (dir.x != 0.0f)
@@ -1442,6 +1433,9 @@ float CatRobot::RandomPlateMoveSpeed(bool leftRight)
 
 void CatRobot::ResetPlateAttackLShapePos(bool plusMines)
 {
+	// 使用する個数を設定
+	info_.usePlateNum_ = PLATE_FLYING_NUM_L;
+
 	// 左右指定で向きを出す
 	VECTOR dirA = SelectAttackDir(plusMines);
 	VECTOR dirB = {};
@@ -1463,7 +1457,7 @@ void CatRobot::ResetPlateAttackLShapePos(bool plusMines)
 	float diameter = PlateAttack::PLATE_RADIUS * 2;
 
 	// 攻撃数分回す
-	for (int i = 0; i < PLATE_FLYING_NUM; i++)
+	for (int i = 0; i < info_.usePlateNum_ / 2; i++)
 	{
 		// 左右移動なため
 		if (dirA.x != 0.0f)
@@ -1511,7 +1505,7 @@ void CatRobot::ResetPlateAttackLShapePos(bool plusMines)
 
 
 	// ５つ目以降
-	for (int j = 0; j < PLATE_FLYING_NUM; j++)
+	for (int j = 0; j < info_.usePlateNum_ / 2; j++)
 	{
 		// 左右移動なため
 		if (dirB.x != 0.0f)
@@ -1666,16 +1660,8 @@ void CatRobot::ResetCutleryAttackLShapePos(bool plusMines)
 			LShapeCutleryMoveSpeed(plusMines));
 	}
 
-	// 攻撃開始される座標を保存しておく(攻撃の中心)
-	if (plusMines)
-	{
-		pos.z = 0.0f;
-	}
-	else
-	{
-		pos.x = 0.0f;
-	}
-	info_.plateCutleryAttackPos_ = pos;
+	// 攻撃開始される座標を保存しておくL字の角
+	info_.plateCutleryAttackPos_ = VScale(VAdd(dirA, dirB), -PLATE_MOVE_DISTANCE);
 }
 
 int CatRobot::LShapeCutleryIdleTime(bool plusMines, int num)
