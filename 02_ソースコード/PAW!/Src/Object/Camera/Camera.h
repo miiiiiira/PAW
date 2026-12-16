@@ -51,9 +51,11 @@ public:
 	// Transformを返す
 	Transform* GetTransform(void) { return transform_; }
 
-	bool IsGoal(void){return goalPos_.x == transform_->pos_.x&&
-								goalPos_.y == transform_->pos_.y&&
-								goalPos_.z == transform_->pos_.z;}
+	bool IsGoal(void) {
+		return goalAngle_.x == transform_->angle_.x &&
+			goalAngle_.y == transform_->angle_.y &&
+			goalAngle_.z == transform_->angle_.z;
+	}
 
 private:
 
@@ -81,7 +83,7 @@ private:
 	static constexpr float PAD_SENSITIVITY = 0.03f;		// パッド
 
 	// デッドゾーン
-	static constexpr float DEAD_ZONE = 0.2f; 
+	static constexpr float DEAD_ZONE = 0.2f;
 
 	// 回転速度
 	static constexpr float START_DEG = 5.0f;	// 最小
@@ -121,8 +123,8 @@ private:
 	float angleMoveCount = 0.0f;
 
 	// 補間用カウント
-	float easeTime_ = 0;	
-	float easeTimeMax_ = 0;	
+	float easeTime_ = 0;
+	float easeTimeMax_ = 0;
 
 private:
 	// 固定カメラの更新処理
