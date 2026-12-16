@@ -50,4 +50,6 @@ struct Attack1Info
 	std::string modelPath_ = "Default"; // モデルパス
 
 	ATTACK1_TAG tag_ = ATTACK1_TAG::MAX;	// 野菜の種類タグ
+
+	bool isPlayEffect_ = false;	// エフェクトを再生するか
 };

@@ -42,6 +42,7 @@ void Attack1::Init(void)
 	// 移動方向初期化
 	info_.moveDir_ = MOVE_DIR;
 
+	info_.isPlayEffect_ = false;
 	// 終了状態へ
 	ChangeState(ATTACK1_STATE_END);
 }
@@ -99,7 +100,7 @@ void Attack1::UpdateState(void)
 
 void Attack1::InitIdle(Attack1& attack1)
 {
-	// 描画しない
+	// 描画
 	attack1.render3D_->SetIsDraw(true);
 }
 
@@ -107,56 +108,64 @@ void Attack1::InitMove(Attack1& attack1)
 {
 	// タグを攻撃へ
 	attack1.sphereCollder_->SetCollisionTag(CollisionTag::ENEMY_ATTACK);
+
+	// エフェクトを再生予定設定
+	attack1.info_.isPlayEffect_ = true;
 }
 
 void Attack1::InitEnd(Attack1& attack1)
 {
-	// エフェクト再生
-	switch (attack1.info_.tag_)
+	// 攻撃として動いた後の終了時のみエフェクト再生
+	if (attack1.info_.isPlayEffect_)
 	{
-	case ATTACK1_TAG::APPLE:
-		EffectResManager::GetInstance()->PlayEffect(
-			EFFECT_SCALE,
-			{},
-			attack1.transform_->pos_,
-			EffectResManager::TYPE::BREAK_APPLE);
-		break;
+		// エフェクト再生
+		switch (attack1.info_.tag_)
+		{
+		case ATTACK1_TAG::APPLE:
+			EffectResManager::GetInstance()->PlayEffect(
+				EFFECT_SCALE,
+				{},
+				attack1.transform_->pos_,
+				EffectResManager::TYPE::BREAK_APPLE);
+			break;
 
-	case ATTACK1_TAG::PEAR:
-		EffectResManager::GetInstance()->PlayEffect(
-			EFFECT_SCALE,
-			{},
-			attack1.transform_->pos_,
-			EffectResManager::TYPE::BREAK_PEAR);
-		break;
+		case ATTACK1_TAG::PEAR:
+			EffectResManager::GetInstance()->PlayEffect(
+				EFFECT_SCALE,
+				{},
+				attack1.transform_->pos_,
+				EffectResManager::TYPE::BREAK_PEAR);
+			break;
 
-	case ATTACK1_TAG::ONION:
-		EffectResManager::GetInstance()->PlayEffect(
-			EFFECT_SCALE,
-			{},
-			attack1.transform_->pos_,
-			EffectResManager::TYPE::BREAK_ONION);
-		break;
+		case ATTACK1_TAG::ONION:
+			EffectResManager::GetInstance()->PlayEffect(
+				EFFECT_SCALE,
+				{},
+				attack1.transform_->pos_,
+				EffectResManager::TYPE::BREAK_ONION);
+			break;
 
-	case ATTACK1_TAG::TOMATO:
-		EffectResManager::GetInstance()->PlayEffect(
-			EFFECT_SCALE,
-			{},
-			attack1.transform_->pos_,
-			EffectResManager::TYPE::BREAK_TOMATO);
-		break;
+		case ATTACK1_TAG::TOMATO:
+			EffectResManager::GetInstance()->PlayEffect(
+				EFFECT_SCALE,
+				{},
+				attack1.transform_->pos_,
+				EffectResManager::TYPE::BREAK_TOMATO);
+			break;
 
-	case ATTACK1_TAG::PEPPER:
-		EffectResManager::GetInstance()->PlayEffect(
-			EFFECT_SCALE,
-			{},
-			attack1.transform_->pos_,
-			EffectResManager::TYPE::BREAK_PEPPER);
-		break;
+		case ATTACK1_TAG::PEPPER:
+			EffectResManager::GetInstance()->PlayEffect(
+				EFFECT_SCALE,
+				{},
+				attack1.transform_->pos_,
+				EffectResManager::TYPE::BREAK_PEPPER);
+			break;
 
-	default:
-		break;
+		default:
+			break;
+		}
 	}
+	attack1.info_.isPlayEffect_ = false;
 
 	// タグをNONEへ
 	attack1.sphereCollder_->SetCollisionTag(CollisionTag::NONE);
