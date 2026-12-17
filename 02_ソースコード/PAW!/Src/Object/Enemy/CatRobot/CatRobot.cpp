@@ -65,10 +65,13 @@ namespace
 	constexpr int ATTACK_RAND_NUM = 10000;
 
 	// 攻撃画像座標
-	constexpr int ATTACK_CHANCE_SIZE_X = 512;
-	constexpr int ATTACK_CHANCE_SIZE_Y = 61;
-	constexpr int ATTACK_CHANCE_POS_X = Application::SCREEN_SIZE_X - ATTACK_CHANCE_SIZE_X / 2;
-	constexpr int ATTACK_CHANCE_POS_Y = ATTACK_CHANCE_SIZE_Y;
+	constexpr int ATTACK_CHANCE_SIZE_X = 650;
+	constexpr int ATTACK_CHANCE_SIZE_Y = 96;
+	constexpr int ATTACK_CHANCE_POS_X = Application::SCREEN_SIZE_X / 2;
+	constexpr int ATTACK_CHANCE_POS_Y = Application::SCREEN_SIZE_Y / 2 - ATTACK_CHANCE_SIZE_Y;
+	constexpr double ATTACK_CHANCE_EXRATE = 0.6;
+	constexpr int ATTACK_CHANCE_POS_X_2 = Application::SCREEN_SIZE_X - static_cast<int>(ATTACK_CHANCE_SIZE_X * ATTACK_CHANCE_EXRATE) / 2;
+	constexpr int ATTACK_CHANCE_POS_Y_2 = static_cast<int>(60 * ATTACK_CHANCE_EXRATE) + ATTACK_CHANCE_SIZE_Y;
 
 	// HP画像設定
 	// 猫ロボットテキスト画像
@@ -88,6 +91,10 @@ namespace
 	constexpr float HP_POS_X = Application::SCREEN_SIZE_X / 2 - HP_SIZE_X / 2;
 	constexpr float HP_POS_Y = CAT_ROBOT_TEXT_SIZE_Y + OFFSET__HP / 2;
 	constexpr float HP_POS_END_Y = HP_POS_Y + HP_SIZE_Y;
+
+	// アルファ値
+	constexpr int ALPHA_MAX = 255;
+	constexpr int ALPHA_STEP = 3;
 }
 
 CatRobot::CatRobot(void)
@@ -196,6 +203,9 @@ void CatRobot::Update(void)
 
 	// 無敵時間を更新
 	UpdateInvincible();
+
+	// アルファ値を更新
+	UpdateAlpha();
 }
 
 void CatRobot::Draw2D(void)
@@ -211,48 +221,11 @@ void CatRobot::Draw2D(void)
 	// フェードがされていたら描画を行わない
 	if (Fader::GetInstance()->GetState() != Fader::STATE::NONE)return;
 
-
-	// スタン中であれば
-	if (stateCtrl_.state_ == CAT_ROBOT_STATE_CHANCE &&
-		stateCtrl_.chanceState_ == CAT_ROBOT_CHANCE_STUN)
-	{
-		// 攻撃チャンス画像描画
-		DrawRotaGraph(
-			ATTACK_CHANCE_POS_X,
-			ATTACK_CHANCE_POS_Y,
-			1.0,
-			0.0,
-			uiInfo_.attackChanceImage_,
-			true);
-	}
-
 	// HP描画
-	// 猫ロボットテキスト
-	DrawRotaGraph(
-		CAT_ROBOT_TEXT_POS_X,
-		CAT_ROBOT_TEXT_POS_Y,
-		1.0,
-		0.0,
-		uiInfo_.catRobotTextImage_,
-		true);
+	DrawHP();
 
-	// HP背景
-	DrawRotaGraph(
-		HP_BASE_POS_X,
-		HP_BASE_POS_Y,
-		1.0,
-		0.0,
-		uiInfo_.hpBaseImage_,
-		true);
-
-	// HP
-	DrawExtendGraphF(
-		HP_POS_X,
-		HP_POS_Y,
-		HP_POS_X + (HP_SIZE_X / DEFAULT_HP) * info_.hp_,
-		HP_POS_END_Y,
-		uiInfo_.hpImage_,
-		true);
+	// 攻撃チャンス
+	DrawAttackChance();
 }
 
 void CatRobot::SetCatRobotData(void)
@@ -1206,6 +1179,37 @@ void CatRobot::UpdateInvincible(void)
 	}
 }
 
+void CatRobot::UpdateAlpha(void)
+{
+	// スタン中であればアルファ値を増やす
+	if (stateCtrl_.state_ == CAT_ROBOT_STATE_CHANCE &&
+		(stateCtrl_.chanceState_ == CAT_ROBOT_CHANCE_START ||
+			stateCtrl_.chanceState_ == CAT_ROBOT_CHANCE_STUN))
+	{
+		if (uiInfo_.alpha_ < ALPHA_MAX)
+		{
+			uiInfo_.alpha_ += ALPHA_STEP;
+			// 最大値を超えないようにする
+			if (uiInfo_.alpha_ > ALPHA_MAX)
+			{
+				uiInfo_.alpha_ = ALPHA_MAX;
+			}
+		}
+	}
+	else
+	{
+		if (uiInfo_.alpha_ > 0)
+		{
+			uiInfo_.alpha_ -= ALPHA_STEP;
+			// 最大値を超えないようにする
+			if (uiInfo_.alpha_ < 0)
+			{
+				uiInfo_.alpha_ = 0;
+			}
+		}
+	}
+}
+
 void CatRobot::Move(void)
 {
 	// 移動速度が0以下であれば処理を行わない
@@ -1977,4 +1981,68 @@ void CatRobot::OnCollision(Collider* other)
 	default:
 		break;
 	}
+}
+
+void CatRobot::DrawHP(void)
+{
+	// HP描画
+	// 猫ロボットテキスト
+	DrawRotaGraph(
+		CAT_ROBOT_TEXT_POS_X,
+		CAT_ROBOT_TEXT_POS_Y,
+		1.0,
+		0.0,
+		uiInfo_.catRobotTextImage_,
+		true);
+
+	// HP背景
+	DrawRotaGraph(
+		HP_BASE_POS_X,
+		HP_BASE_POS_Y,
+		1.0,
+		0.0,
+		uiInfo_.hpBaseImage_,
+		true);
+
+	// HP
+	DrawExtendGraphF(
+		HP_POS_X,
+		HP_POS_Y,
+		HP_POS_X + (HP_SIZE_X / DEFAULT_HP) * info_.hp_,
+		HP_POS_END_Y,
+		uiInfo_.hpImage_,
+		true);
+}
+
+void CatRobot::DrawAttackChance(void)
+{
+	// スタン中でなければ処理を行わない
+	if (stateCtrl_.state_ != CAT_ROBOT_STATE_CHANCE)return;
+
+	SetDrawBlendMode(DX_BLENDMODE_ALPHA, uiInfo_.alpha_);
+
+	// 攻撃チャンス画像描画
+	// スタンスタート中であれば
+	if (stateCtrl_.chanceState_ == CAT_ROBOT_CHANCE_START)
+	{
+		DrawRotaGraph(
+			ATTACK_CHANCE_POS_X,
+			ATTACK_CHANCE_POS_Y,
+			1.0,
+			0.0,
+			uiInfo_.attackChanceImage_,
+			true);
+	}
+	else if (stateCtrl_.chanceState_ == CAT_ROBOT_CHANCE_STUN)
+	{
+		DrawRotaGraph(
+			ATTACK_CHANCE_POS_X_2,
+			ATTACK_CHANCE_POS_Y_2,
+			ATTACK_CHANCE_EXRATE,
+			0.0,
+			uiInfo_.attackChanceImage_,
+			true);
+	}
+
+	SetDrawBlendMode(DX_BLENDMODE_NOBLEND, 0);
 }

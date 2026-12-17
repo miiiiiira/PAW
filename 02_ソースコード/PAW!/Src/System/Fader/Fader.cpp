@@ -147,6 +147,7 @@ void Fader::Draw(void)
 		break;
 	case Fader::TYPE::IRIS:
 	{
+		SetDrawBlendMode(DX_BLENDMODE_ALPHA, alpha_);
 		w = screenX / 2;
 		h = screenY / 2;
 
@@ -178,6 +179,7 @@ void Fader::Draw(void)
 			DrawExtendGraph(left, top, right, bottom, irisImg_, TRUE);
 			SetDrawMode(DX_DRAWMODE_NEAREST);
 		}
+		SetDrawBlendMode(DX_BLENDMODE_NOBLEND, 0);
 	}
 	break;
 	case Fader::TYPE::WIPE:

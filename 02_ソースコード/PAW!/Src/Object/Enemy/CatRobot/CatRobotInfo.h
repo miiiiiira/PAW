@@ -110,6 +110,8 @@ struct CatRobotUiInfo
 	int hpBaseImage_ = -1;			// HP背景
 	int hpImage_ = -1;				// HP
 	int attackChanceImage_ = -1;	// 攻撃チャンス画像
+
+	int alpha_ = 0;	// アルファ値
 };
 
 enum class CAT_ROBOT_ANIMATION

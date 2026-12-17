@@ -161,6 +161,9 @@ private:
 	// 無敵時間を更新
 	void UpdateInvincible(void);
 
+	// アルファ値更新
+	void UpdateAlpha(void);
+
 	// 移動処理
 	void Move(void);
 
@@ -211,6 +214,10 @@ private:
 
 	// 衝突判定の検知
 	void OnCollision(Collider* other) override;
+
+	// 描画系
+	void DrawHP(void);				// HP描画
+	void DrawAttackChance(void);	// 攻撃チャンス描画
 
 private:
 	// コンポーネント
