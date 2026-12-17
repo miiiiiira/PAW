@@ -66,12 +66,44 @@ void GameScene::Init(void)
 
 	// ウェーブの作成・各ウェーブの追加
 	WaveManager::CreateInstance();
-	WaveManager::GetInstance().AddWave(std::make_unique<WaveFirstEvent>(), player, rats, catRobot, camera);
-	WaveManager::GetInstance().AddWave(std::make_unique<Wave1>(), player, rats, catRobot, camera);
-	WaveManager::GetInstance().AddWave(std::make_unique<Wave2>(), player, rats, catRobot, camera);
-	WaveManager::GetInstance().AddWave(std::make_unique<Wave3>(), player, rats, catRobot, camera);
-	WaveManager::GetInstance().AddWave(std::make_unique<Wave4>(), player, rats, catRobot, camera);
-	WaveManager::GetInstance().AddWave(std::make_unique<WaveEvent>(), player, rats, catRobot, camera);
+
+	switch (SceneManager::GetInstance()->GetWaveTag())
+	{
+	case WAVE_TAG::WAVE_FIRST_EVENT:
+	case WAVE_TAG::WAVE_1:
+		WaveManager::GetInstance().AddWave(std::make_unique<WaveFirstEvent>(), player, rats, catRobot, camera);
+		WaveManager::GetInstance().AddWave(std::make_unique<Wave1>(), player, rats, catRobot, camera);
+		WaveManager::GetInstance().AddWave(std::make_unique<Wave2>(), player, rats, catRobot, camera);
+		WaveManager::GetInstance().AddWave(std::make_unique<Wave3>(), player, rats, catRobot, camera);
+		WaveManager::GetInstance().AddWave(std::make_unique<Wave4>(), player, rats, catRobot, camera);
+		WaveManager::GetInstance().AddWave(std::make_unique<WaveEvent>(), player, rats, catRobot, camera);
+		break;
+
+	case WAVE_TAG::WAVE_2:
+		WaveManager::GetInstance().AddWave(std::make_unique<Wave2>(), player, rats, catRobot, camera);
+		WaveManager::GetInstance().AddWave(std::make_unique<Wave3>(), player, rats, catRobot, camera);
+		WaveManager::GetInstance().AddWave(std::make_unique<Wave4>(), player, rats, catRobot, camera);
+		WaveManager::GetInstance().AddWave(std::make_unique<WaveEvent>(), player, rats, catRobot, camera);
+		break;
+
+	case WAVE_TAG::WAVE_3:
+		WaveManager::GetInstance().AddWave(std::make_unique<Wave3>(), player, rats, catRobot, camera);
+		WaveManager::GetInstance().AddWave(std::make_unique<Wave4>(), player, rats, catRobot, camera);
+		WaveManager::GetInstance().AddWave(std::make_unique<WaveEvent>(), player, rats, catRobot, camera);
+		break;
+
+	case WAVE_TAG::WAVE_4:
+		WaveManager::GetInstance().AddWave(std::make_unique<Wave4>(), player, rats, catRobot, camera);
+		WaveManager::GetInstance().AddWave(std::make_unique<WaveEvent>(), player, rats, catRobot, camera);
+		break;
+
+	case WAVE_TAG::NONE:
+	case WAVE_TAG::WAVE_EVENT:
+	case WAVE_TAG::MAX:
+		break;
+	default:
+		break;
+	}
 
 	// 危険表示器の初期化
 	indicator_->Init();

@@ -6,6 +6,7 @@
 #include <DxLib.h>
 #include "SceneTag.h"
 #include "../System/Fader/Fader.h" 
+#include "../Object/Enemy/Wave/WaveTag.h"
 
 class SceneBase;
 class Loading;
@@ -77,6 +78,9 @@ public:
 	// 現在のシーンタグを渡す
 	SCENE_TAG GetNowSceneTag(void) { return nowSceneTag_; }
 
+	void SetWaveTag(WAVE_TAG  tag) { waveTag_ = tag; }
+	WAVE_TAG GetWaveTag(void) { return waveTag_; }
+
 private:
 
 	// シーンマネージャーの状態
@@ -113,6 +117,9 @@ private:
 	bool isOver_ = false;
 
 	// 現在のシーンのタグを保持
-	SCENE_TAG nowSceneTag_ = SCENE_TAG::NONE;;
-	SCENE_TAG prevSceneTag_ = SCENE_TAG::NONE;;
+	SCENE_TAG nowSceneTag_ = SCENE_TAG::NONE;
+	SCENE_TAG prevSceneTag_ = SCENE_TAG::NONE;
+
+	// ウェーブのタグを保持
+	WAVE_TAG waveTag_ = WAVE_TAG::WAVE_FIRST_EVENT;
 };

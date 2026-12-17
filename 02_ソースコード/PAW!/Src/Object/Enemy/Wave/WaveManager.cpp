@@ -1,5 +1,7 @@
-#include "WaveManager.h"
 #include "../../../System/Fader/Fader.h"
+#include "../../../Scene/SceneManager.h"
+
+#include "WaveManager.h"
 
 WaveManager* WaveManager::instance_ = nullptr;
 
@@ -20,6 +22,8 @@ void WaveManager::AddWave(std::unique_ptr<WaveBase> wave, Player* player, std::v
 	{
 		// 最初のウェーブだったらウェーブ開始処理を行う
 		waves_.front()->StartInWave();
+		// ウェーブタグを保存する
+		SceneManager::GetInstance()->SetWaveTag(waves_.front()->GetWaveTag());
 	}
 }
 
@@ -46,6 +50,8 @@ void WaveManager::Update()
 			waveIsClear_ = true;
 			// 次のウェーブを開始させる
 			waves_[currentWaveIndex_]->StartInWave();
+			// ウェーブタグを保存する
+			SceneManager::GetInstance()->SetWaveTag(waves_[currentWaveIndex_]->GetWaveTag());
 		}
 	}
 }

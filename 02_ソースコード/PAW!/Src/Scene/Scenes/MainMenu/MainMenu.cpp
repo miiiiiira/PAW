@@ -11,6 +11,7 @@
 #include "../Game/GameScene.h"
 #include "../Title/TitleScene.h"
 #include "../../../Object/UI/Paw/Paw.h"
+#include "../../../Object/Enemy/Wave/WaveTag.h"
 
 #include "MainMenu.h"
 
@@ -178,6 +179,9 @@ void MainMenu::UpdateGameStart(void)
 
 		// BGMをフェードアウト
 		AudioManager::GetInstance()->StopBGM(true, 100);
+
+		// 最初のウェーブタグに設定
+		SceneManager::GetInstance()->SetWaveTag(WAVE_TAG::WAVE_FIRST_EVENT);
 
 		// ゲームシーンへ飛ばす
 		SceneManager::GetInstance()->NextChangeScene(std::make_shared<GameScene>(), SCENE_TAG::GAME, true);
