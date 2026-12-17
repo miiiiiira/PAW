@@ -18,6 +18,8 @@ namespace
 	constexpr float ANIM_SPEED_ORDER = 0.5f;
 	constexpr float ANIM_SPEED_SUPPORT = 0.5f;
 	constexpr float ANIM_SPEED_SUPPORT2 = 0.4f;
+	constexpr float ANIM_SPEED_ESCAPE = 0.4f;
+	constexpr float ANIM_SPEED_ESCAPE2 = 0.6f;
 }
 
 ClearRat::ClearRat(void)
@@ -70,7 +72,7 @@ void ClearRat::AddComponets(void)
 	// 3Dモデル設定
 	render3D_ = owner_->AddComponent<Render3D>();
 	render3D_->Init();
-	render3D_->SetModel("Data/Model/Enemy/Enemy.mv1");
+	render3D_->SetModel("Data/Model/Enemy/Mouse/Mouse.mv1");
 	// 3Dモデルシャドウ設定
 	render3DShadow_ = owner_->AddComponent<RenderShadow>();
 	render3DShadow_->Init();
@@ -120,4 +122,12 @@ void ClearRat::AddComponets(void)
 		static_cast<int>(RAT_ANIMATION::SUPPORT2),
 		ANIM_SPEED_SUPPORT2,
 		static_cast<int>(RAT_ANIMATION::SUPPORT2));
+	animation_->AddInFbx(
+		static_cast<int>(RAT_ANIMATION::ESCAPE),
+		ANIM_SPEED_ESCAPE,
+		static_cast<int>(RAT_ANIMATION::ESCAPE));
+	animation_->AddInFbx(
+		static_cast<int>(RAT_ANIMATION::ESCAPE2),
+		ANIM_SPEED_ESCAPE2,
+		static_cast<int>(RAT_ANIMATION::ESCAPE2));
 }

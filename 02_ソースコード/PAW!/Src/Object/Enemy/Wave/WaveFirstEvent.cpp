@@ -197,18 +197,25 @@ void WaveFirstEvent::OnEvent(void)
 
 	if (Fader::GetInstance()->GetState() != Fader::STATE::NONE)return;
 
+	// お昼寝終了
 	if (!isDraw_ && alpha_ <= 0)
 	{
+		// にゃ？が始まる
 		if (alpha2_ < 0)
 		{
 			alpha2_++;
 		}
 	}
 
+	// にゃ？が終了
 	if (!isDraw2_ && alpha2_ <= 0)
 	{
+		// わたせが始まる
 		if (alpha3_ < 0)
 		{
+			// BGM再生
+			AudioManager::GetInstance()->PlayBGM(SoundID::BGM_RAT_EVENT, true);
+
 			alpha3_++;
 			// カメラのモード変更
 			camera_->ChangeMode(
@@ -219,16 +226,20 @@ void WaveFirstEvent::OnEvent(void)
 		}
 	}
 
+	// わたせが終了
 	if (!isDraw3_ && alpha3_ <= 0)
 	{
+		// 奪ってやる、いくぞーが始まる
 		if (alpha4_ < 0)
 		{
 			alpha4_++;
 		}
 	}
 
+	// 奪ってやる、いくぞーが終了
 	if (!isDraw4_ && alpha4_ <= 0)
 	{
+		// すきにはさせないが始まる
 		if (alpha5_ < 0)
 		{
 			alpha5_++;
@@ -281,7 +292,7 @@ void WaveFirstEvent::ChangeInit(void)
 	{
 	case WaveBase::WAVE_STATE::EVENT:
 		// BGM再生
-		AudioManager::GetInstance()->PlayBGM(SoundID::BGM_RAT_EVENT, true);
+		AudioManager::GetInstance()->PlayBGM(SoundID::BGM_FIRST_EVENT, true);
 
 		// カメラのモード変更
 		camera_->ChangeMode(
@@ -298,6 +309,7 @@ void WaveFirstEvent::ChangeInit(void)
 
 	case WaveBase::WAVE_STATE::CLEARED:
 		Fader::GetInstance()->SetFade(Fader::STATE::FADE_OUT, Fader::TYPE::IRIS, true);
+		AudioManager::GetInstance()->StopBGM();
 		break;
 
 	default:

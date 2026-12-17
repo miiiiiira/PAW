@@ -70,6 +70,7 @@ namespace
 	constexpr float ANIM_SPEED_SUPPORT = 0.6f;
 	constexpr float ANIM_SPEED_SUPPORT2 = 0.8f;
 	constexpr float ANIM_SPEED_ESCAPE = 1.0f;
+	constexpr float ANIM_SPEED_ESCAPE2 = 1.0f;
 
 	// イベントシーン設定
 	constexpr float EVENT_MOVE_DISTANCE = 430.0f;	// イベントシーン時の移動距離
@@ -453,6 +454,13 @@ void Rat::UpdateEventUp(Rat& rat)
 void Rat::UpdateEventRetreat(Rat& rat)
 {
 	rat.info_.eventIdleTime_++;
+
+	// 砂煙エフェクトを再生
+	EffectResManager::GetInstance()->PlayEffect(
+		0.5f,
+		{},
+		rat.transform_->pos_,
+		EffectResManager::TYPE::DUST_CLOUD);
 
 	// 移動
 	rat.Move();
@@ -1025,7 +1033,7 @@ void Rat::AddComponets(void)
 	// 3Dモデル設定
 	render3D_ = owner_->AddComponent<Render3D>();
 	render3D_->Init();
-	render3D_->SetModel("Data/Model/Enemy/Enemy.mv1");
+	render3D_->SetModel("Data/Model/Enemy/Mouse/Mouse.mv1");
 	render3D_->SetIsDraw(false);
 	// 3Dモデルシャドウ設定
 	render3DShadow_ = owner_->AddComponent<RenderShadow>();
@@ -1081,6 +1089,10 @@ void Rat::AddComponets(void)
 		static_cast<int>(RAT_ANIMATION::ESCAPE),
 		ANIM_SPEED_ESCAPE,
 		static_cast<int>(RAT_ANIMATION::ESCAPE));
+	animation_->AddInFbx(
+		static_cast<int>(RAT_ANIMATION::ESCAPE2),
+		ANIM_SPEED_ESCAPE2,
+		static_cast<int>(RAT_ANIMATION::ESCAPE2));
 
 }
 

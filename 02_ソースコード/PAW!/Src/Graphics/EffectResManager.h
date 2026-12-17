@@ -40,6 +40,8 @@ public:
 		BREAK_PEPPER,	// ピーマン壊れる
 		BREAK_SMOKE,	// 故障煙
 		JUMP,			// ジャンプ
+		DUST_CLOUD,		// 土煙
+		DOWN_DUST_CLOUD,// スタン土煙
 	};
 
 public:

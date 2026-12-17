@@ -58,10 +58,10 @@ namespace
 	constexpr VECTOR CAMERA_ANGLE = { 0.0f, 0.0f, 0.0f };
 
 	// ネズミの設定
-	constexpr VECTOR RAT_POS = { 0.0f, 0.0f, 0.0f };
+	constexpr VECTOR RAT_POS = { 20.0f, 0.0f, 0.0f };
 	constexpr VECTOR RAT_ANGLE = { 0.0f, -70.0f * DX_PI_F / 180.0f, 0.0f };
 	constexpr VECTOR RAT_SCALE = { 2.0f, 2.0f, 2.0f };
-	constexpr RAT_ANIMATION RAT_ANIM = RAT_ANIMATION::MOVE;
+	constexpr RAT_ANIMATION RAT_ANIM = RAT_ANIMATION::ESCAPE2;
 
 	// プレイヤーの設定
 	constexpr VECTOR PLAYER_POS = { -200.0f, 0.0f, 0.0f };
@@ -203,7 +203,7 @@ void GameClear::Draw(void)
 
 	// 汗の画像
 	DrawRotaGraph(
-		Application::SCREEN_SIZE_X - 180,
+		Application::SCREEN_SIZE_X - 190,
 		Application::SCREEN_SIZE_Y - 170,
 		0.1,
 		0.0,

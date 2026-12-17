@@ -866,6 +866,13 @@ void CatRobot::InitChanceStart(CatRobot& catRobot)
 
 void CatRobot::InitChanceStun(CatRobot& catRobot)
 {
+	// スタンエフェクトを再生
+	EffectResManager::GetInstance()->PlayEffect(
+		2.0f,
+		{},
+		{ 360,0,1450 },
+		EffectResManager::TYPE::DOWN_DUST_CLOUD);
+
 	// スタン時間設定
 	catRobot.info_.stunTime_ = STUN_TIME;
 

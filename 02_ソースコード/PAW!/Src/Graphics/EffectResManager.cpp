@@ -101,7 +101,11 @@ void EffectResManager::Load(void)
 
 	// 猫ロボット
 	resourceIds_.emplace(TYPE::BREAK_SMOKE, LoadEffekseerEffect("Data/Effect/BreakSmoke.efkefc", 100.0f));
+	resourceIds_.emplace(TYPE::DOWN_DUST_CLOUD, LoadEffekseerEffect("Data/Effect/DownDustCloud.efkefc", 100.0f));
 
 	// プレイヤージャンプ
 	resourceIds_.emplace(TYPE::JUMP, LoadEffekseerEffect("Data/Effect/Jump.efkproj", 100.0f));
+
+	// イベント
+	resourceIds_.emplace(TYPE::DUST_CLOUD, LoadEffekseerEffect("Data/Effect/DustCloud.efkefc", 100.0f));
 }
