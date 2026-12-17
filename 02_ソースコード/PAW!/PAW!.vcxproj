@@ -141,6 +141,7 @@
     </Link>
   </ItemDefinitionGroup>
   <ItemGroup>
+    <ClCompile Include="Src\Object\Stage\SkyDome\SkyDome.cpp" />
     <ClCompile Include="Src\Object\Enemy\CatRobot\Attack\Attack1\Pepper\Attack1Pepper.cpp" />
     <ClCompile Include="Src\Object\Enemy\CatRobot\Attack\Attack1\Tomato\Attack1Tomato.cpp" />
     <ClCompile Include="Src\Object\Enemy\CatRobot\Attack\Attack1\Onion\Attack1Onion.cpp" />
@@ -206,6 +207,7 @@
     <ClCompile Include="Src\Object\Enemy\Wave\WaveFirstEvent.cpp" />
   </ItemGroup>
   <ItemGroup>
+    <ClInclude Include="Src\Object\Stage\SkyDome\SkyDome.h" />
     <ClInclude Include="Src\Object\Enemy\CatRobot\Attack\Attack1\Pepper\Attack1Pepper.h" />
     <ClInclude Include="Src\Object\Enemy\CatRobot\Attack\Attack1\Tomato\Attack1Tomato.h" />
     <ClInclude Include="Src\Object\Enemy\CatRobot\Attack\Attack1\Onion\Attack1Onion.h" />

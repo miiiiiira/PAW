@@ -22,6 +22,7 @@
 #include "../../../Object/Enemy/EnemyCommander.h"
 #include "../../../Object/Stage/Table/Table.h"
 #include "../../../Object/Stage/Floor/Floor.h"
+#include "../../../Object/Stage/SkyDome/SkyDome.h"
 #include "../../../Object/Enemy/Wave/WaveManager.h"
 #include "../../../Object/Enemy/Wave/Wave1.h"
 #include "../../../Object/Enemy/Wave/Wave2.h"
@@ -343,6 +344,15 @@ void GameScene::StageCreate(void)
 
 	// °‚Ì•t—^
 	floor->AddComponent<Floor>();
+
+	// ‹ó‚Ì¶¬
+	auto sky = objectManager_->CreateObject();
+
+	// ƒ^ƒO‚ð•t—^
+	sky->SetTagAndPriority(TAG_3D::STAGE);
+
+	// °‚Ì•t—^
+	sky->AddComponent<SkyDome>();
 }
 
 void GameScene::SetUp(void)
