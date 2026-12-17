@@ -56,7 +56,7 @@ namespace
 	constexpr int TOPPLE_TIME = 60;				// 倒れるまでの時間
 	constexpr int STUN_TIME = 300;				// 時間
 	constexpr VECTOR STUN_ANGLE = { -35.0f * DX_PI_F / 180.0f,-20.0f * DX_PI_F / 180.0f,0.0f };	// 角度
-	constexpr float EASING_MAX_TIME = 100;		// 開始値から最終値になるまでの時間
+	constexpr float EASING_MAX_TIME = 80;		// 開始値から最終値になるまでの時間
 	constexpr VECTOR STUN_CAMERA_ANGLE = { 20.0f * DX_PI_F / 180.0f,0.0f,0.0f };	// カメラ角度
 	constexpr int STUN_CAMERA_COUNT = 20;	// カメラ終了までの時間
 
@@ -340,6 +340,49 @@ void CatRobot::SetCatRobotData(void)
 		attack11Data_ = Attack11Table::Table.find(nowWaveTag)->second;
 		// 攻撃11の初期化処理
 		ComponentAttack11();
+	}
+}
+
+void CatRobot::ResetParam(void)
+{
+	WAVE_TAG nowWaveTag = WaveManager::GetInstance().GetNowWaveTag();
+
+	switch (nowWaveTag)
+	{
+	case WAVE_TAG::NONE:
+		break;
+
+	case WAVE_TAG::WAVE_FIRST_EVENT:
+		break;
+
+	case WAVE_TAG::WAVE_1:
+		// HP初期化
+		info_.hp_ = DEFAULT_HP;
+		break;
+
+	case WAVE_TAG::WAVE_2:
+		// HP初期化
+		info_.hp_ = WAVE_1_HP;
+		break;
+
+	case WAVE_TAG::WAVE_3:
+		// HP初期化
+		info_.hp_ = WAVE_2_HP;
+		break;
+
+	case WAVE_TAG::WAVE_4:
+		// HP初期化
+		info_.hp_ = WAVE_3_HP;
+		break;
+
+	case WAVE_TAG::WAVE_EVENT:
+		break;
+
+	case WAVE_TAG::MAX:
+		break;
+
+	default:
+		break;
 	}
 }
 
@@ -917,7 +960,7 @@ void CatRobot::UpdateChanceStun(CatRobot& catRobot)
 void CatRobot::UpdateChanceEnd(CatRobot& catRobot)
 {
 	catRobot.info_.easingTime_++;
-	if (catRobot.UpdateAngle({}))
+	if (catRobot.UpdateAngle({}, true))
 	{
 		// 待機状態へ
 		catRobot.ChangeState(CAT_ROBOT_STATE_IDLE);
@@ -1862,7 +1905,7 @@ void CatRobot::FinishOneAttack(void)
 	ChangeAttackState(CAT_ROBOT_ATTACK_END);
 }
 
-bool CatRobot::UpdateAngle(VECTOR targetAngle)
+bool CatRobot::UpdateAngle(VECTOR targetAngle, bool isRetern)
 {
 	bool isEnd = info_.easingTime_ >= EASING_MAX_TIME;
 
@@ -1874,9 +1917,19 @@ bool CatRobot::UpdateAngle(VECTOR targetAngle)
 	else
 	{
 		// 開始角度から目標角度へ補間
-		transform_->angle_.x = ExpIn(info_.easingTime_, EASING_MAX_TIME, info_.startAngle_.x, targetAngle.x);
-		transform_->angle_.y = ExpIn(info_.easingTime_, EASING_MAX_TIME, info_.startAngle_.y, targetAngle.y);
-		transform_->angle_.z = ExpIn(info_.easingTime_, EASING_MAX_TIME, info_.startAngle_.z, targetAngle.z);
+		if (isRetern)
+		{
+
+			transform_->angle_.x = QuadIn(info_.easingTime_, EASING_MAX_TIME, info_.startAngle_.x, targetAngle.x);
+			transform_->angle_.y = QuadIn(info_.easingTime_, EASING_MAX_TIME, info_.startAngle_.y, targetAngle.y);
+			transform_->angle_.z = QuadIn(info_.easingTime_, EASING_MAX_TIME, info_.startAngle_.z, targetAngle.z);
+		}
+		else
+		{
+			transform_->angle_.x = ExpIn(info_.easingTime_, EASING_MAX_TIME, info_.startAngle_.x, targetAngle.x);
+			transform_->angle_.y = ExpIn(info_.easingTime_, EASING_MAX_TIME, info_.startAngle_.y, targetAngle.y);
+			transform_->angle_.z = ExpIn(info_.easingTime_, EASING_MAX_TIME, info_.startAngle_.z, targetAngle.z);
+		}
 	}
 
 	// モデルの回転に合わせてカプセルも回転させる

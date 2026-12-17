@@ -117,7 +117,10 @@ void WaveBase::StartInWave(void)
     // ウェーブ開始させる
     ChangeState(WAVE_STATE::EVENT);
 
+    // 猫ロボットの攻撃パターンを変更
     catRobot_->SetCatRobotData();
+    // 猫ロボットのパラメータをリセット
+    catRobot_->ResetParam();
 
     // 初期化処理
     OnStart();

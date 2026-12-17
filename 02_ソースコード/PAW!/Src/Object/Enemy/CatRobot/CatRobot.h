@@ -66,6 +66,9 @@ public:
 	// 猫ロボットのステータスを現在ウェーブに合う設定にしなおす
 	void SetCatRobotData(void);
 
+	// 猫ロボットのステータスを現在ウェーブに合うパラメータに設定しなおす
+	void ResetParam(void);
+
 	int GetUsePlateNum(void) const { return info_.usePlateNum_; }
 	const std::vector<CutleryAttack*>& GetUseCutleryAttack(void) const { return useCutleryAttack_; }
 
@@ -187,14 +190,14 @@ private:
 	void ResetPlateAttackLShapePos(bool plusMines);			// 座標決め
 	int LShapePlateIdleTime(bool plusMines, int num);		// L字待ち時間を決める
 	float LShapePlateMoveSpeed(bool plusMines);				// L字待ち移動速度確認
-	
+
 	// 攻撃10,11（カトラリーのL字攻撃）
 	void ResetCutleryAttackLShapePos(bool plusMines);		// 座標決め
 	int LShapeCutleryIdleTime(bool plusMines, int num);		// L字待ち時間を決める
 	float LShapeCutleryMoveSpeed(bool plusMines);			// L字待ち移動速度確認
 
 	// 攻撃向き決め
-	VECTOR SelectAttackDir(bool leftRight);					
+	VECTOR SelectAttackDir(bool leftRight);
 
 	// ダメージを与える
 	void SetDamage(void);
@@ -204,7 +207,7 @@ private:
 	void FinishOneAttack(void);
 
 	// 角度を更新
-	bool UpdateAngle(VECTOR targetAngle);
+	bool UpdateAngle(VECTOR targetAngle, bool isRetern = false);
 
 	// 衝突判定の検知
 	void OnCollision(Collider* other) override;

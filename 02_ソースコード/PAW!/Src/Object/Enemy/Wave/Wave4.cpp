@@ -240,7 +240,7 @@ void Wave4::ChangeInit(void)
 		break;
 
 	case WaveBase::WAVE_STATE::CLEARED:
-		Fader::GetInstance()->SetFade(Fader::STATE::FADE_OUT, Fader::TYPE::CROSS, true);
+		Fader::GetInstance()->SetFade(Fader::STATE::FADE_OUT, Fader::TYPE::IRIS, true);
 		AudioManager::GetInstance()->StopBGM(true, 150);
 		break;
 

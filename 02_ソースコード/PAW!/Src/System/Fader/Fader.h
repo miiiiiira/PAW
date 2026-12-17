@@ -37,15 +37,6 @@ public:
 	void SetFade(STATE state,TYPE type = TYPE::NORMAL, bool isOutIn = false, unsigned int color = 0x000000);
 
 private:
-
-	// 最大アルファ値
-	static constexpr int ALPHA_MAX = 255;
-	// フェードが進む速さ
-	static constexpr int SPEED_ALPHA = 3;
-
-
-
-private:
 	// コンストラクタ・デストラクタ
 	Fader(void);
 	~Fader(void);

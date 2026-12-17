@@ -297,7 +297,7 @@ void WaveFirstEvent::ChangeInit(void)
 		break;
 
 	case WaveBase::WAVE_STATE::CLEARED:
-		Fader::GetInstance()->SetFade(Fader::STATE::FADE_OUT, Fader::TYPE::NORMAL, true);
+		Fader::GetInstance()->SetFade(Fader::STATE::FADE_OUT, Fader::TYPE::IRIS, true);
 		break;
 
 	default:

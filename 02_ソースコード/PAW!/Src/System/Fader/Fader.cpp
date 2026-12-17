@@ -7,6 +7,12 @@ namespace
 {
 	// 穴の半径
 	constexpr float HOLE_RADIUS = 490.0f * 0.5f;
+
+	// 最大アルファ値
+	constexpr int ALPHA_MAX = 255;
+	// フェードが進む速さ
+	constexpr int SPEED_ALPHA = 3;
+	constexpr int SPEED_ALPHA_2 = 5;
 }
 
 Fader* Fader::instance_ = nullptr;
@@ -41,7 +47,15 @@ void Fader::Update(void)
 	case STATE::FADE_OUT:
 
 		// アルファ値を増やす
-		alpha_ += SPEED_ALPHA;
+		if (type_ == TYPE::IRIS)
+		{
+			alpha_ += SPEED_ALPHA_2;
+		}
+		else
+		{
+			alpha_ += SPEED_ALPHA;
+		}
+
 
 		// 最大アルファ値に達したら
 		if (alpha_ > ALPHA_MAX)
@@ -64,7 +78,14 @@ void Fader::Update(void)
 	case STATE::FADE_IN:
 
 		// アルファ値を減らす
-		alpha_ -= SPEED_ALPHA;
+		if (type_ == TYPE::IRIS)
+		{
+			alpha_ -= SPEED_ALPHA_2;
+		}
+		else
+		{
+			alpha_ -= SPEED_ALPHA;
+		}
 
 		// 最低アルファ値に達したら
 		if (alpha_ < 0)
@@ -102,7 +123,7 @@ void Fader::Draw(void)
 	const int screenX = Application::SCREEN_SIZE_X;
 	const int screenY = Application::SCREEN_SIZE_Y;
 
-	const float rate = alpha_ / 255.0f;
+	float rate = alpha_ / 255.0f;
 
 	int x = 0;
 	int h = 0;
@@ -145,10 +166,10 @@ void Fader::Draw(void)
 		const int bottom = h + halfH;
 
 		// 画像の外側を黒で塗る
-		if (top > 0)          DrawBox(0, 0, screenX, top, 0xfdbecc, TRUE);
-		if (bottom < screenY) DrawBox(0, bottom, screenX, screenY, 0xfdbecc, TRUE);
-		if (left > 0)         DrawBox(0, top, left, bottom, 0xfdbecc, TRUE);
-		if (right < screenX)  DrawBox(right, top, screenX, bottom, 0xfdbecc, TRUE);
+		if (top > 0)          DrawBox(0, 0, screenX, top, 0xF8B9B9, TRUE);
+		if (bottom < screenY) DrawBox(0, bottom, screenX, screenY, 0xF8B9B9, TRUE);
+		if (left > 0)         DrawBox(0, top, left, bottom, 0xF8B9B9, TRUE);
+		if (right < screenX)  DrawBox(right, top, screenX, bottom, 0xF8B9B9, TRUE);
 
 		// 画像
 		if (halfW > 0 && halfH > 0)
