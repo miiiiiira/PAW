@@ -116,7 +116,9 @@ namespace
 	constexpr int AVOID_COOL_TIME = 120;
 
 	// フォントサイズ
-	constexpr int FONT_SIZE = 20;
+	constexpr int FONT_SIZE = 30;
+	constexpr int FONT_OFFSET_X = 10;
+	constexpr int FONT_OFFSET_Y = 20;
 
 	// イベントシーン待機時間
 	constexpr int EVENT_IDLE_TIME = 3;
@@ -228,7 +230,7 @@ void Player::Load(void)
 {
 	// フォントの読み込み
 	uiInfo_.font_ = CreateFontToHandle(
-		"Data/Font/07にくまるフォント.ttf",
+		"うさぎと満月のサンセリフおためし版",
 		FONT_SIZE,
 		9,
 		DX_FONTTYPE_ANTIALIASING);
@@ -1880,8 +1882,8 @@ void Player::DrawButtonGuide(void)
 		// 残り秒数を表示
 		int i = info_.avoidCoolTime_ / 60 + 1;
 		DrawFormatStringToHandle(
-			AVOID_BUTTON_GUIDE_UI_POS_X - 5,
-			AVOID_BUTTON_GUIDE_UI_POS_Y - 8,
+			AVOID_BUTTON_GUIDE_UI_POS_X - FONT_OFFSET_X,
+			AVOID_BUTTON_GUIDE_UI_POS_Y - FONT_OFFSET_Y,
 			0xffffff,
 			uiInfo_.font_,
 			"%d",

@@ -57,7 +57,7 @@ namespace
 	constexpr int TOPPLE_TIME = 60;				// 倒れるまでの時間
 	constexpr int STUN_TIME = 300;				// 時間
 	constexpr VECTOR STUN_ANGLE = { -35.0f * DX_PI_F / 180.0f,-20.0f * DX_PI_F / 180.0f,0.0f };	// 角度
-	constexpr float EASING_MAX_TIME = 80;		// 開始値から最終値になるまでの時間
+	constexpr float EASING_MAX_TIME = 60;		// 開始値から最終値になるまでの時間
 	constexpr VECTOR STUN_CAMERA_ANGLE = { 20.0f * DX_PI_F / 180.0f,0.0f,0.0f };	// カメラ角度
 	constexpr int STUN_CAMERA_COUNT = 20;	// カメラ終了までの時間
 

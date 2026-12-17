@@ -17,6 +17,9 @@ int WINAPI WinMain(
 	// メモリリーク検出
 	_CrtSetDbgFlag(_CRTDBG_ALLOC_MEM_DF | _CRTDBG_LEAK_CHECK_DF);
 
+	// フォントをWindowsに一時的に保持
+	AddFontResourceExA("Data/Font/RabbitandFullMoonFree-Regular.otf", FR_PRIVATE, NULL);
+
 	// インスタンスの生成
 	Application::CreateInstance();
 	Application::GetInstance()->Init();
@@ -32,6 +35,9 @@ int WINAPI WinMain(
 
 	// 解放
 	Application::GetInstance()->Delete();
+
+	// Windowsに一時的に保持していたフォントデータを削除
+	RemoveFontResourceExA("Data/Font/RabbitandFullMoonFree-Regular.otf", FR_PRIVATE, NULL);
 
 	if (Application::GetInstance()->IsReleaseFail())
 	{
