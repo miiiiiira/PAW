@@ -17,6 +17,7 @@
 #include "../Wave/WaveManager.h"
 #include "../../../Graphics/EffectResManager.h"
 #include "../../../Input/InputManager.h"
+#include "../../../System/Fader/Fader.h"
 
 #include "CatRobot.h"
 
@@ -199,6 +200,18 @@ void CatRobot::Update(void)
 
 void CatRobot::Draw2D(void)
 {
+	// イベントシーン時は描画を行わない
+	auto currentWave = WaveManager::GetInstance().GetCurrentWave();
+	if (currentWave != nullptr)
+	{
+		if (currentWave->GetState() == WaveBase::WAVE_STATE::EVENT ||
+			currentWave->GetState() == WaveBase::WAVE_STATE::CLEARED)return;
+	}
+
+	// フェードがされていたら描画を行わない
+	if (Fader::GetInstance()->GetState() != Fader::STATE::NONE)return;
+
+
 	// スタン中であれば
 	if (stateCtrl_.state_ == CAT_ROBOT_STATE_CHANCE &&
 		stateCtrl_.chanceState_ == CAT_ROBOT_CHANCE_STUN)
@@ -211,14 +224,6 @@ void CatRobot::Draw2D(void)
 			0.0,
 			uiInfo_.attackChanceImage_,
 			true);
-	}
-
-	// イベントシーン時は描画を行わない
-	auto currentWave = WaveManager::GetInstance().GetCurrentWave();
-	if (currentWave != nullptr)
-	{
-		if (currentWave->GetState() == WaveBase::WAVE_STATE::EVENT ||
-			currentWave->GetState() == WaveBase::WAVE_STATE::CLEARED)return;
 	}
 
 	// HP描画
@@ -376,6 +381,7 @@ void CatRobot::ResetParam(void)
 		break;
 
 	case WAVE_TAG::WAVE_EVENT:
+		info_.hp_ = 0;
 		break;
 
 	case WAVE_TAG::MAX:

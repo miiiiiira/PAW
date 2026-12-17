@@ -366,9 +366,9 @@ void Player::Draw2D(void)
 		if (currentWave->GetState() == WaveBase::WAVE_STATE::EVENT ||
 			currentWave->GetState() == WaveBase::WAVE_STATE::CLEARED)return;
 	}
-	else if (rats_[0]->GetState() == RAT_STATE_EVENT_RETREAT ||
-		rats_[0]->GetState() == RAT_STATE_EVENT_DOWN ||
-		rats_[0]->GetState() == RAT_STATE_EVENT_UP)return;
+
+	// フェードがされていたら描画を行わない
+	if (Fader::GetInstance()->GetState() != Fader::STATE::NONE)return;
 
 	// HP描画
 	DrawHP();
