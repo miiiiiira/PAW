@@ -207,6 +207,7 @@
     <ClCompile Include="Src\Object\Enemy\Wave\WaveFirstEvent.cpp" />
   </ItemGroup>
   <ItemGroup>
+    <ClInclude Include="Src\resource.h" />
     <ClInclude Include="Src\Object\Stage\SkyDome\SkyDome.h" />
     <ClInclude Include="Src\Object\Enemy\CatRobot\Attack\Attack1\Pepper\Attack1Pepper.h" />
     <ClInclude Include="Src\Object\Enemy\CatRobot\Attack\Attack1\Tomato\Attack1Tomato.h" />
@@ -287,6 +288,12 @@
     <ClInclude Include="Src\Object\Enemy\Wave\Wave4.h" />
     <ClInclude Include="Src\Object\Enemy\Wave\WaveEvent.h" />
     <ClInclude Include="Src\Object\Enemy\Wave\WaveFirstEvent.h" />
+  </ItemGroup>
+  <ItemGroup>
+    <ResourceCompile Include="Src\PAW!.rc" />
+  </ItemGroup>
+  <ItemGroup>
+    <Image Include="Src\icon1.ico" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">

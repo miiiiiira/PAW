@@ -54,7 +54,7 @@ public:
 private:
 	// イベントシーン時の待機時間
 	static constexpr int EVENT_IDLE_TIME = 180;
-	static constexpr int EVENT_DOWN_TIME = 100;
+	static constexpr int EVENT_DOWN_TIME = 90;
 	static constexpr int EVENT_RETREAT_TIME = 150;
 
 private:

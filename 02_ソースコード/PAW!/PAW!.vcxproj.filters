@@ -147,5 +147,12 @@
     <ClInclude Include="Src\Object\Enemy\CatRobot\Attack\Attack1\Pepper\Attack1Pepper.h" />
     <ClInclude Include="Src\Object\Enemy\Wave\WaveFirstEvent.h" />
     <ClInclude Include="Src\Object\Stage\SkyDome\SkyDome.h" />
+    <ClInclude Include="Src\resource.h" />
+  </ItemGroup>
+  <ItemGroup>
+    <ResourceCompile Include="Src\PAW!.rc" />
+  </ItemGroup>
+  <ItemGroup>
+    <Image Include="Src\icon1.ico" />
   </ItemGroup>
 </Project>

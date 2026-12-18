@@ -1,12 +1,12 @@
-﻿#include "Application.h"
-
-#include <DxLib.h>
+﻿#include <DxLib.h>
 #include <EffekseerForDXLib.h>
 
 #include "System/FpsControl/FpsControl.h"
 #include "Input/InputManager.h"
 #include "Scene/SceneManager.h"
 #include "Audio/AudioManager.h"
+#include "Application.h"
+#include "resource.h"
 
 Application* Application::instance_ = nullptr;
 
@@ -25,6 +25,9 @@ void Application::Init(void)
 {
 	// アプリケーションの初期設定
 	SetWindowText("PAW！");
+
+	// ウィンドウアイコン
+	SetWindowIconID(IDI_ICON1);
 
 	// ウィンドウ関連
 	SetGraphMode(SCREEN_SIZE_X, SCREEN_SIZE_Y, 32);

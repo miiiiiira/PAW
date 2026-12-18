@@ -34,12 +34,6 @@ void SkyDome::Init(void)
 void SkyDome::Update(void)
 {
 	// Ž©“]‚ð‚·‚é‚æ‚¤‚ÉŠp“x‚ð•ÏX
-	angle_.x += ANGLE_STEP_X;
-	if (angle_.x > ANGLE_MAX)
-	{
-		angle_.x = angle_.x - ANGLE_MAX;
-	}
-
 	angle_.y += ANGLE_STEP_Y;
 	if (angle_.y > ANGLE_MAX)
 	{
